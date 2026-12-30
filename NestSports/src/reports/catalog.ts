@@ -964,7 +964,7 @@ export const REPORTS: ReportDef[] = [
         headers: [
           'Student',
           'Student ID',
-          'Sport',
+          'Group',
           'Batch',
           'Plan',
           'Billing Cycle',

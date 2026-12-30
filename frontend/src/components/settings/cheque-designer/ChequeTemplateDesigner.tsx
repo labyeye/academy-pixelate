@@ -33,7 +33,7 @@ import { fileToDataUrl } from "./imageUtil";
 // Sample payslip used only to preview text on the canvas — the real print substitutes the actual
 // employee/payroll record for the same {{variables}}.
 const SAMPLE_CTX: VarCtx = {
-  "company.name": "Your Sports Academy",
+  "company.name": "Your Academy",
   "company.address": "221B Baker Street, Andheri East, Mumbai",
   "issue.date": "30/09/2026",
   "emp.name": "Rohan Sharma",

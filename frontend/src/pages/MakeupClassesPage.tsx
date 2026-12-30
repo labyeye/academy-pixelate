@@ -1,6 +1,7 @@
 // Make-up classes (web): reschedule a class a student missed, notify parents,
 // then mark it attended / missed. Backend: makeupAPI (/api/makeup-classes).
 
+import { BatchPicker } from "@/components/SportPicker";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { makeupAPI, studentAPI } from "@/services/api";
@@ -279,7 +280,7 @@ export default function MakeupClassesPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <input type="time" className={inp} value={form.startTime} onChange={(e) => setForm({ ...form, startTime: e.target.value })} />
-              <input className={inp} placeholder="Batch to attend" value={form.batch} onChange={(e) => setForm({ ...form, batch: e.target.value })} />
+              <BatchPicker placeholder="Batch to attend" group={picked?.sport} value={form.batch} onChange={(batch) => setForm({ ...form, batch })} />
             </div>
             <textarea className={inp} rows={2} maxLength={300} placeholder="Note (optional)" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
             <button

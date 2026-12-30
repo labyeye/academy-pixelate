@@ -93,7 +93,7 @@ export default function ParentReportScreen() {
       [
         { field: 'Name', value: `${st?.firstName} ${st?.lastName}` },
         { field: 'Student ID', value: st?.studentId },
-        { field: 'Sport', value: st?.sport },
+        { field: 'Group', value: st?.sport },
         { field: 'Batch', value: st?.batch },
         { field: 'Status', value: st?.status },
         {

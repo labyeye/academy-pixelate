@@ -20,7 +20,8 @@ const ISSUE_LABELS = {
   other: "Other",
 };
 
-async function notifyCrm(ticket, companyName, userName) {
+// Sends a ticket, and later replies or a close, to the agency dashboard's support inbox. Best effort.
+async function notifyCrm(ticket, companyName, userName, reply) {
   const webhookUrl = process.env.CRM_SUPPORT_WEBHOOK_URL;
   if (!webhookUrl) return null;
   try {
@@ -31,7 +32,7 @@ async function notifyCrm(ticket, companyName, userName) {
         "x-api-key": process.env.CRM_API_SECRET || "",
       },
       body: JSON.stringify({
-        hrmsTicketId: ticket._id.toString(),
+        ticketId: ticket._id.toString(),
         ticketNumber: ticket.ticketNumber,
         companyName,
         submittedBy: userName,
@@ -42,7 +43,9 @@ async function notifyCrm(ticket, companyName, userName) {
         description: ticket.description,
         status: ticket.status,
         createdAt: ticket.createdAt,
+        ...(reply && { reply }),
       }),
+      signal: AbortSignal.timeout(10000),
     });
     if (res.ok) {
       const json = await res.json();
@@ -128,16 +131,39 @@ exports.getTicket = asyncHandler(async (req, res) => {
   res.json({ success: true, data: ticket });
 });
 
+const fromCrm = (req) => {
+  const want = Buffer.from(String(process.env.CRM_API_SECRET || ""));
+  const given = Buffer.from(String(req.headers["x-api-key"] || ""));
+  return want.length > 0 && want.length === given.length && require("crypto").timingSafeEqual(want, given);
+};
+
+// POST /webhook/:id { status?, message?, senderName? }: our support team answered from the agency dashboard.
+exports.supportWebhook = asyncHandler(async (req, res) => {
+  if (!fromCrm(req)) {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
+  }
+  const ticket = /^[a-f\d]{24}$/i.test(req.params.id) && (await SupportTicket.findById(req.params.id));
+  if (!ticket)
+    return res.status(404).json({ success: false, message: "Ticket not found" });
+  const status = req.body.status === "new" ? "open" : req.body.status;
+  const message = typeof req.body.message === "string" ? req.body.message.trim().slice(0, 4000) : "";
+  if (status !== undefined) {
+    if (!SupportTicket.schema.path("status").enumValues.includes(status))
+      return res.status(400).json({ success: false, message: "Invalid status" });
+    ticket.status = status;
+    ticket.statusUpdatedAt = new Date();
+  }
+  if (message) {
+    ticket.replies.push({ authorName: String(req.body.senderName || "Pixelate Nest Support").slice(0, 80), message });
+    if (ticket.status === "open") ticket.status = "in_progress";
+  }
+  await ticket.save();
+  res.json({ success: true, data: { status: ticket.status } });
+});
+
 // Called by CRM via webhook to update ticket status
 exports.updateTicketStatus = asyncHandler(async (req, res) => {
-  const apiKey = req.headers["x-api-key"];
-  const expectedKey = Buffer.from(String(process.env.CRM_API_SECRET || ""));
-  const givenKey = Buffer.from(String(apiKey || ""));
-  if (
-    !expectedKey.length ||
-    expectedKey.length !== givenKey.length ||
-    !require("crypto").timingSafeEqual(expectedKey, givenKey)
-  ) {
+  if (!fromCrm(req)) {
     return res.status(401).json({ success: false, message: "Unauthorized" });
   }
 
@@ -194,6 +220,7 @@ exports.replyToTicket = asyncHandler(async (req, res) => {
   }
 
   await ticket.save();
+  notifyCrm(ticket, "", req.user.email, { message: message.trim(), senderName: req.user.name });
   const populated = await SupportTicket.findById(ticket._id)
     .populate("submittedBy", "name email")
     .populate("replies.user", "name role email");
@@ -217,5 +244,6 @@ exports.closeTicket = asyncHandler(async (req, res) => {
   ticket.statusUpdatedAt = new Date();
 
   await ticket.save();
+  notifyCrm(ticket, "", req.user.email);
   res.json({ success: true, data: ticket });
 });

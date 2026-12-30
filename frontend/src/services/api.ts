@@ -1318,6 +1318,7 @@ export const studentAttendanceAPI = {
 
 export const sportAPI = {
   getAll: () => request("/sports"),
+  options: () => request("/sports/options"),
   create: (body: object) =>
     request("/sports", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>

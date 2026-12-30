@@ -1,6 +1,7 @@
 const express = require("express");
 const {
   getSports,
+  getSportOptions,
   createSport,
   updateSport,
   deleteSport,
@@ -12,6 +13,19 @@ router
   .route("/")
   .get(protect, getSports)
   .post(protect, authorize("super_admin", "hr_manager"), createSport);
+
+router.get(
+  "/options",
+  protect,
+  authorize(
+    "super_admin",
+    "hr_manager",
+    "hr_executive",
+    "department_head",
+    "employee",
+  ),
+  getSportOptions,
+);
 
 router
   .route("/:id")

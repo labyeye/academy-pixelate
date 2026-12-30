@@ -301,7 +301,7 @@ export function EventForm({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className={inputClass}
-                placeholder="e.g. Summer Football Cup"
+                placeholder="e.g. Annual Showcase 2027"
               />
               {errors.name && (
                 <p className="text-xs text-red-600 mt-1">{errors.name}</p>

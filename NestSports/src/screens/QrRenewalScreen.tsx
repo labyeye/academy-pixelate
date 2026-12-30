@@ -147,8 +147,8 @@ export default function QrRenewalScreen({ route, navigation }: any) {
       Alert.alert(
         'Submitted',
         method === 'qr'
-          ? 'The club will check your UTR and send the receipt.'
-          : 'Waiting for the club to confirm the cash.',
+          ? 'The academy will check your UTR and send the receipt.'
+          : 'Waiting for the academy to confirm the cash.',
         [
         {
           text: 'OK',
@@ -231,7 +231,7 @@ export default function QrRenewalScreen({ route, navigation }: any) {
             ) : (
               <EmptyState
                 title="No payment QR set up yet"
-                sub="Ask the club to upload their payment QR in Settings, or switch to Cash below."
+                sub="Ask the academy to upload their payment QR in Settings, or switch to Cash below."
               />
             ))}
         </Card>
@@ -273,7 +273,7 @@ export default function QrRenewalScreen({ route, navigation }: any) {
           </View>
           {method === 'cash' && (
             <Text style={styles.instructions}>
-              Paid the club in cash? Enter the amount below — the club will
+              Paid the academy in cash? Enter the amount below — the academy will
               verify it once they've received the cash.
             </Text>
           )}

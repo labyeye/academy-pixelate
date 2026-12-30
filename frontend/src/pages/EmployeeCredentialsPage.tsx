@@ -375,7 +375,7 @@ export default function EmployeeCredentialsPage() {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
             Manage staff and parent login credentials for{" "}
-            {user?.company?.name || "your SportsClub"}
+            {user?.company?.name || "your Academy"}
           </p>
         </div>
       </div>
@@ -430,7 +430,7 @@ export default function EmployeeCredentialsPage() {
           </div>
           <div>
             <p className="text-xs font-bold text-muted-foreground uppercase">
-              SportsClub
+              Academy
             </p>
             <p className="text-sm font-bold text-black">
               {user?.company?.name || "Not assigned"}

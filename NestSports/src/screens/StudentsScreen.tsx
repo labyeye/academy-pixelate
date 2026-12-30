@@ -67,7 +67,7 @@ import PrintIdCardModal from '../idcard/PrintIdCardModal';
 
 const STUDENT_COLS: TableCol[] = [
   { key: 'name', label: 'Student', flex: 1, icon: 'users' },
-  { key: 'sport', label: 'Sport', width: 56 },
+  { key: 'sport', label: 'Group', width: 56 },
   { key: 'status', label: 'Status', width: 64 },
   { key: 'kebab', label: '', width: 56 },
 ];
@@ -75,8 +75,8 @@ const STUDENT_COLS: TableCol[] = [
 const STUDENT_IMPORT_HEADERS: ImportHeader[] = [
   { key: 'firstName', label: 'First Name', required: true, example: 'Aarav' },
   { key: 'lastName', label: 'Last Name', required: true, example: 'Mehta' },
-  { key: 'sport', label: 'Sport', required: true, example: 'Tennis' },
-  { key: 'batch', label: 'Batch', required: false, example: 'Morning U-12' },
+  { key: 'sport', label: 'Group', required: true, example: 'Dance' },
+  { key: 'batch', label: 'Batch', required: false, example: 'Morning Batch' },
   {
     key: 'dateOfBirth',
     label: 'Date of Birth',
@@ -130,7 +130,7 @@ const STATUS_CONFIG: Record<string, { color: string; label: string }> = {
 
 const SORT_OPTIONS: SortOption[] = [
   { key: 'firstName', label: 'Name' },
-  { key: 'sport', label: 'Sport' },
+  { key: 'sport', label: 'Group' },
   { key: 'batch', label: 'Batch' },
   { key: 'enrollmentDate', label: 'Enrollment Date' },
   { key: 'createdAt', label: 'Date Added' },
@@ -432,7 +432,7 @@ export default function StudentsScreen({ navigation }: any) {
                   value: s.sportsProfile?.experienceLevel,
                 },
                 {
-                  label: 'Playing Level',
+                  label: 'Competition Level',
                   value: s.sportsProfile?.playingLevel,
                 },
                 {

@@ -1,3 +1,4 @@
+import { GroupPicker } from '../components/GroupPickers';
 import React, { useEffect, useState } from 'react';
 import {
   ScrollView,
@@ -97,7 +98,7 @@ export default function AddPlanScreen({ navigation, route }: any) {
     if (!name.trim() || !sport.trim() || !monthlyPrice) {
       Alert.alert(
         'Missing fields',
-        'Plan name, sport and monthly price are required',
+        'Plan name, group and monthly price are required',
       );
       return;
     }
@@ -158,15 +159,13 @@ export default function AddPlanScreen({ navigation, route }: any) {
             label="Plan Name"
             value={name}
             onChangeText={setName}
-            placeholder="e.g. Tennis - 3x/week"
+            placeholder="e.g. Dance - 3x/week"
             required
             icon={Tag}
           />
-          <TextField
-            label="Sport"
+          <GroupPicker
             value={sport}
-            onChangeText={setSport}
-            placeholder="e.g. Tennis"
+            onChange={setSport}
             required
             icon={Trophy}
           />

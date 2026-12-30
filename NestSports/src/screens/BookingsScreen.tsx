@@ -189,7 +189,7 @@ export default function BookingsScreen() {
       if (res.payment?.amount > 0) {
         Alert.alert(
           'Booking fee',
-          `Pay ₹${res.payment.amount} by UPI or at the club.`,
+          `Pay ₹${res.payment.amount} by UPI or at the academy.`,
           res.payment.upiUri
             ? [
                 { text: 'Later', style: 'cancel' },

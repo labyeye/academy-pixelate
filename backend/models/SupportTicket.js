@@ -51,11 +51,9 @@ const supportTicketSchema = new mongoose.Schema(
     resolvedNote: { type: String, default: "" },
     replies: [
       {
-        user: {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: "User",
-          required: true,
-        },
+        // null = our support team, answering from the agency dashboard
+        user: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+        authorName: { type: String, default: "" },
         message: { type: String, required: true },
         createdAt: { type: Date, default: Date.now },
       },

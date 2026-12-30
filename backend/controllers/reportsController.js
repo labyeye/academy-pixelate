@@ -335,7 +335,7 @@ const getSportSummary = asyncHandler(async (req, res) => {
       revenueBySport[sp] = (revenueBySport[sp] || 0) + (sub.amountPaid || 0);
     }
     const rows = groups.map((g) => ({
-      sport: g._id || "(No sport)",
+      sport: g._id || "(No group)",
       total: g.total,
       active: g.active,
       revenue: revenueBySport[g._id] || 0,

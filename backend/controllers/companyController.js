@@ -9,7 +9,7 @@ const getMyCompany = asyncHandler(async (req, res) => {
   if (!company) {
     return res
       .status(404)
-      .json({ success: false, message: "SportsClub not found" });
+      .json({ success: false, message: "Academy not found" });
   }
 
   res.json({

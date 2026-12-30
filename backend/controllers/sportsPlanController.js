@@ -200,7 +200,7 @@ const bulkImportPlans = asyncHandler(async (req, res) => {
           row: i + 1,
           status: "error",
           message:
-            "Missing required field (name, sport, monthlyPrice, yearlyPrice)",
+            "Missing required field (Name, Group, Monthly Price, Yearly Price)",
         });
         continue;
       }

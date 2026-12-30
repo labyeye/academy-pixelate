@@ -1080,7 +1080,7 @@ export default function SettingsPage() {
       setSettings((prev: any) => ({ ...prev, logoUrl: res.logoUrl }));
       toast({
         title: "Logo uploaded",
-        description: "Club logo saved to server.",
+        description: "Academy logo saved to server.",
       });
     } catch (err: unknown) {
       toast({
@@ -1100,7 +1100,7 @@ export default function SettingsPage() {
           show: true,
           type: "error",
           title: "Required Field Missing",
-          message: "Please fill in: Club Name",
+          message: "Please fill in: Academy Name",
         });
         return;
       }
@@ -1109,7 +1109,7 @@ export default function SettingsPage() {
           show: true,
           type: "error",
           title: "Required Field Missing",
-          message: "Please fill in: Club Address",
+          message: "Please fill in: Academy Address",
         });
         return;
       }
@@ -1184,7 +1184,7 @@ export default function SettingsPage() {
 
   const SETTING_TABS = [
     {
-      group: "Club",
+      group: "Academy",
       items: [
         { id: "general", label: "General Info", icon: Building2 },
         { id: "bank", label: "Bank Details", icon: Landmark },
@@ -1242,7 +1242,7 @@ export default function SettingsPage() {
             Settings
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage Club, HR and system configuration
+            Manage Academy, HR and system configuration
           </p>
         </div>
 
@@ -1294,7 +1294,7 @@ export default function SettingsPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <InputField
-                      label="Club Name"
+                      label="Academy Name"
                       icon={Building2}
                       name="companyName"
                       value={settings?.companyName || ""}
@@ -1302,7 +1302,7 @@ export default function SettingsPage() {
                       onChange={handleChange}
                     />
                     <InputField
-                      label="Club Email"
+                      label="Academy Email"
                       icon={Mail}
                       name="companyEmail"
                       value={settings?.companyEmail || ""}
@@ -1310,7 +1310,7 @@ export default function SettingsPage() {
                       onChange={handleChange}
                     />
                     <InputField
-                      label="Club Phone"
+                      label="Academy Phone"
                       icon={Phone}
                       name="companyPhone"
                       value={settings?.companyPhone || ""}
@@ -1360,7 +1360,7 @@ export default function SettingsPage() {
                       onChange={handleChange}
                     />
                     <InputField
-                      label="Club PAN"
+                      label="Academy PAN"
                       icon={CreditCard}
                       name="companyPAN"
                       value={settings?.companyPAN || ""}
@@ -1393,7 +1393,7 @@ export default function SettingsPage() {
                   <div className="border-t-2 border-black pt-4 mt-4">
                     <label className="flex items-center gap-1.5 text-xs font-bold text-black uppercase tracking-wider mb-3">
                       <Image className="w-3.5 h-3.5 text-[#024BAB]" />
-                      Club Logo
+                      Academy Logo
                     </label>
                     <div className="flex gap-4 items-start">
                       <div className="flex-1">
@@ -1424,7 +1424,7 @@ export default function SettingsPage() {
                         <div className="flex items-center gap-2">
                           <img
                             src={`${import.meta.env.VITE_API_URL?.replace(/\/api$/, "")}${settings.logoUrl}`}
-                            alt="Club logo"
+                            alt="Academy logo"
                             className="w-24 h-24 object-contain border-2 border-black bg-white p-2"
                           />
                           <button
@@ -1488,11 +1488,11 @@ export default function SettingsPage() {
                   </div>
 
                   <TextAreaField
-                    label="Club Address"
+                    label="Academy Address"
                     icon={MapPin}
                     name="companyAddress"
                     value={settings?.companyAddress || ""}
-                    placeholder="Enter full Club address"
+                    placeholder="Enter full Academy address"
                     rows={3}
                     required
                     onChange={handleChange}
@@ -1806,7 +1806,7 @@ export default function SettingsPage() {
                       {
                         key: "whatsappNotifySubscription",
                         label: "Subscription Payment Verified / Rejected",
-                        desc: "Notify parent (with PDF receipt) and the club owner when a subscription payment is verified, and the parent when it's rejected",
+                        desc: "Notify parent (with PDF receipt) and the academy owner when a subscription payment is verified, and the parent when it's rejected",
                       },
                       {
                         key: "whatsappNotifyCheckIn",

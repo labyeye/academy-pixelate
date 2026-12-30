@@ -147,7 +147,7 @@ const designations: CrudConfig = {
       key: 'name',
       label: 'Designation Name',
       required: true,
-      placeholder: 'e.g. Head Coach',
+      placeholder: 'e.g. Head Coach, Teacher',
     },
     {
       key: 'department',
@@ -243,7 +243,7 @@ export default function ManageScreen({ navigation }: any) {
           },
           {
             title: 'Facilities',
-            sub: 'Sports facilities and rates',
+            sub: 'Rooms, studios, courts and rates',
             screen: 'Facilities',
             icon: MapPin,
             color: colors.orange,
@@ -257,7 +257,7 @@ export default function ManageScreen({ navigation }: any) {
           },
           {
             title: 'Coaching Plans',
-            sub: 'Sports plans and pricing',
+            sub: 'Plans and pricing',
             screen: 'Plans',
             icon: Gift,
             color: colors.purple,

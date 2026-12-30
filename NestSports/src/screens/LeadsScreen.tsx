@@ -1,6 +1,7 @@
 // Enquiries (mobile): admission pipeline — log an enquiry, book a trial,
 // follow up, waitlist, then enrol as a student or mark lost. Mirrors the web
 // LeadsPage. Backend: leadAPI (/api/leads).
+import { BatchPicker, GroupPicker } from '../components/GroupPickers';
 import React, { useCallback, useEffect, useState } from 'react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
@@ -136,6 +137,7 @@ export default function LeadsScreen() {
   const [open, setOpen] = useState<any>(null);
   const [note, setNote] = useState('');
   const [trial, setTrial] = useState('');
+  const [joinGroup, setJoinGroup] = useState('');
   const [follow, setFollow] = useState('');
 
   const load = useCallback(async () => {
@@ -166,6 +168,7 @@ export default function LeadsScreen() {
     setOpen(l);
     setNote('');
     setTrial(dateInput(l.trialDate));
+    setJoinGroup('');
     setFollow(dateInput(l.followUpDate));
   };
 
@@ -280,13 +283,12 @@ export default function LeadsScreen() {
           { text: 'Enrol', onPress: () => doConvert(l, sport) },
         ],
       );
-    if (l.sport) return go(l.sport);
-    if (Alert.prompt) {
-      return Alert.prompt('Sport', 'Which sport is the student joining?', s => {
-        if (s?.trim()) go(s.trim());
-      });
+    const group = l.sport || joinGroup;
+    if (!group) {
+      Alert.alert('Choose a group', 'Choose the group this student is joining.');
+      return;
     }
-    Alert.alert('Add a sport', 'Edit the enquiry and set a sport first.');
+    go(group);
   };
 
   const addNote = async () => {
@@ -480,15 +482,16 @@ export default function LeadsScreen() {
                 onChangeText={v => setForm({ ...form, email: v })}
                 keyboardType="email-address"
               />
-              <TextField
-                label="Sport interested in"
+              <GroupPicker
+                label="Group interested in"
                 value={form.sport}
-                onChangeText={v => setForm({ ...form, sport: v })}
+                onChange={v => setForm({ ...form, sport: v })}
               />
-              <TextField
+              <BatchPicker
                 label="Preferred batch"
+                group={form.sport}
                 value={form.batch}
-                onChangeText={v => setForm({ ...form, batch: v })}
+                onChange={v => setForm({ ...form, batch: v })}
               />
               <ChipSelect
                 label="Source"
@@ -596,6 +599,13 @@ export default function LeadsScreen() {
                     onChangeText={setFollow}
                   />
                   <Button title="Save follow-up" onPress={saveFollowUp} />
+                  {isOwner && !open.sport && (
+                    <GroupPicker
+                      label="Group to join"
+                      value={joinGroup}
+                      onChange={setJoinGroup}
+                    />
+                  )}
                   {isOwner && (
                     <Button
                       title="Enrol as student"

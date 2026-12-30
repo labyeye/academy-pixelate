@@ -36,7 +36,7 @@ import PlanPicker from "@/components/billing/PlanPicker";
 import { GST_RATE, getPlan, inr, priceFor, type PlanId } from "@/lib/plans";
 
 const STEPS: { id: Step; label: string }[] = [
-  { id: "company", label: "SportsClub" },
+  { id: "company", label: "Academy" },
   { id: "students", label: "Plan" },
   { id: "payment", label: "Payment" },
 ];
@@ -134,8 +134,8 @@ export default function OnboardingPage() {
   const handlePay = async () => {
     if (!user?.company && !companyForm) {
       toast({
-        title: "SportsClub details missing",
-        description: "Please go back and fill in your SportsClub details.",
+        title: "Academy details missing",
+        description: "Please go back and fill in your Academy details.",
         variant: "destructive",
       });
       return;
@@ -175,9 +175,9 @@ export default function OnboardingPage() {
       setTimeout(() => navigate("/welcome", { replace: true }), 1500);
     } catch (err: unknown) {
       const msg = getErrorMessage(err) || "Please try again.";
-      if (msg.includes("User already has a SportsClub")) {
+      if (msg.includes("User already has a")) {
         toast({
-          title: "SportsClub already exists",
+          title: "Academy already exists",
           description: "Redirecting...",
           variant: "destructive",
         });
@@ -218,7 +218,7 @@ export default function OnboardingPage() {
           <div>
             <div className="text-center mb-8">
               <h1 className="font-display font-bold text-3xl text-black mb-2">
-                Set up your SportsClub
+                Set up your Academy
               </h1>
               <p className="text-gray-500 font-medium text-sm">
                 Your legal and contact details

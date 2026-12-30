@@ -107,7 +107,7 @@ export default function WelcomePage() {
     return () => clearTimeout(t);
   }, [countdown, navigate]);
 
-  const companyName = user?.company?.name || "your SportsClub";
+  const companyName = user?.company?.name || "your Academy";
   const userName = user?.name?.split(" ")[0] || "there";
 
   return (

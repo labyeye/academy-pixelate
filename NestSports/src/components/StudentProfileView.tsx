@@ -49,7 +49,7 @@ export function StudentProfileView({
   const name = `${st.firstName || ''} ${st.lastName || ''}`.trim();
 
   const pills: Pill[] = [
-    { icon: Trophy, label: 'Sport', value: st.sport || '—' },
+    { icon: Trophy, label: 'Group', value: st.sport || '—' },
     { icon: Layers, label: 'Batch', value: st.batch || '—' },
     {
       icon: UserRound,

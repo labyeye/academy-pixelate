@@ -1,7 +1,8 @@
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { SportPicker } from "@/components/SportPicker";
+import { BatchPicker, SportPicker } from "@/components/SportPicker";
 import {
   studentAPI,
   employeeAPI,
@@ -73,7 +74,7 @@ import { ContentSkeleton } from "@/components/ui/content-skeleton";
 const STUDENT_FORM_TABS = [
   "Basic Info",
   "Contact",
-  "Sports Profile",
+  "Experience",
   "Guardians",
   "Subscription",
 ];
@@ -81,8 +82,8 @@ const STUDENT_FORM_TABS = [
 const STUDENT_IMPORT_HEADERS: ImportHeader[] = [
   { key: "firstName", label: "First Name", required: true, example: "Aarav" },
   { key: "lastName", label: "Last Name", required: true, example: "Mehta" },
-  { key: "sport", label: "Sport", required: true, example: "Tennis" },
-  { key: "batch", label: "Batch", required: false, example: "Morning U-12" },
+  { key: "sport", label: "Group", required: true, example: "Dance" },
+  { key: "batch", label: "Batch", required: false, example: "Morning Batch" },
   {
     key: "dateOfBirth",
     label: "Date of Birth",
@@ -510,7 +511,7 @@ export default function StudentsPage() {
     if (!form.firstName.trim() || !form.lastName.trim() || !form.sport.trim()) {
       toast({
         title: "Missing fields",
-        description: "First name, last name and sport are required",
+        description: "First name, last name and group are required",
         variant: "destructive",
       });
       return;
@@ -858,7 +859,7 @@ export default function StudentsPage() {
           onChange={(e) => setFilterSport(e.target.value)}
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
-          <option value="">All Sports</option>
+          <option value="">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -893,7 +894,7 @@ export default function StudentsPage() {
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
           <option value="name">Sort: Name</option>
-          <option value="sport">Sort: Sport</option>
+          <option value="sport">Sort: Group</option>
           <option value="enrollmentDate">Sort: Enrollment Date</option>
         </select>
         <button
@@ -1068,7 +1069,7 @@ export default function StudentsPage() {
                         <div>
                           <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                             <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />
-                            Sport *
+                            Group *
                           </label>
                           <SportPicker
                             value={form.sport}
@@ -1083,13 +1084,12 @@ export default function StudentsPage() {
                             <Layers className="w-3.5 h-3.5 text-[#024BAB]" />
                             Batch
                           </label>
-                          <input
+                          <BatchPicker
+                            group={form.sport}
                             value={form.batch}
-                            onChange={(e) =>
-                              setForm((p) => ({ ...p, batch: e.target.value }))
+                            onChange={(batch) =>
+                              setForm((p) => ({ ...p, batch }))
                             }
-                            placeholder="e.g. Morning U-12"
-                            className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
                           />
                         </div>
                         <div>
@@ -1205,16 +1205,16 @@ export default function StudentsPage() {
                             <Heart className="w-3.5 h-3.5 text-[#024BAB]" />
                             Relation
                           </label>
-                          <input
+                          <CreatableSelect
                             value={emergencyContactPerson.relation || ""}
-                            onChange={(e) =>
+                            options={["Father", "Mother", "Guardian", "Brother", "Sister", "Grandparent", "Spouse"]}
+                            placeholder="Select relation..."
+                            onChange={(relation) =>
                               setEmergencyContactPerson((p) => ({
                                 ...p,
-                                relation: e.target.value,
+                                relation,
                               }))
                             }
-                            placeholder="e.g. Father, Mother"
-                            className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
                           />
                         </div>
                         <div>
@@ -1439,7 +1439,7 @@ export default function StudentsPage() {
                     <div>
                       <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                         <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />
-                        Playing Level
+                        Competition Level
                       </label>
                       <select
                         value={sportsProfile.playingLevel || ""}
@@ -1863,7 +1863,7 @@ export default function StudentsPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs mb-3">
                     <div>
-                      <span className="text-muted-foreground">Sport: </span>
+                      <span className="text-muted-foreground">Group: </span>
                       <span className="font-bold text-black">{s.sport}</span>
                     </div>
                     <div>
@@ -1967,7 +1967,7 @@ export default function StudentsPage() {
                 <tr className="border-b-2 border-black bg-[#024BAB]/5">
                   {[
                     "Name",
-                    "Sport",
+                    "Group",
                     "Batch",
                     "Blood",
                     "Coach",
@@ -2296,11 +2296,11 @@ export default function StudentsPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="border-2 border-black bg-white p-4">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#024BAB] mb-3 flex items-center gap-1.5">
-                      <Trophy className="w-3.5 h-3.5" /> Sports Profile
+                      <Trophy className="w-3.5 h-3.5" /> Experience
                     </p>
                     <div className="grid grid-cols-2 gap-3">
                       <Field label="Experience" value={sp?.experienceLevel} />
-                      <Field label="Playing Level" value={sp?.playingLevel} />
+                      <Field label="Competition Level" value={sp?.playingLevel} />
                       <Field
                         label="Years Played"
                         value={sp?.yearsOfExperience}
@@ -2407,7 +2407,7 @@ export default function StudentsPage() {
             label: "Name",
             render: (r) => `${r.firstName} ${r.lastName}`,
           },
-          { key: "sport", label: "Sport" },
+          { key: "sport", label: "Group" },
           { key: "batch", label: "Batch" },
           { key: "coach", label: "Coach" },
         ]}

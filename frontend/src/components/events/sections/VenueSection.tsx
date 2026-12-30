@@ -1,3 +1,5 @@
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
+import { INDIA_STATES } from "@/data/indiaStatesAndCities";
 import {
   MapPin,
   Building2,
@@ -73,10 +75,13 @@ export function VenueSection({ value, onChange }: Props) {
             <Map className="w-3.5 h-3.5 text-[#024BAB]" />
             State
           </label>
-          <input
+          <CreatableSelect
             className={inputClass}
             value={value.state || ""}
-            onChange={(e) => onChange({ state: e.target.value })}
+            options={INDIA_STATES}
+            placeholder="Select state..."
+            addLabel=""
+            onChange={(state) => onChange({ state })}
           />
         </div>
         <div>

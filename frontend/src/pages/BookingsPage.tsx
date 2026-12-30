@@ -163,7 +163,7 @@ export default function BookingsPage() {
         const studRes = await studentAPI.getAll();
         setChildren(studRes.data);
       } else {
-        // Staff pick the student and any gear from the club's own lists.
+        // Staff pick the student and any gear from the academy's own lists.
         const [studRes, invRes] = await Promise.all([
           studentAPI
             .getAll({ status: "active", limit: "500" })
@@ -271,7 +271,7 @@ export default function BookingsPage() {
       if (res.payment?.amount > 0) {
         toast({
           title: "Booking confirmed",
-          description: `Fee ₹${res.payment.amount}: pay by UPI or at the club.`,
+          description: `Fee ₹${res.payment.amount}: pay by UPI or at the academy.`,
         });
         if (res.payment.upiUri) setUpiPay(res.payment);
         resetForm();

@@ -270,7 +270,7 @@ exports.updateCrmSubscription = async (req, res) => {
   }
 };
 
-// POST /api/crm/companies — create a brand-new SportsClub (Company + owner
+// POST /api/crm/companies — create a brand-new Academy (Company + owner
 // User + active Subscription) directly from the company's CRM dashboard,
 // for clients onboarded/paid offline. Mirrors billingController's
 // _createCompanyAndActivate, minus the PendingOrder/payment-gateway step.
@@ -311,7 +311,7 @@ exports.createCrmCompany = async (req, res) => {
     if (await Company.findOne({ email: companyEmail.toLowerCase().trim() })) {
       return res.status(409).json({
         success: false,
-        message: "A SportsClub with this email already exists",
+        message: "An Academy with this email already exists",
       });
     }
 
@@ -446,7 +446,7 @@ exports.createCrmCompany = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: "SportsClub created and subscription activated successfully",
+      message: "Academy created and subscription activated successfully",
       data: {
         company: {
           _id: company._id,

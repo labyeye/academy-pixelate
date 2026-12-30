@@ -1,6 +1,7 @@
+import { INDIA_STATES } from '../../../data/indiaStatesAndCities';
 import React from 'react';
 import { MapPin } from 'lucide-react-native';
-import { CollapsibleSection, TextField, ChipSelect } from '../../ui';
+import { CollapsibleSection, TextField, PickerField, ChipSelect } from '../../ui';
 
 export interface VenueData {
   name?: string;
@@ -31,13 +32,13 @@ export default function VenueSection({
         label="Venue Name"
         value={value.name || ''}
         onChangeText={t => set('name', t)}
-        placeholder="e.g. City Sports Complex"
+        placeholder="e.g. City Auditorium"
       />
       <TextField
         label="Hall / Ground / Court / Stage"
         value={value.hallGroundCourtStage || ''}
         onChangeText={t => set('hallGroundCourtStage', t)}
-        placeholder="e.g. Court 2"
+        placeholder="e.g. Main Hall"
       />
       <TextField
         label="Address"
@@ -50,10 +51,11 @@ export default function VenueSection({
         value={value.city || ''}
         onChangeText={t => set('city', t)}
       />
-      <TextField
+      <PickerField
         label="State"
         value={value.state || ''}
-        onChangeText={t => set('state', t)}
+        options={INDIA_STATES}
+        onChange={t => set('state', t)}
       />
       <TextField
         label="Pincode"

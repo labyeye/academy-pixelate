@@ -1,3 +1,4 @@
+import { notifyError } from '../utils/notifyError';
 import FadeInUp from './motion/FadeInUp';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
@@ -363,6 +364,7 @@ export function PickerField({
   disabledHint,
   required,
   icon: Icon,
+  onAdd,
 }: {
   label: string;
   value: string;
@@ -373,6 +375,9 @@ export function PickerField({
   disabledHint?: string;
   required?: boolean;
   icon?: LucideIcon;
+  // Lets the user add what they typed when it is not in the list; returns the
+  // name to use (save it first if it belongs to a list on the server).
+  onAdd?: (name: string) => Promise<string>;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -380,9 +385,24 @@ export function PickerField({
     ? options.filter(o => o.toLowerCase().includes(query.toLowerCase()))
     : options;
 
+  const typed = query.trim();
+  const canAdd =
+    !!onAdd &&
+    !!typed &&
+    !options.some(o => o.toLowerCase() === typed.toLowerCase());
+
   const close = () => {
     setOpen(false);
     setQuery('');
+  };
+
+  const add = async () => {
+    try {
+      onChange(await onAdd!(typed));
+      close();
+    } catch (e) {
+      notifyError(e);
+    }
   };
 
   return (
@@ -439,14 +459,22 @@ export function PickerField({
               </TouchableOpacity>
             </View>
             {/* Short lists need no search; long ones open without the keyboard. */}
-            {options.length > 8 ? (
+            {options.length > 8 || onAdd ? (
               <TextInput
                 style={[styles.fieldInput, { marginBottom: 10 }]}
-                placeholder="Search..."
+                placeholder={onAdd ? 'Search or type a new name' : 'Search...'}
+                maxLength={60}
                 placeholderTextColor={colors.muted}
                 value={query}
                 onChangeText={setQuery}
               />
+            ) : null}
+            {canAdd ? (
+              <TouchableOpacity style={styles.sheetRow} onPress={add}>
+                <Text style={[styles.sheetRowText, { color: colors.blue }]}>
+                  + Add "{typed}"
+                </Text>
+              </TouchableOpacity>
             ) : null}
             <FlatList
               data={filtered}

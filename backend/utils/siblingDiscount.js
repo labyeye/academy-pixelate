@@ -5,7 +5,7 @@ const Setting = require("../models/Setting");
 const LIVE = ["active", "pending_renewal", "paused"];
 const last10 = (p) => String(p || "").replace(/\D/g, "").slice(-10);
 
-// Applies the club's sibling discount: a student gets it when an
+// Applies the academy's sibling discount: a student gets it when an
 // earlier-enrolled sibling (shared guardian phone or parent login) already
 // holds a live subscription — so the first child always pays full price.
 function discounted(price, percent) {

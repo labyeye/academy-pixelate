@@ -590,7 +590,7 @@ const bulkImportStudents = asyncHandler(async (req, res) => {
         results.push({
           row: i + 1,
           status: "error",
-          message: "Missing required field (firstName, lastName, sport)",
+          message: "Missing required field (First Name, Last Name, Group)",
         });
         continue;
       }

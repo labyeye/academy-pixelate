@@ -247,7 +247,7 @@ export default function EventFormScreen({ route, navigation }: any) {
             label="Event Name"
             value={name}
             onChangeText={setName}
-            placeholder="e.g. Summer Football Cup"
+            placeholder="e.g. Annual Showcase 2027"
             required
             icon={Type}
           />

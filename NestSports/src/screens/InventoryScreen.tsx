@@ -1,3 +1,4 @@
+import { GroupPicker } from '../components/GroupPickers';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
@@ -72,7 +73,7 @@ import { notifyError } from '../utils/notifyError';
 const INVENTORY_IMPORT_HEADERS: ImportHeader[] = [
   { key: 'name', label: 'Item Name', required: true, example: 'Tennis Racket' },
   { key: 'category', label: 'Category', required: true, example: 'equipment' },
-  { key: 'sport', label: 'Sport', required: false, example: 'Tennis' },
+  { key: 'sport', label: 'Group', required: false, example: 'Dance' },
   {
     key: 'trackQuantity',
     label: 'Track Quantity',
@@ -797,7 +798,7 @@ export default function InventoryScreen() {
                 icon={Tag}
                 value={form.name}
                 onChangeText={v => setForm(p => ({ ...p, name: v }))}
-                placeholder="e.g. Tennis Racket"
+                placeholder="e.g. Guitar, Yoga Mat, Racket"
                 required
               />
               <ChipSelect
@@ -807,12 +808,10 @@ export default function InventoryScreen() {
                 value={form.category}
                 onChange={v => setForm(p => ({ ...p, category: v }))}
               />
-              <TextField
-                label="Sport"
+              <GroupPicker
                 icon={Trophy}
                 value={form.sport}
-                onChangeText={v => setForm(p => ({ ...p, sport: v }))}
-                placeholder="e.g. Tennis"
+                onChange={v => setForm(p => ({ ...p, sport: v }))}
               />
               <TextField
                 label="Total Quantity"

@@ -151,7 +151,7 @@ exports.convertLead = asyncHandler(async (req, res) => {
   const sport = (req.body.sport || lead.sport || "").trim();
   if (!sport) {
     res.status(400);
-    throw new Error("Sport is required to enrol");
+    throw new Error("Group is required to enrol");
   }
   const [firstName, ...rest] = lead.childName.trim().split(/\s+/);
   if (!consent.given(req.body)) {

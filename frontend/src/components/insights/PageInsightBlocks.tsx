@@ -68,12 +68,12 @@ export function StudentsInsights() {
     ...(d.inactive + d.onHold > 0
       ? [{ icon: UserX, color: RED, msg: `${d.inactive} inactive, ${d.onHold} on hold` }]
       : []),
-    ...(top ? [{ icon: Users, color: PURPLE, msg: `${top.name} is the biggest sport with ${top.value} students` }] : []),
+    ...(top ? [{ icon: Users, color: PURPLE, msg: `${top.name} is the biggest group with ${top.value} students` }] : []),
   ];
   return (
     <PageInsights insights={insights}>
       <MiniLine title="New Students" subtitle="Joined per month, last 6 months" data={d.joins.map((j: any) => ({ label: j.label, joined: j.value }))} series={[{ key: "joined", name: "Joined", color: PURPLE }]} />
-      <MiniBars title="Students by Sport" subtitle="Active students" data={d.bySport.map((s: any) => ({ label: s.name, students: s.value }))} series={[{ key: "students", name: "Students", color: BLUE }]} />
+      <MiniBars title="Students by Group" subtitle="Active students" data={d.bySport.map((s: any) => ({ label: s.name, students: s.value }))} series={[{ key: "students", name: "Students", color: BLUE }]} />
     </PageInsights>
   );
 }

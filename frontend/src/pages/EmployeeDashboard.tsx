@@ -773,7 +773,7 @@ export default function EmployeeDashboard() {
                           </p>
                           <p className="text-xs text-muted-foreground">
                             Thank you for your dedication and contribution to
-                            the SportsClub!
+                            the Academy!
                           </p>
                         </div>
                       </div>
@@ -860,7 +860,7 @@ export default function EmployeeDashboard() {
                     <div className="px-4 py-3 bg-[#024BAB] flex items-center gap-2">
                       <Megaphone className="w-4 h-4 text-white" />
                       <p className="text-xs font-bold uppercase tracking-wider text-white">
-                        SportsClub Announcements
+                        Academy Announcements
                       </p>
                     </div>
                     <div className="p-4 space-y-3">

@@ -149,7 +149,7 @@ export default function ChoosePlanScreen({ navigation }: any) {
           {plans.length === 0 ? (
             <EmptyState
               title="No coaching plans available yet"
-              sub="Ask the club to add a plan."
+              sub="Ask the academy to add a plan."
             />
           ) : (
             plans.map(p => {

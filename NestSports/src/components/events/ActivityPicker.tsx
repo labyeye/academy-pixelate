@@ -1,12 +1,17 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { ChipSelect, TextField } from '../ui';
+import { PickerField } from '../ui';
+import { GroupPicker, useGroupOptions } from '../GroupPickers';
 import {
   activityCategories,
   ActivityCategoryKey,
 } from '../../config/eventTypeConfig';
-import { colors, FONT } from '../../theme/colors';
 
+const SUGGESTIONS = Object.values(activityCategories)
+  .flatMap(c => c.activities as readonly string[])
+  .filter(a => a !== 'Custom');
+
+// Competitions ("sports" category) only accept students of the chosen group,
+// so they pick a real group. Other events may use any activity name.
 export default function ActivityPicker({
   activityCategory,
   value,
@@ -16,69 +21,25 @@ export default function ActivityPicker({
   value: string;
   onChange: (v: string) => void;
 }) {
-  const isSports = activityCategory === 'sports';
-  const suggestions =
-    (activityCategory &&
-      (activityCategories as any)[activityCategory]?.activities) ||
-    [];
-
-  if (isSports) {
+  const { groups } = useGroupOptions();
+  if (activityCategory === 'sports') {
     return (
-      <ChipSelect
-        label="Activity"
-        options={suggestions as readonly string[]}
+      <GroupPicker
+        label="Group / Activity"
         value={value}
         onChange={onChange}
+        required
       />
     );
   }
-
   return (
-    <View style={{ marginBottom: 14 }}>
-      <TextField
-        label="Activity"
-        value={value}
-        onChangeText={onChange}
-        placeholder="e.g. Classical Dance"
-        required
-      />
-      {suggestions.length > 0 ? (
-        <View style={styles.suggestRow}>
-          {suggestions.map((s: string) => (
-            <TouchableOpacity
-              key={s}
-              onPress={() => onChange(s)}
-              style={[styles.chip, value === s && styles.chipActive]}
-            >
-              <Text
-                style={[styles.chipText, value === s && styles.chipTextActive]}
-              >
-                {s}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      ) : null}
-    </View>
+    <PickerField
+      label="Group / Activity"
+      value={value}
+      onChange={onChange}
+      options={[...new Set([...groups, ...SUGGESTIONS])]}
+      onAdd={async name => name}
+      required
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  suggestRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
-  chip: {
-    borderWidth: 2,
-    borderRadius: 8,
-    borderColor: '#D1D5DB',
-    backgroundColor: colors.white,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
-  chipActive: { backgroundColor: colors.blue, borderColor: colors.black },
-  chipText: {
-    fontFamily: FONT.bold,
-    fontWeight: '400',
-    fontSize: 11,
-    color: colors.black,
-  },
-  chipTextActive: { color: colors.white },
-});

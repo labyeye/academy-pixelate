@@ -226,7 +226,7 @@ export default function ParentHomeScreen({ navigation }: any) {
 
         <View style={styles.kpiGrid}>
           <KpiTile
-            label="Sport"
+            label="Group"
             value={child?.sport || '—'}
             sub={child?.batch}
             color={colors.blue}

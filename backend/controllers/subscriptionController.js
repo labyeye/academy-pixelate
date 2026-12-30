@@ -297,7 +297,7 @@ const getSubscriptions = asyncHandler(async (req, res) => {
 // remaining balance — validates the amount, and for "qr" (UPI) payments the
 // mandatory UTR/transaction/screenshot proof; for "cash" self-declared
 // payments there's no digital proof to check, so those fields are skipped.
-// Either way this appends a *pending* entry to payments[] for the club to
+// Either way this appends a *pending* entry to payments[] for the academy to
 // verify — a parent self-declaring "I paid cash" is not auto-verified like
 // the staff-recorded cash flow (handleCashPayment) is.
 async function handlePaymentSubmission(req, res, { subscription }) {
@@ -360,12 +360,12 @@ async function handlePaymentSubmission(req, res, { subscription }) {
     method,
   });
 
-  // Anyone can type 12 digits, so nothing counts as paid until the club has seen the money.
+  // Anyone can type 12 digits, so nothing counts as paid until the academy has seen the money.
   notifyPaymentToCheck(subscription, subscription.payments[subscription.payments.length - 1]);
 
   res.json({
     success: true,
-    message: "Submitted — waiting for the club to verify.",
+    message: "Submitted — waiting for the academy to verify.",
     data: subscription,
   });
 }
@@ -584,7 +584,7 @@ async function handleCashPayment(req, res, { subscription }) {
 const recordCashSubscription = asyncHandler(async (req, res) => {
   if (req.user.role === "parent") {
     res.status(403);
-    throw new Error("Only the club owner or staff can record a cash payment");
+    throw new Error("Only the academy owner or staff can record a cash payment");
   }
   const { studentId, planId, billingCycle = "monthly" } = req.body;
 
@@ -670,7 +670,7 @@ const recordCashSubscription = asyncHandler(async (req, res) => {
 const recordCashTopUp = asyncHandler(async (req, res) => {
   if (req.user.role === "parent") {
     res.status(403);
-    throw new Error("Only the club owner or staff can record a cash payment");
+    throw new Error("Only the academy owner or staff can record a cash payment");
   }
   const subscription = await StudentSubscription.findOne({
     _id: req.params.id,
@@ -720,7 +720,7 @@ const submitInstallmentPayment = asyncHandler(async (req, res) => {
 const verifyQrPayment = asyncHandler(async (req, res) => {
   if (req.user.role === "parent") {
     res.status(403);
-    throw new Error("Only the club owner or staff can confirm a payment");
+    throw new Error("Only the academy owner or staff can confirm a payment");
   }
   const subscription = await StudentSubscription.findOne({
     _id: req.params.id,
@@ -777,7 +777,7 @@ const verifyQrPayment = asyncHandler(async (req, res) => {
 const rejectQrPayment = asyncHandler(async (req, res) => {
   if (req.user.role === "parent") {
     res.status(403);
-    throw new Error("Only the club owner or staff can review a payment");
+    throw new Error("Only the academy owner or staff can review a payment");
   }
   const subscription = await StudentSubscription.findOne({
     _id: req.params.id,

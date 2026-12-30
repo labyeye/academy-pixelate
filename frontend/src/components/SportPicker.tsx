@@ -1,114 +1,71 @@
 import { useEffect, useState } from "react";
 import { sportAPI } from "@/services/api";
-import type { Sport } from "@/types/hrms";
+import { useAuth } from "@/contexts/AuthContext";
+import { notifyError } from "@/hooks/use-toast";
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
 
-interface SportPickerProps {
+interface PickerProps {
   value: string;
-  onChange: (sport: string) => void;
+  onChange: (v: string) => void;
   className?: string;
   required?: boolean;
+  placeholder?: string;
 }
 
-// Shared dropdown for picking a sport on both the student and coach forms,
-// backed by the per-academy Sport list so headcounts can be tallied per sport.
-export function SportPicker({
-  value,
-  onChange,
-  className,
-  required,
-}: SportPickerProps) {
-  const [sports, setSports] = useState<Sport[]>([]);
-  const [adding, setAdding] = useState(false);
-  const [newName, setNewName] = useState("");
+interface GroupOptions {
+  groups: string[];
+  batches: { sport?: string; batch: string }[];
+}
 
+export function useGroupOptions() {
+  const [data, setData] = useState<GroupOptions>({ groups: [], batches: [] });
   useEffect(() => {
     sportAPI
-      .getAll()
-      .then((res: any) =>
-        setSports((res.data || []).filter((s: Sport) => s.active !== false)),
-      );
+      .options()
+      .then((r: any) => setData(r.data))
+      .catch(notifyError);
   }, []);
+  return data;
+}
 
-  const selectClass =
-    className ||
-    "w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none bg-white";
-
-  const handleAddConfirm = async () => {
-    const name = newName.trim();
-    if (!name) {
-      setAdding(false);
-      return;
-    }
-    const res: any = await sportAPI.create({ name });
-    const created: Sport = res.data;
-    setSports((prev) =>
-      prev.some((s) => s._id === created._id)
-        ? prev
-        : [...prev, created].sort((a, b) => a.name.localeCompare(b.name)),
-    );
-    onChange(created.name);
-    setAdding(false);
-  };
-
-  if (adding) {
-    return (
-      <div className="flex gap-2">
-        <input
-          autoFocus
-          value={newName}
-          onChange={(e) => setNewName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              handleAddConfirm();
-            }
-            if (e.key === "Escape") setAdding(false);
-          }}
-          placeholder="New group name"
-          className={selectClass}
-        />
-        <button
-          type="button"
-          onClick={handleAddConfirm}
-          className="border-2 border-black px-3 text-sm font-bold shrink-0"
-        >
-          Add
-        </button>
-        <button
-          type="button"
-          onClick={() => setAdding(false)}
-          className="border-2 border-black px-3 text-sm font-bold shrink-0"
-        >
-          X
-        </button>
-      </div>
-    );
-  }
-
+/**
+ * Picks a group (Dance, Maths, Cricket…). The database field is still called
+ * `sport`; every screen shows it as "Group". Only owners can create one.
+ */
+export function SportPicker(props: PickerProps) {
+  const { user } = useAuth();
+  const isOwner = user?.role === "super_admin" || user?.role === "hr_manager";
+  const { groups } = useGroupOptions();
   return (
-    <select
-      value={value}
-      required={required}
-      onChange={(e) => {
-        if (e.target.value === "__add__") {
-          setNewName("");
-          setAdding(true);
-          return;
-        }
-        onChange(e.target.value);
+    <CreatableSelect
+      placeholder="Select group..."
+      {...props}
+      options={groups}
+      addLabel={isOwner ? "+ Add new group" : ""}
+      onAdd={async (name) => {
+        const r: any = await sportAPI.create({ name });
+        return r.data.name;
       }}
-      className={selectClass}
-    >
-      <option value="">Select group...</option>
-      {sports.map((s) => (
-        <option key={s._id} value={s.name}>
-          {s.name}
-        </option>
-      ))}
-      {value && !sports.some((s) => s.name === value) && (
-        <option value={value}>{value}</option>
-      )}
-      <option value="__add__">+ Add new group</option>
-    </select>
+    />
+  );
+}
+
+/** Picks a batch already used by students or the timetable, or adds a new name. */
+export function BatchPicker({
+  group,
+  ...props
+}: PickerProps & { group?: string }) {
+  const { batches } = useGroupOptions();
+  return (
+    <CreatableSelect
+      placeholder="Select batch..."
+      {...props}
+      options={[
+        ...new Set(
+          batches.filter((b) => !group || b.sport === group).map((b) => b.batch),
+        ),
+      ]}
+      addLabel="+ Add new batch"
+    />
   );
 }

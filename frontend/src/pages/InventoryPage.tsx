@@ -2,6 +2,7 @@
 // assignment to students/coaches with return tracking, and Excel bulk import
 // (INVENTORY_IMPORT_HEADERS). Backend: inventoryAPI.
 
+import { SportPicker } from "@/components/SportPicker";
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
@@ -55,7 +56,7 @@ const INVENTORY_IMPORT_HEADERS: ImportHeader[] = [
     required: true,
     example: "equipment",
   },
-  { key: "sport", label: "Sport", required: false, example: "Tennis" },
+  { key: "sport", label: "Group", required: false, example: "Dance" },
   {
     key: "trackQuantity",
     label: "Track Quantity",
@@ -580,7 +581,7 @@ export default function InventoryPage() {
           onChange={(e) => setFilterSport(e.target.value)}
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
-          <option value="">All Sports</option>
+          <option value="">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -719,7 +720,7 @@ export default function InventoryPage() {
                     onChange={(e) =>
                       setForm((p) => ({ ...p, name: e.target.value }))
                     }
-                    placeholder="e.g. Tennis Racket"
+                    placeholder="e.g. Guitar, Yoga Mat, Racket"
                     className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
                   />
                 </div>
@@ -747,15 +748,12 @@ export default function InventoryPage() {
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                     <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />
-                    Sport
+                    Group
                   </label>
-                  <input
-                    value={form.sport}
-                    onChange={(e) =>
-                      setForm((p) => ({ ...p, sport: e.target.value }))
-                    }
-                    className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
-                  />
+                  <SportPicker
+                value={form.sport}
+                onChange={(sport) => setForm((p) => ({ ...p, sport }))}
+              />
                 </div>
                 <div>
                   <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
@@ -974,7 +972,7 @@ export default function InventoryPage() {
                 onChange={(e) =>
                   setAssignForm((f) => ({ ...f, notes: e.target.value }))
                 }
-                placeholder="e.g. for weekend tournament"
+                placeholder="e.g. for weekend event"
                 className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
               />
             </div>
@@ -1119,7 +1117,7 @@ export default function InventoryPage() {
                   {[
                     "Item",
                     "Category",
-                    "Sport",
+                    "Group",
                     "Available / Total",
                     "Reorder Threshold",
                     "Status",

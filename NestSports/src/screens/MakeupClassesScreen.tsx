@@ -1,5 +1,6 @@
 // Make-up classes (mobile): reschedule a missed class, notify parents, then
 // mark attended / missed. Mirrors web MakeupClassesPage. Backend: makeupAPI.
+import { BatchPicker } from '../components/GroupPickers';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
@@ -316,10 +317,11 @@ export default function MakeupClassesScreen() {
                 value={form.startTime}
                 onChangeText={v => setForm({ ...form, startTime: v })}
               />
-              <TextField
+              <BatchPicker
                 label="Batch to attend"
+                group={picked?.sport}
                 value={form.batch}
-                onChangeText={v => setForm({ ...form, batch: v })}
+                onChange={v => setForm({ ...form, batch: v })}
               />
               <TextField
                 label="Note"

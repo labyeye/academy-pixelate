@@ -83,7 +83,7 @@ export default function RegisterPage() {
               setForm({ ...form, email: e.target.value });
               setError("");
             }}
-            placeholder="you@sportsclub.com"
+            placeholder="you@academy.com"
             className="w-full px-4 py-3 border-2 border-black text-sm font-medium bg-white focus:outline-none transition-colors"
             required
             autoComplete="email"

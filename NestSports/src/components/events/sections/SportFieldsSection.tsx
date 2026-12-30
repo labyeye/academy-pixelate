@@ -64,7 +64,7 @@ export default function SportFieldsSection({
         keyboardType="numeric"
       />
       <TextField
-        label="Player Limit"
+        label="Members per Team"
         value={String(value.playerLimit ?? '')}
         onChangeText={t => set('playerLimit', t)}
         keyboardType="numeric"

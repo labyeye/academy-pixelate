@@ -97,7 +97,7 @@ export function SportFieldsSection({
         <div>
           <label className={labelClass}>
             <UsersRound className="w-3.5 h-3.5 text-[#024BAB]" />
-            Player Limit
+            Members per Team
           </label>
           <input
             type="number"

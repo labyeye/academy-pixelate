@@ -2,6 +2,7 @@
 // price, weekly schedule/timings — with CRUD and Excel bulk import
 // (PLAN_IMPORT_HEADERS). Backend: sportsPlanAPI.
 
+import { SportPicker } from "@/components/SportPicker";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { sportsPlanAPI } from "@/services/api";
@@ -100,7 +101,7 @@ function timingLabel(p: Plan): string {
 
 const PLAN_IMPORT_HEADERS: ImportHeader[] = [
   { key: "name", label: "Plan Name", required: true, example: "Elite Tennis" },
-  { key: "sport", label: "Sport", required: true, example: "Tennis" },
+  { key: "sport", label: "Group", required: true, example: "Dance" },
   {
     key: "monthlyPrice",
     label: "Monthly Price",
@@ -244,7 +245,7 @@ export default function PlansPage() {
     if (!form.name.trim() || !form.sport.trim() || !form.monthlyPrice) {
       toast({
         title: "Missing fields",
-        description: "Name, sport and monthly price are required",
+        description: "Name, group and monthly price are required",
         variant: "destructive",
       });
       return;
@@ -396,7 +397,7 @@ export default function PlansPage() {
           <Search className="w-4 h-4 shrink-0" />
           <input
             type="text"
-            placeholder="Search by plan name or sport..."
+            placeholder="Search by plan name or group..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="bg-transparent text-sm outline-none w-full font-medium"
@@ -407,7 +408,7 @@ export default function PlansPage() {
           onChange={(e) => setFilterSport(e.target.value)}
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
-          <option value="">All Sports</option>
+          <option value="">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -431,7 +432,7 @@ export default function PlansPage() {
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
           <option value="name">Sort: Name</option>
-          <option value="sport">Sort: Sport</option>
+          <option value="sport">Sort: Group</option>
           <option value="monthlyPrice">Sort: Monthly Price</option>
           <option value="sessionsPerWeek">Sort: Sessions/Week</option>
         </select>
@@ -464,21 +465,19 @@ export default function PlansPage() {
                 onChange={(e) =>
                   setForm((p) => ({ ...p, name: e.target.value }))
                 }
-                placeholder="e.g. Tennis - 3x/week"
+                placeholder="e.g. Dance - 3x/week"
                 className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
               />
             </div>
             <div>
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                 <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />
-                Sport *
+                Group *
               </label>
-              <input
+              <SportPicker
                 value={form.sport}
-                onChange={(e) =>
-                  setForm((p) => ({ ...p, sport: e.target.value }))
-                }
-                className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
+                onChange={(sport) => setForm((p) => ({ ...p, sport }))}
+                required
               />
             </div>
             <div className="md:col-span-2">
@@ -745,7 +744,7 @@ export default function PlansPage() {
                 <tr className="border-b-2 border-black bg-[#024BAB]/5">
                   {[
                     "Name",
-                    "Sport",
+                    "Group",
                     "Sessions/Week",
                     "Timing",
                     "Monthly",
@@ -838,7 +837,7 @@ export default function PlansPage() {
         }
         previewColumns={[
           { key: "name", label: "Name" },
-          { key: "sport", label: "Sport" },
+          { key: "sport", label: "Group" },
           { key: "monthlyPrice", label: "Monthly Price" },
           { key: "yearlyPrice", label: "Yearly Price" },
         ]}

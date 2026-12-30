@@ -36,6 +36,7 @@ import {
   ChipSelect,
   ToggleRow,
 } from '../components/ui';
+import { formatDateOrDash } from '../utils/format';
 import { colors, FONT } from '../theme/colors';
 import SlideInCard from '../components/motion/SlideInCard';
 import { BackTitle, headerBtn } from '../components/ScreenHeader';
@@ -322,9 +323,9 @@ export default function LeaveScreen() {
                         l.days ?? '-'
                       } day(s)${l.isHalfDay ? ' (half day)' : ''}`,
                       l.startDate
-                        ? `${(l.startDate || '').split('T')[0]} → ${
-                            (l.endDate || '').split('T')[0]
-                          }`
+                        ? `${formatDateOrDash(l.startDate)} → ${formatDateOrDash(
+                            l.endDate,
+                          )}`
                         : '',
                     ]
                       .filter(Boolean)

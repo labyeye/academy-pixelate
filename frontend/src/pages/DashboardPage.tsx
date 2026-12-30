@@ -1248,7 +1248,7 @@ export default function DashboardPage() {
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                               <div>
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
-                                  Sport / Batch
+                                  Group / Batch
                                 </p>
                                 <p className="font-medium text-black">
                                   {sub.student?.sport || "—"}

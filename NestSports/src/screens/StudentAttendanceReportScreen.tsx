@@ -166,7 +166,7 @@ export default function StudentAttendanceReportScreen() {
         { key: 'student', label: 'Student' },
         { key: 'studentId', label: 'Student ID' },
         { key: 'batch', label: 'Batch' },
-        { key: 'sport', label: 'Sport' },
+        { key: 'sport', label: 'Group' },
         { key: 'date', label: 'Date' },
         { key: 'status', label: 'Status' },
         { key: 'checkIn', label: 'Check In' },
@@ -226,7 +226,7 @@ export default function StudentAttendanceReportScreen() {
       <FilterPills
         inset
         options={[
-          { value: '', label: 'All Sports' },
+          { value: '', label: 'All Groups' },
           ...sports.map(s => ({ value: s, label: s })),
         ]}
         value={sport}

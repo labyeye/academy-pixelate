@@ -1,3 +1,4 @@
+import { GroupPicker } from '../components/GroupPickers';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
@@ -47,7 +48,18 @@ import { useAuth } from '../contexts/AuthContext';
 import { notifyError } from '../utils/notifyError';
 import ExportAction from '../components/common/ExportAction';
 
-const TYPES = ['court', 'pool', 'turf', 'gym', 'equipment', 'other'] as const;
+const TYPES = [
+  'classroom',
+  'studio',
+  'hall',
+  'lab',
+  'court',
+  'pool',
+  'turf',
+  'gym',
+  'equipment',
+  'other',
+] as const;
 
 const SORT_OPTIONS: SortOption[] = [
   { key: 'name', label: 'Name' },
@@ -58,7 +70,7 @@ const SORT_OPTIONS: SortOption[] = [
 
 const EMPTY_FORM = {
   name: '',
-  type: 'court' as (typeof TYPES)[number],
+  type: 'classroom' as (typeof TYPES)[number],
   sport: '',
   capacity: '1',
   hourlyFee: '0',
@@ -155,7 +167,7 @@ export default function FacilitiesScreen() {
     setEditingFacility(f);
     setForm({
       name: f.name || '',
-      type: f.type || 'court',
+      type: f.type || 'other',
       sport: f.sport || '',
       capacity: String(f.capacity ?? '1'),
       hourlyFee: String(f.hourlyFee ?? '0'),
@@ -226,7 +238,7 @@ export default function FacilitiesScreen() {
               cols={[
                 { header: 'Name', value: (r: any) => r.name },
                 { header: 'Type', value: (r: any) => r.type },
-                { header: 'Sport', value: (r: any) => r.sport },
+                { header: 'Group', value: (r: any) => r.sport },
                 { header: 'Capacity', value: (r: any) => r.capacity },
                 { header: 'Hourly Fee', value: (r: any) => r.hourlyFee },
               ]}
@@ -255,7 +267,7 @@ export default function FacilitiesScreen() {
         }
       />
       <View style={{ padding: 16, paddingBottom: 0, flex: 1 }}>
-        <Text style={styles.subtitle}>Sports facilities and hourly rates</Text>
+        <Text style={styles.subtitle}>Rooms, studios, courts and hourly rates</Text>
 
 
         <SearchBar
@@ -368,7 +380,7 @@ export default function FacilitiesScreen() {
               icon={Tag}
               value={form.name}
               onChangeText={v => setForm(p => ({ ...p, name: v }))}
-              placeholder="e.g. Court 1"
+              placeholder="e.g. Room 1, Dance Studio, Court 1"
               required
             />
             <ChipSelect
@@ -378,12 +390,10 @@ export default function FacilitiesScreen() {
               value={form.type}
               onChange={v => setForm(p => ({ ...p, type: v }))}
             />
-            <TextField
-              label="Sport"
+            <GroupPicker
               icon={Trophy}
               value={form.sport}
-              onChangeText={v => setForm(p => ({ ...p, sport: v }))}
-              placeholder="e.g. Tennis"
+              onChange={v => setForm(p => ({ ...p, sport: v }))}
             />
             <TextField
               label="Capacity"

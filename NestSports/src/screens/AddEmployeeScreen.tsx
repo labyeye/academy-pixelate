@@ -1,3 +1,5 @@
+import { INDIAN_BANKS } from '../constants/indianBanks';
+import { GroupPicker } from '../components/GroupPickers';
 import React, { useEffect, useState } from 'react';
 import {
   ScrollView,
@@ -12,7 +14,7 @@ import {
 } from 'react-native';
 import { todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { employeeAPI, departmentAPI, shiftAPI } from '../api/client';
+import { employeeAPI, departmentAPI, designationAPI, shiftAPI } from '../api/client';
 import {
   DateTimeField,
   Button,
@@ -137,6 +139,21 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
   );
   const [departments, setDepartments] = useState<any[]>([]);
   const [shifts, setShifts] = useState<any[]>([]);
+  const [designations, setDesignations] = useState<string[]>([]);
+  useEffect(() => {
+    designationAPI
+      .getAll()
+      .then((r: any) =>
+        setDesignations([
+          ...new Set<string>(
+            r.data
+              .filter((d: any) => d.status !== 'inactive')
+              .map((d: any) => d.name),
+          ),
+        ]),
+      )
+      .catch(notifyError);
+  }, []);
   const [cityOther, setCityOther] = useState(() => {
     const s = editing?.state,
       c = editing?.city;
@@ -394,10 +411,14 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
             </Text>
           )}
           {text('phone', 'Phone', { keyboardType: 'phone-pad' })}
-          {text('designation', 'Designation', {
-            placeholder: 'e.g. Head Coach',
-            required: true,
-          })}
+          <PickerField
+            label="Designation"
+            value={form.designation}
+            onChange={v => set('designation', v)}
+            options={designations}
+            onAdd={async name => name}
+            required
+          />
           <ChipSelect
             label="Role"
             options={ROLES}
@@ -405,7 +426,9 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
             onChange={v => set('role', v)}
           />
           {form.role === 'coach' &&
-            text('sport', 'Sport', { placeholder: 'e.g. Football' })}
+            (
+              <GroupPicker value={form.sport} onChange={v => set('sport', v)} />
+            )}
           <ChipSelect
             label="Employment Type"
             options={EMPLOYMENT_TYPES}
@@ -514,7 +537,13 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
         </CollapsibleSection>
 
         <CollapsibleSection title="Bank & Statutory">
-          {text('bankName', 'Bank Name')}
+          <PickerField
+            label="Bank Name"
+            value={form.bankName}
+            onChange={v => set('bankName', v)}
+            options={INDIAN_BANKS.filter(b => b !== 'Other')}
+            onAdd={async name => name}
+          />
           {text('bankAccount', 'Account Number', { keyboardType: 'numeric' })}
           {text('accountHolderName', 'Account Holder Name')}
           {text('ifscCode', 'IFSC Code')}

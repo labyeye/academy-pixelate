@@ -42,7 +42,7 @@ import { notifyError } from '../utils/notifyError';
 
 const PLAN_IMPORT_HEADERS: ImportHeader[] = [
   { key: 'name', label: 'Plan Name', required: true, example: 'Elite Tennis' },
-  { key: 'sport', label: 'Sport', required: true, example: 'Tennis' },
+  { key: 'sport', label: 'Group', required: true, example: 'Dance' },
   {
     key: 'monthlyPrice',
     label: 'Monthly Price',
@@ -106,7 +106,7 @@ function timingLabel(p: any): string {
 
 const SORT_OPTIONS: SortOption[] = [
   { key: 'name', label: 'Name' },
-  { key: 'sport', label: 'Sport' },
+  { key: 'sport', label: 'Group' },
   { key: 'monthlyPrice', label: 'Monthly Price' },
   { key: 'sessionsPerWeek', label: 'Sessions/Week' },
 ];
@@ -273,13 +273,13 @@ export default function PlansScreen({ navigation }: any) {
         }
       />
       <View style={{ padding: 16, paddingBottom: 0, flex: 1 }}>
-        <Text style={styles.subtitle}>Available sports coaching plans</Text>
+        <Text style={styles.subtitle}>Available coaching plans</Text>
 
 
         <SearchBar
           value={searchInput}
           onChangeText={setSearchInput}
-          placeholder="Search plans by name or sport..."
+          placeholder="Search plans by name or group..."
         />
 
         <FlatList

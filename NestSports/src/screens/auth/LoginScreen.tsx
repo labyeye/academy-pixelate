@@ -533,6 +533,8 @@ export default function LoginScreen({ navigation }: any) {
                     placeholderTextColor={C.textLight}
                     secureTextEntry={!showPw}
                     autoComplete="password"
+                    returnKeyType="go"
+                    onSubmitEditing={handleLogin}
                   />
                   <TouchableOpacity
                     onPress={() => setShowPw(p => !p)}

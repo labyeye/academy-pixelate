@@ -125,10 +125,15 @@ app.use(
 );
 
 // Usage/health metrics for the CRM dashboard (page views, active users, crashes, API success).
-const tele = require("./utils/telemetry")("CRM_API_SECRET");
+const crmCfg = require("./utils/crmReportConfig");
+const crmReports = require("./utils/crmReports")(crmCfg);
+const tele = require("./utils/telemetry")("CRM_API_SECRET", crmReports.activity);
 app.use(tele.middleware);
 app.use("/api/telemetry", tele.ingest);
 app.use("/api/crm/metrics", tele.metrics);
+app.use("/api/crm/adoption", tele.guard, crmReports.router);
+app.use("/api/crm/insights", tele.guard, require("./utils/usageInsights")(crmCfg));
+app.use("/api/crm", require("./utils/crmBilling")(crmCfg, tele.guard));
 app.use(
   "/api/crm/accounts",
   require("./utils/crmAccounts")(

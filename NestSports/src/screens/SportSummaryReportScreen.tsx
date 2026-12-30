@@ -96,19 +96,19 @@ export default function SportSummaryReportScreen() {
           feeStatus: r.feeStatus,
         })),
         `sport_summary_${sport}.xlsx`,
-        'Sport',
+        'Group',
       );
     } else {
       exportRowsToExcel(
         [
-          { key: 'sport', label: 'Sport' },
+          { key: 'sport', label: 'Group' },
           { key: 'total', label: 'Total' },
           { key: 'active', label: 'Active' },
           { key: 'revenue', label: 'Revenue' },
         ],
         summaryRows,
         'sport_summary_report.xlsx',
-        'Sports',
+        'Groups',
       );
     }
   };
@@ -118,7 +118,7 @@ export default function SportSummaryReportScreen() {
   return (
     <SafeAreaView edges={['top']} style={styles.screen}>
       <View style={styles.header}>
-        <BackTitle title="Sport-wise Summary" />
+        <BackTitle title="Group-wise Summary" />
         <TouchableOpacity onPress={onExport} style={headerBtn} hitSlop={8}>
           <Download size={22} color={colors.black} />
         </TouchableOpacity>
@@ -127,7 +127,7 @@ export default function SportSummaryReportScreen() {
       <FilterPills
         inset
         options={[
-          { value: '', label: 'All Sports' },
+          { value: '', label: 'All Groups' },
           ...sports.map(s => ({ value: s, label: s })),
         ]}
         value={sport}
@@ -144,7 +144,7 @@ export default function SportSummaryReportScreen() {
           }
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={
-            <EmptyState title="No students for this sport" icon={Trophy} />
+            <EmptyState title="No students for this group" icon={Trophy} />
           }
           renderItem={({ item }) => (
             <Card>
@@ -180,7 +180,7 @@ export default function SportSummaryReportScreen() {
           }
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={
-            <EmptyState title="No sports found" icon={Trophy} />
+            <EmptyState title="No groups found" icon={Trophy} />
           }
           renderItem={({ item }) => (
             <TouchableOpacity

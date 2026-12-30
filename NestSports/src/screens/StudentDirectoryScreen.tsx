@@ -137,7 +137,7 @@ export default function StudentDirectoryScreen() {
       [
         { field: 'Name', value: `${st?.firstName} ${st?.lastName}` },
         { field: 'Student ID', value: st?.studentId },
-        { field: 'Sport', value: st?.sport },
+        { field: 'Group', value: st?.sport },
         { field: 'Batch', value: st?.batch },
         { field: 'Status', value: st?.status },
         {
@@ -179,7 +179,7 @@ export default function StudentDirectoryScreen() {
       <FilterPills
         inset
         options={[
-          { value: '', label: 'All Sports' },
+          { value: '', label: 'All Groups' },
           ...sports.map(s => ({ value: s, label: s })),
         ]}
         value={sport}
@@ -212,7 +212,7 @@ export default function StudentDirectoryScreen() {
             <Card accentColor={statusColor} style={{ padding: 0 }}>
               <Row
                 title={`${s.firstName} ${s.lastName}`}
-                subtitle={`${s.studentId} · ${s.sport || 'No sport'} · ${
+                subtitle={`${s.studentId} · ${s.sport || 'No group'} · ${
                   s.batch || 'No batch'
                 }`}
                 onPress={() => openProfile(s._id)}

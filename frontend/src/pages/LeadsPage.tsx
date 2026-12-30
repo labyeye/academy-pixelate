@@ -2,6 +2,7 @@
 // follow up, waitlist, then convert into a Student (or mark lost with a
 // reason). Backend: leadAPI (/api/leads).
 
+import { BatchPicker, SportPicker } from "@/components/SportPicker";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { leadAPI } from "@/services/api";
@@ -145,6 +146,7 @@ export default function LeadsPage() {
   const [open, setOpen] = useState<Lead | null>(null);
   const [note, setNote] = useState("");
   const [trial, setTrial] = useState("");
+  const [joinGroup, setJoinGroup] = useState("");
   const [follow, setFollow] = useState("");
 
   const fail = (e: unknown) =>
@@ -184,6 +186,7 @@ export default function LeadsPage() {
     setOpen(l);
     setNote("");
     setTrial(dateInput(l.trialDate));
+    setJoinGroup("");
     setFollow(dateInput(l.followUpDate));
   };
 
@@ -259,10 +262,10 @@ export default function LeadsPage() {
   };
 
   const convert = async (l: Lead) => {
-    let sport = l.sport || "";
+    const sport = l.sport || joinGroup;
     if (!sport) {
-      sport = (window.prompt("Which sport is the student joining?") || "").trim();
-      if (!sport) return;
+      toast({ title: "Choose a group for this student first" });
+      return;
     }
     if (
       !(await confirmDialog(
@@ -492,17 +495,16 @@ export default function LeadsPage() {
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
             <div className="grid grid-cols-2 gap-3">
-              <input
-                className={inp}
-                placeholder="Sport interested in"
+              <SportPicker
+                placeholder="Group interested in"
                 value={form.sport}
-                onChange={(e) => setForm({ ...form, sport: e.target.value })}
+                onChange={(sport) => setForm({ ...form, sport })}
               />
-              <input
-                className={inp}
+              <BatchPicker
+                group={form.sport}
                 placeholder="Preferred batch"
                 value={form.batch}
-                onChange={(e) => setForm({ ...form, batch: e.target.value })}
+                onChange={(batch) => setForm({ ...form, batch })}
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -629,6 +631,13 @@ export default function LeadsPage() {
                     </div>
                   </label>
                 </div>
+                {isOwner && !open.sport && (
+                  <SportPicker
+                    placeholder="Group to join *"
+                    value={joinGroup}
+                    onChange={setJoinGroup}
+                  />
+                )}
                 {isOwner && (
                   <button
                     onClick={() => convert(open)}

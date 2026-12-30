@@ -184,6 +184,7 @@ function RootNavigatorContent() {
     <NavigationContainer
       key={user?.id}
       ref={navigationRef}
+      onReady={() => trackNavState(navigationRef.getRootState())}
       onStateChange={trackNavState}
     >
       <Stack.Navigator
@@ -455,7 +456,7 @@ function RootNavigatorContent() {
             <Stack.Screen
               name="SportSummaryReport"
               component={SportSummaryReportScreen}
-              options={{ title: 'Sport-wise Summary' }}
+              options={{ title: 'Group-wise Summary' }}
             />
             <Stack.Screen
               name="GuardianContactList"

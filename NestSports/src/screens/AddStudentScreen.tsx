@@ -1,3 +1,4 @@
+import { BatchPicker, GroupPicker } from '../components/GroupPickers';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ScrollView,
@@ -290,7 +291,7 @@ export default function AddStudentScreen({ navigation, route }: any) {
     if (!firstName.trim() || !lastName.trim() || !sport.trim()) {
       Alert.alert(
         'Missing fields',
-        'First name, last name and sport are required',
+        'First name, last name and group are required',
       );
       return;
     }
@@ -499,19 +500,8 @@ export default function AddStudentScreen({ navigation, route }: any) {
               justifyContent: 'center',
             }}
           >
-            <TextField
-              label="Sport"
-              value={sport}
-              onChangeText={setSport}
-              placeholder="e.g. Football"
-              required
-            />
-            <TextField
-              label="Batch"
-              value={batch}
-              onChangeText={setBatch}
-              placeholder="e.g. Morning U-12"
-            />
+            <GroupPicker value={sport} onChange={setSport} required />
+            <BatchPicker group={sport} value={batch} onChange={setBatch} />
           </View>
           <ChipSelect
             label="Gender"
@@ -555,11 +545,20 @@ export default function AddStudentScreen({ navigation, route }: any) {
 
         <CollapsibleSection title="Emergency Contact">
           <TextField label="Name" value={ecName} onChangeText={setEcName} />
-          <TextField
+          <PickerField
             label="Relation"
             value={ecRelation}
-            onChangeText={setEcRelation}
-            placeholder="e.g. Father, Mother"
+            onChange={setEcRelation}
+            options={[
+              'Father',
+              'Mother',
+              'Guardian',
+              'Brother',
+              'Sister',
+              'Grandparent',
+              'Spouse',
+            ]}
+            onAdd={async name => name}
           />
           <TextField
             label="Phone Number"
@@ -628,7 +627,7 @@ export default function AddStudentScreen({ navigation, route }: any) {
           </View>
         </CollapsibleSection>
 
-        <CollapsibleSection title="Sports Profile">
+        <CollapsibleSection title="Experience">
           <ChipSelect
             label="Experience Level"
             options={EXPERIENCE_LEVELS}
@@ -647,7 +646,7 @@ export default function AddStudentScreen({ navigation, route }: any) {
             keyboardType="number-pad"
           />
           <ChipSelect
-            label="Playing Level"
+            label="Competition Level"
             options={PLAYING_LEVELS}
             value={playingLevel as any}
             onChange={setPlayingLevel}

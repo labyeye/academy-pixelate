@@ -56,7 +56,7 @@ const getSubscription = asyncHandler(async (req, res) => {
   if (!company)
     return res
       .status(404)
-      .json({ success: false, message: "SportsClub not found" });
+      .json({ success: false, message: "Academy not found" });
   const subscription = await Subscription.findOne({
     company: company._id,
   }).populate("company", "name email");
@@ -85,7 +85,7 @@ const getInvoices = asyncHandler(async (req, res) => {
   if (!company)
     return res
       .status(404)
-      .json({ success: false, message: "SportsClub not found" });
+      .json({ success: false, message: "Academy not found" });
   const invoices = await Invoice.find({ company: company._id })
     .populate(
       "company",
@@ -201,12 +201,12 @@ const createOrder = asyncHandler(async (req, res) => {
     } = companyDetails || {};
     if (!name || !phone) {
       res.status(400);
-      throw new Error("SportsClub name and phone are required");
+      throw new Error("Academy name and phone are required");
     }
     const emailToUse = email || req.user.email;
     if (await Company.findOne({ email: emailToUse })) {
       res.status(400);
-      throw new Error("SportsClub email already exists");
+      throw new Error("Academy email already exists");
     }
     newCompanyDetails = {
       name,
@@ -373,12 +373,12 @@ async function _createCompanyAndActivateSteps({
   if (existingCompany) {
     await PendingOrder.deleteOne({ _id: pendingOrder._id });
     res.status(400);
-    throw new Error("User already has a SportsClub");
+    throw new Error("User already has an Academy");
   }
   if (await Company.findOne({ email: pendingOrder.companyEmail })) {
     await PendingOrder.deleteOne({ _id: pendingOrder._id });
     res.status(400);
-    throw new Error("SportsClub email already exists");
+    throw new Error("Academy email already exists");
   }
 
   const company = await saga.create(Company, {
@@ -508,7 +508,7 @@ async function _createCompanyAndActivateSteps({
 
   res.status(201).json({
     success: true,
-    message: "SportsClub created and subscription activated successfully",
+    message: "Academy created and subscription activated successfully",
     data: {
       company: {
         _id: company._id,

@@ -669,7 +669,7 @@ export default function StudentAttendanceScreen() {
                   { label: 'Status', value: statusLabel },
                   { label: 'Check In', value: ciTime },
                   { label: 'Check Out', value: coTime },
-                  { label: 'Sport', value: st?.sport },
+                  { label: 'Group', value: st?.sport },
                   { label: 'Batch', value: st?.batch },
                   { label: 'Plan', value: st?.activePlan?.name },
                   {

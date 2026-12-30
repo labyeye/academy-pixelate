@@ -308,7 +308,7 @@ export default function DocumentsScreen() {
         <FilterPills
           options={[
             { value: '', label: 'All' },
-            ...DOC_TYPES.map(t => ({ value: t, label: t.replace(/_/g, ' ') })),
+            ...DOC_TYPES.map(t => ({ value: t, label: (t[0].toUpperCase() + t.slice(1)).replace(/_/g, ' ') })),
           ]}
           value={docType}
           onChange={setDocType}

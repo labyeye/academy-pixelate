@@ -236,7 +236,7 @@ export default function DashboardScreen() {
         <FadeInUp delay={80} style={styles.tableCard}>
           <View style={[styles.tr, styles.thRow]}>
             <Text style={[styles.th, { flex: 2.2 }]}>Student</Text>
-            <Text style={[styles.th, { flex: 1.3 }]}>Sport</Text>
+            <Text style={[styles.th, { flex: 1.3 }]}>Group</Text>
             <Text style={[styles.th, { flex: 1.2, textAlign: 'right' }]}>
               Joined
             </Text>

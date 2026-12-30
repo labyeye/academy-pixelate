@@ -2,6 +2,7 @@
 // GST and IFSC validation (regexes below), logo and payment QR upload
 // (settingsAPI). Web counterpart: frontend/src/pages/SettingsPage.tsx.
 
+import { INDIA_STATES } from '../data/indiaStatesAndCities';
 import React, { useCallback, useEffect, useState } from 'react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import {
@@ -59,6 +60,7 @@ import { setDisabledFeatures } from '../utils/disabledFeatures';
 import {
   Card,
   SectionTitle,
+  PickerField,
   TextField,
   ChipSelect,
   Button,
@@ -324,9 +326,9 @@ export default function SettingsScreen() {
   const validate = (): string | null => {
     if (tab === 'general') {
       if (!settings?.companyName?.trim())
-        return 'Please fill in: SportsClub Name';
+        return 'Please fill in: Academy Name';
       if (!settings?.companyAddress?.trim())
-        return 'Please fill in: SportsClub Address';
+        return 'Please fill in: Academy Address';
       if (settings?.companyPhone && !/^\d{10}$/.test(settings.companyPhone))
         return 'Phone number must be 10 digits';
       if (settings?.companyGST && !GST_REGEX.test(settings.companyGST))
@@ -377,7 +379,7 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView edges={['top']} style={styles.screen}>
       <ScreenHeader title="Settings" />
-      <Text style={styles.subtitle}>SportsClub & app configuration</Text>
+      <Text style={styles.subtitle}>Academy & app configuration</Text>
 
       <View style={styles.dropWrap}>
         <TouchableOpacity
@@ -450,7 +452,7 @@ export default function SettingsScreen() {
       >
         {tab === 'general' && (
           <Card>
-            <SectionTitle title="SportsClub / General Info" />
+            <SectionTitle title="Academy / General Info" />
             <View style={styles.logoRow}>
               <TouchableOpacity onPress={handleLogoPick} style={styles.logoBox}>
                 {settings?.logoUrl ? (
@@ -471,7 +473,7 @@ export default function SettingsScreen() {
               />
             </View>
             <TextField
-              label="SportsClub Name"
+              label="Academy Name"
               icon={Building2}
               required
               value={settings?.companyName || ''}
@@ -499,7 +501,7 @@ export default function SettingsScreen() {
               placeholder="22AAAAA0000A1Z5"
             />
             <TextField
-              label="Club PAN"
+              label="Academy PAN"
               icon={CreditCard}
               value={settings?.companyPAN || ''}
               onChangeText={v => set({ companyPAN: v.toUpperCase() })}
@@ -527,7 +529,7 @@ export default function SettingsScreen() {
               onChangeText={v => set({ companyWebsite: v })}
             />
             <TextField
-              label="SportsClub Address"
+              label="Academy Address"
               icon={MapPin}
               required
               multiline
@@ -639,7 +641,7 @@ export default function SettingsScreen() {
             />
             <ToggleRow
               label="Notify on Subscription Payment"
-              sub="Notify parent and club owner when a subscription payment is verified or rejected"
+              sub="Notify parent and academy owner when a subscription payment is verified or rejected"
               value={settings?.whatsappNotifySubscription ?? true}
               onChange={v => set({ whatsappNotifySubscription: v })}
             />
@@ -838,11 +840,12 @@ export default function SettingsScreen() {
               value={settings?.currency || 'INR'}
               onChange={v => set({ currency: v })}
             />
-            <TextField
+            <PickerField
               label="State (for PT slab)"
               icon={MapPin}
               value={settings?.state || ''}
-              onChangeText={v => set({ state: v })}
+              options={INDIA_STATES}
+              onChange={v => set({ state: v })}
             />
             <TextField
               label="Employee Code Prefix"

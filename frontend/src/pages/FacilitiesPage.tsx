@@ -1,6 +1,7 @@
 // Facilities (web): courts/grounds/rooms with capacity and hourly fee.
 // Bookings are handled in BookingsPage. Backend: facilityAPI.
 
+import { SportPicker } from "@/components/SportPicker";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { facilityAPI } from "@/services/api";
@@ -38,6 +39,19 @@ interface Facility {
 
 type SortKey = "name" | "type" | "capacity" | "hourlyFee";
 
+const FACILITY_TYPES = [
+  "classroom",
+  "studio",
+  "hall",
+  "lab",
+  "court",
+  "pool",
+  "turf",
+  "gym",
+  "equipment",
+  "other",
+];
+
 export default function FacilitiesPage() {
   const { toast } = useToast();
   const [facilities, setFacilities] = useState<Facility[]>([]);
@@ -47,7 +61,7 @@ export default function FacilitiesPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
-    type: "court",
+    type: "classroom",
     sport: "",
     capacity: "1",
     hourlyFee: "0",
@@ -124,7 +138,7 @@ export default function FacilitiesPage() {
   const resetForm = () => {
     setForm({
       name: "",
-      type: "court",
+      type: "classroom",
       sport: "",
       capacity: "1",
       hourlyFee: "0",
@@ -251,7 +265,7 @@ export default function FacilitiesPage() {
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
           <option value="">All Types</option>
-          {["court", "pool", "turf", "gym", "equipment", "other"].map((t) => (
+          {FACILITY_TYPES.map((t) => (
             <option key={t} value={t}>
               {t}
             </option>
@@ -262,7 +276,7 @@ export default function FacilitiesPage() {
           onChange={(e) => setFilterSport(e.target.value)}
           className="border-2 border-black bg-white px-3 py-2 text-sm font-semibold outline-none"
         >
-          <option value="">All Sports</option>
+          <option value="">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -320,7 +334,7 @@ export default function FacilitiesPage() {
                 onChange={(e) =>
                   setForm((p) => ({ ...p, name: e.target.value }))
                 }
-                placeholder="e.g. Court 1"
+                placeholder="e.g. Room 1, Dance Studio, Court 1"
                 className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
               />
             </div>
@@ -336,7 +350,7 @@ export default function FacilitiesPage() {
                 }
                 className="w-full border-2 border-black px-3 py-2 text-sm font-medium bg-white outline-none"
               >
-                {["court", "pool", "turf", "gym", "equipment", "other"].map(
+                {FACILITY_TYPES.map(
                   (t) => (
                     <option key={t} value={t}>
                       {t}
@@ -348,14 +362,11 @@ export default function FacilitiesPage() {
             <div>
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                 <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />
-                Sport
+                Group
               </label>
-              <input
+              <SportPicker
                 value={form.sport}
-                onChange={(e) =>
-                  setForm((p) => ({ ...p, sport: e.target.value }))
-                }
-                className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none"
+                onChange={(sport) => setForm((p) => ({ ...p, sport }))}
               />
             </div>
             <div>
@@ -470,7 +481,7 @@ export default function FacilitiesPage() {
                   {[
                     "Name",
                     "Type",
-                    "Sport",
+                    "Group",
                     "Capacity",
                     "Hourly Fee",
                     "Actions",

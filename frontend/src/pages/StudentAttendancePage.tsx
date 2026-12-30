@@ -717,7 +717,7 @@ export default function StudentAttendancePage() {
                   <tr className="border-b-2 border-black bg-[#024BAB]/5">
                     {[
                       "Student",
-                      "Sport / Batch",
+                      "Group / Batch",
                       singleTime ? "Time" : "Check In / Out",
                       "Status",
                       "",

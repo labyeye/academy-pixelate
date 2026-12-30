@@ -338,8 +338,8 @@ export default function SubscriptionsPage() {
         title: "Submitted",
         description:
           qrMethod === "qr"
-            ? "The club will check your UTR and send the receipt."
-            : "Waiting for the club to confirm the cash.",
+            ? "The academy will check your UTR and send the receipt."
+            : "Waiting for the academy to confirm the cash.",
       });
       setShowQrModal(false);
       setQrTopUpSub(null);
@@ -805,7 +805,7 @@ export default function SubscriptionsPage() {
               <>
                 <p className="text-sm text-muted-foreground mb-3">
                   Scan the QR code below, complete the payment, then submit the
-                  12-digit UTR from your UPI app. The club checks it and then
+                  12-digit UTR from your UPI app. The academy checks it and then
                   marks the fee paid.
                 </p>
                 <div className="mb-4">
@@ -828,7 +828,7 @@ export default function SubscriptionsPage() {
               </>
             ) : (
               <p className="text-sm text-muted-foreground mb-3">
-                Paid the club in cash? Enter the amount below — the club will
+                Paid the academy in cash? Enter the amount below — the academy will
                 verify it once they've received the cash.
               </p>
             )}

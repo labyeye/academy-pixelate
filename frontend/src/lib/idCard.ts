@@ -135,7 +135,7 @@ export const FIELD_OPTIONS: { key: FieldKey; label: string; group: string }[] =
     { key: "issueDate", label: "Issue date (today)", group: "Employee" },
     { key: "fullName", label: "Student name", group: "Student" },
     { key: "studentId", label: "Student ID", group: "Student" },
-    { key: "sport", label: "Sport", group: "Student" },
+    { key: "sport", label: "Group", group: "Student" },
     { key: "batch", label: "Batch", group: "Student" },
     { key: "dateOfBirth", label: "Date of birth", group: "Student" },
     { key: "bloodGroup", label: "Blood group", group: "Student" },
@@ -288,8 +288,8 @@ export const SAMPLE_STUDENT = {
   firstName: "Aarav",
   lastName: "Sharma",
   studentId: "STU0001",
-  sport: "Football",
-  batch: "Morning U-12",
+  sport: "Dance",
+  batch: "Morning Batch",
   bloodGroup: "B+",
   dateOfBirth: "2014-08-12",
   enrollmentDate: "2025-04-01",
@@ -314,7 +314,7 @@ export function toStudentTemplate(t: IdCardTemplate): IdCardTemplate {
       .replace(/Emp\.? ?ID/gi, "ID")
       .replace(/Email/gi, "Guardian")
       .replace(/Phone|Ph\b/gi, "Guardian ph")
-      .replace(/Designation/gi, "Sport")
+      .replace(/Designation/gi, "Group")
       .replace(/Department|Dept/gi, "Batch");
   const side = (sd: IdSide): IdSide => ({
     ...sd,

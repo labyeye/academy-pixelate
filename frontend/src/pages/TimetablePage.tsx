@@ -1,8 +1,10 @@
 // Batch timetable: owners add weekly slots per (sport, batch); staff see all;
 // parents see only their children's batches (filtered server-side).
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
+import { BatchPicker, SportPicker } from "@/components/SportPicker";
 import { useState, useEffect, useCallback } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { coachingAPI } from "@/services/api";
+import { coachingAPI, facilityAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { notifyError } from "@/hooks/use-toast";
 import { CalendarDays, Plus, Trash2 } from "lucide-react";
@@ -25,6 +27,14 @@ export default function TimetablePage() {
     venue: "",
   });
   const [days, setDays] = useState<number[]>([]);
+  const [venues, setVenues] = useState<string[]>([]);
+  useEffect(() => {
+    if (!canEdit) return;
+    facilityAPI
+      .getAll({ limit: "200" })
+      .then((r: any) => setVenues(r.data.map((x: any) => x.name)))
+      .catch(notifyError);
+  }, [canEdit]);
 
   const load = useCallback(
     () =>
@@ -58,7 +68,7 @@ export default function TimetablePage() {
         Batch Timetable
       </h1>
       <p className="text-sm text-muted-foreground mb-4">
-        Weekly training slots for each batch.
+        Weekly class slots for each batch.
       </p>
 
       {canEdit && (
@@ -66,18 +76,17 @@ export default function TimetablePage() {
           onSubmit={add}
           className="border-2 border-black p-3 mb-4 flex flex-wrap gap-2 items-end"
         >
-          <input
+          <SportPicker
             required
-            placeholder="Sport"
             value={f.sport}
-            onChange={(e) => setF({ ...f, sport: e.target.value })}
+            onChange={(sport) => setF({ ...f, sport })}
             className={input}
           />
-          <input
+          <BatchPicker
             required
-            placeholder="Batch (as on student)"
+            group={f.sport}
             value={f.batch}
-            onChange={(e) => setF({ ...f, batch: e.target.value })}
+            onChange={(batch) => setF({ ...f, batch })}
             className={input}
           />
           <input
@@ -94,10 +103,12 @@ export default function TimetablePage() {
             onChange={(e) => setF({ ...f, endTime: e.target.value })}
             className={input}
           />
-          <input
+          <CreatableSelect
             placeholder="Venue"
+            options={venues}
             value={f.venue}
-            onChange={(e) => setF({ ...f, venue: e.target.value })}
+            onChange={(venue) => setF({ ...f, venue })}
+            addLabel="+ Other venue"
             className={input}
           />
           <div className="flex gap-1">

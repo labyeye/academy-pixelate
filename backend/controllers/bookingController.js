@@ -201,7 +201,7 @@ const createBooking = asyncHandler(async (req, res) => {
   const hours = (endH * 60 + endM - (startH * 60 + startM)) / 60;
   const fee = Math.max(0, Math.round(facility.hourlyFee * hours));
 
-  // Gear is staff-only; parents book the slot, the club hands out equipment.
+  // Gear is staff-only; parents book the slot, the academy hands out equipment.
   const requestedItems =
     req.user.role !== "parent" && Array.isArray(items) ? items : [];
 
@@ -237,7 +237,7 @@ const createBooking = asyncHandler(async (req, res) => {
     return res.status(201).json({ success: true, data: booking });
   }
 
-  // Fee: the parent pays the club by UPI (or at the desk); staff mark it paid.
+  // Fee: the parent pays the academy by UPI (or at the desk); staff mark it paid.
   const upi = await upiOf(req.user.company);
   res.status(201).json({
     success: true,

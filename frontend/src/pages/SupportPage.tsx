@@ -582,9 +582,9 @@ export default function SupportPage() {
                   {selectedTicket.replies?.map((r: any, idx: number) => (
                     <div key={idx} className="text-xs">
                       <p className="font-bold text-black">
-                        {r.user?.name || "System"}{" "}
+                        {r.user?.name || r.authorName || "Support team"}{" "}
                         <span className="text-[9px] font-normal uppercase text-muted-foreground">
-                          ({r.user?.role})
+                          ({r.user?.role || "support"})
                         </span>
                       </p>
                       <p className="text-muted-foreground mt-0.5 whitespace-pre-wrap">

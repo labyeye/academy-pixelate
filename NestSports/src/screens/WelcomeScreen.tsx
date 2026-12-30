@@ -50,7 +50,7 @@ export default function WelcomeScreen({ navigation }: any) {
     <SafeAreaView edges={['top']} style={styles.container}>
       <View style={styles.card}>
         <Text style={styles.logo}>
-          Nest<Text style={{ color: colors.orange }}>Sports</Text>
+          Nest<Text style={{ color: colors.orange }}>Academy</Text>
         </Text>
         <Text style={styles.heading}>Welcome aboard!</Text>
         <Text style={styles.subtext}>

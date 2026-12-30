@@ -34,6 +34,10 @@ export async function pickAndParseExcelFile(
 
   const headerRow = (raw[0] as string[]).map(h => String(h).trim());
   const labelToKey: Record<string, string> = {};
+  // The field key works too, so sheets made with an older label still import.
+  headers.forEach(h => {
+    labelToKey[h.key.toLowerCase()] = h.key;
+  });
   headers.forEach(h => {
     labelToKey[h.label.toLowerCase()] = h.key;
   });

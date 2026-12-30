@@ -74,7 +74,7 @@ const EMPLOYEE_IMPORT_HEADERS: ImportHeader[] = [
     key: 'email',
     label: 'Email',
     required: true,
-    example: 'rahul@sportsclub.com',
+    example: 'rahul@academy.com',
   },
   {
     key: 'designation',

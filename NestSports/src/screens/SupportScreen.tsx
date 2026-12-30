@@ -331,7 +331,7 @@ export default function SupportScreen() {
                     (r: any, idx: number) => (
                       <View key={idx} style={styles.threadItem}>
                         <Text style={styles.threadAuthor}>
-                          {r.user?.name || 'System'}
+                          {r.user?.name || r.authorName || 'Support team'}
                           {r.user?.role ? ` (${r.user.role})` : ''}
                         </Text>
                         <Text style={styles.threadMessage}>{r.message}</Text>

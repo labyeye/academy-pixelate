@@ -1,3 +1,5 @@
+import { INDIAN_BANKS } from "@/lib/indianBanks";
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +13,7 @@ import { exportRowsToExcel } from "@/utils/excelImportExport";
 import {
   employeeAPI,
   departmentAPI,
+  designationAPI,
   loanAPI,
   transactionAPI,
   shiftAPI,
@@ -332,6 +335,21 @@ export default function EmployeesPage() {
   }>({ show: false, type: "success", title: "", message: "" });
 
   const [importModal, setImportModal] = useState(false);
+  const [designations, setDesignations] = useState<string[]>([]);
+  useEffect(() => {
+    designationAPI
+      .getAll()
+      .then((r: any) =>
+        setDesignations([
+          ...new Set<string>(
+            r.data
+              .filter((d: any) => d.status !== "inactive")
+              .map((d: any) => d.name),
+          ),
+        ]),
+      )
+      .catch(notifyError);
+  }, []);
 
   const empParams = useCallback(
     (pageNum: number): Record<string, string> => {
@@ -654,7 +672,7 @@ export default function EmployeesPage() {
       key: "email",
       label: "Email",
       required: true,
-      example: "rahul@sportsclub.com",
+      example: "rahul@academy.com",
     },
     {
       key: "designation",
@@ -1688,7 +1706,7 @@ export default function EmployeesPage() {
                               setForm({ ...form, email: e.target.value })
                             }
                             className="border-2 border-black w-full px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#024BAB]/30"
-                            placeholder="employee@sportsclub.com"
+                            placeholder="employee@academy.com"
                           />
                         </div>
 
@@ -1697,15 +1715,16 @@ export default function EmployeesPage() {
                             <Briefcase className="w-3.5 h-3.5 text-[#024BAB]" />{" "}
                             Designation <span className="text-red-500">*</span>
                           </label>
-                          <input
-                            type="text"
+                          <CreatableSelect
                             required
                             value={form.designation}
-                            onChange={(e) =>
-                              setForm({ ...form, designation: e.target.value })
+                            options={designations}
+                            placeholder="Select designation..."
+                            addLabel="+ Other designation"
+                            onChange={(designation) =>
+                              setForm({ ...form, designation })
                             }
-                            className="border-2 border-black w-full px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#024BAB]/30"
-                            placeholder="e.g. Senior Engineer"
+                            className="border-2 border-black w-full px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-[#024BAB]/30"
                           />
                         </div>
                         <div>
@@ -1810,7 +1829,7 @@ export default function EmployeesPage() {
                         <div>
                           <label className="flex items-center gap-1.5 text-xs font-bold text-black mb-1">
                             <Trophy className="w-3.5 h-3.5 text-[#024BAB]" />{" "}
-                            Sport
+                            Group
                           </label>
                           <SportPicker
                             value={form.sport}
@@ -2969,7 +2988,7 @@ export default function EmployeesPage() {
                         <div>
                           <label className="flex items-center gap-1.5 text-xs font-bold text-black mb-1">
                             <Building2 className="w-3.5 h-3.5 text-[#024BAB]" />{" "}
-                            Previous SportsClub
+                            Previous Academy
                           </label>
                           <input
                             type="text"
@@ -3267,14 +3286,13 @@ export default function EmployeesPage() {
                             <Landmark className="w-3.5 h-3.5 text-[#024BAB]" />{" "}
                             Bank Name
                           </label>
-                          <input
-                            type="text"
+                          <CreatableSelect
                             value={form.bankName}
-                            onChange={(e) =>
-                              setForm({ ...form, bankName: e.target.value })
-                            }
-                            className="border-2 border-black w-full px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#024BAB]/30"
-                            placeholder="e.g. SBI, HDFC, ICICI"
+                            options={INDIAN_BANKS.filter((b) => b !== "Other")}
+                            placeholder="Select bank..."
+                            addLabel="+ Other bank"
+                            onChange={(bankName) => setForm({ ...form, bankName })}
+                            className="border-2 border-black w-full px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-[#024BAB]/30"
                           />
                         </div>
                       </div>
@@ -3818,7 +3836,7 @@ export default function EmployeesPage() {
                     {[
                       ["Qualification", viewEmp.qualification],
                       ["Experience", viewEmp.totalExperience],
-                      ["Previous SportsClub", viewEmp.previousCompany],
+                      ["Previous Academy", viewEmp.previousCompany],
                     ]
                       .filter(([, v]) => v)
                       .map(([label, value]) => (

@@ -152,7 +152,7 @@ export default function ParentReportPage() {
     const out: string[][] = [
       ["Student ID", s.studentId || "—"],
       ["Name", `${s.firstName || ""} ${s.lastName || ""}`.trim()],
-      ["Sport", s.sport || "—"],
+      ["Group", s.sport || "—"],
       ["Batch", s.batch || "—"],
       ["Coach", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
       ["Status", (s.status || "").toUpperCase()],

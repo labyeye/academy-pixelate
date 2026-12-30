@@ -360,7 +360,7 @@ const REPORTS: ReportDef[] = [
   {
     id: "student-attendance-report",
     name: "Student Attendance Report",
-    desc: "Datewise present, absent and excused status for students, filterable by month, batch and sport.",
+    desc: "Datewise present, absent and excused status for students, filterable by month, batch and group.",
     category: "student",
     icon: BarChart2,
     available: true,
@@ -384,7 +384,7 @@ const REPORTS: ReportDef[] = [
   {
     id: "student-directory",
     name: "Student Directory",
-    desc: "Full student list with contact, batch, sport and guardian details.",
+    desc: "Full student list with contact, batch, group and guardian details.",
     category: "student",
     icon: Users,
     available: true,
@@ -431,8 +431,8 @@ const REPORTS: ReportDef[] = [
   },
   {
     id: "student-sport-summary",
-    name: "Sport-wise Summary",
-    desc: "Summary of students grouped by sport with counts and subscriptions.",
+    name: "Group-wise Summary",
+    desc: "Students in each group with counts and subscriptions.",
     category: "student",
     icon: BarChart2,
     available: true,
@@ -3298,7 +3298,7 @@ function EmployeeReportGen({
   );
 }
 
-// Student Attendance report: datewise status per student, filterable by month, batch and sport.
+// Student Attendance report: datewise status per student, filterable by month, batch and group.
 function StudentAttendanceReportGen({
   company,
 }: {
@@ -3369,7 +3369,7 @@ function StudentAttendanceReportGen({
     "Date",
     "Student",
     "Student ID",
-    "Sport",
+    "Group",
     "Batch",
     "Status",
     "Check In",
@@ -3430,7 +3430,7 @@ function StudentAttendanceReportGen({
           ))}
         </NbSelect>
         <NbSelect value={sport} onChange={setSport} className="w-40">
-          <option value="all">All Sports</option>
+          <option value="all">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -3519,7 +3519,7 @@ function StudentSubscriptionReportGen({
 
   const headers = [
     "Student",
-    "Sport",
+    "Group",
     "Plan",
     "Billing Cycle",
     "Amount",
@@ -3641,7 +3641,7 @@ function StudentFeeReportGen({
   const headers = [
     "Student",
     "Student ID",
-    "Sport",
+    "Group",
     "Batch",
     "Plan",
     "Billing Cycle",
@@ -4011,7 +4011,7 @@ function guardianRelationName(guardians: any[] | undefined): string {
   return g?.name || "—";
 }
 
-// Student Directory: full student list with contact, batch, sport and guardian details.
+// Student Directory: full student list with contact, batch, group and guardian details.
 function StudentDirectoryGen({
   company,
 }: {
@@ -4053,7 +4053,7 @@ function StudentDirectoryGen({
   const headers = [
     "Student ID",
     "Student",
-    "Sport",
+    "Group",
     "Batch",
     "Status",
     "Coach",
@@ -4091,7 +4091,7 @@ function StudentDirectoryGen({
     const out: string[][] = [
       ["Student ID", s.studentId || "—"],
       ["Name", `${s.firstName || ""} ${s.lastName || ""}`.trim()],
-      ["Sport", s.sport || "—"],
+      ["Group", s.sport || "—"],
       ["Batch", s.batch || "—"],
       ["Coach", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
       ["Status", (s.status || "").toUpperCase()],
@@ -4147,7 +4147,7 @@ function StudentDirectoryGen({
           />
         </div>
         <NbSelect value={sport} onChange={setSport} className="w-40">
-          <option value="all">All Sports</option>
+          <option value="all">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -4331,7 +4331,7 @@ function StudentPerformanceGen({
 
   const headers = [
     "Student",
-    "Sport",
+    "Group",
     "Batch",
     "Attendance %",
     "Tournaments Participated",
@@ -4350,7 +4350,7 @@ function StudentPerformanceGen({
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3">
         <NbSelect value={sport} onChange={setSport} className="w-40">
-          <option value="all">All Sports</option>
+          <option value="all">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -4447,7 +4447,7 @@ function StudentEnrollmentGen({
     setLoading(false);
   }
 
-  const headers = ["Type", "Student", "Student ID", "Sport", "Batch", "Date"];
+  const headers = ["Type", "Student", "Student ID", "Group", "Batch", "Date"];
   const rows = data.map((e) => [
     e.type === "enrolled" ? "Enrolled" : "Exited",
     e.student ? `${e.student.firstName} ${e.student.lastName}` : "—",
@@ -4554,7 +4554,7 @@ function BatchSummaryGen({
   }
 
   const headers = batch
-    ? ["Student", "Sport", "Attendance %", "Fee Status"]
+    ? ["Student", "Group", "Attendance %", "Fee Status"]
     : ["Batch", "Total", "Active", "Inactive", "On Hold"];
   const rows = batch
     ? data.map((r) => [
@@ -4632,7 +4632,7 @@ function BatchSummaryGen({
   );
 }
 
-// Sport Summary: students and fees grouped by sport.
+// Sport Summary: students and fees per group.
 function SportSummaryGen({
   company,
 }: {
@@ -4671,7 +4671,7 @@ function SportSummaryGen({
 
   const headers = sport
     ? ["Student", "Batch", "Attendance %", "Fee Status"]
-    : ["Sport", "Total", "Active", "Revenue"];
+    : ["Group", "Total", "Active", "Revenue"];
   const rows = sport
     ? data.map((r) => [
         r.student ? `${r.student.firstName} ${r.student.lastName}` : "—",
@@ -4690,7 +4690,7 @@ function SportSummaryGen({
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3">
         <NbSelect value={sport} onChange={setSport} className="w-48">
-          <option value="">All Sports</option>
+          <option value="">All Groups</option>
           {sportOptions.map((s) => (
             <option key={s} value={s}>
               {s}
@@ -4701,8 +4701,8 @@ function SportSummaryGen({
           <button
             onClick={() =>
               printReport(
-                "Sport-wise Summary",
-                sport || "All Sports",
+                "Group-wise Summary",
+                sport || "All Groups",
                 headers,
                 rows,
                 { company, reportCategory: "Student" },
@@ -4739,7 +4739,7 @@ function SportSummaryGen({
       {loading ? (
         <LoadingState />
       ) : rows.length === 0 ? (
-        <EmptyState msg="No sport data found" />
+        <EmptyState msg="No group data found" />
       ) : (
         <ReportTable id="sport-summary-tbl" headers={headers} rows={rows} />
       )}

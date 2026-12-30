@@ -6,6 +6,7 @@ const {
   getMyTickets,
   getTicket,
   updateTicketStatus,
+  supportWebhook,
   replyToTicket,
   closeTicket,
 } = require("../controllers/supportController");
@@ -18,5 +19,6 @@ router.post("/:id/close", protect, closeTicket);
 
 // Called by CRM (no JWT, uses x-api-key)
 router.patch("/:id/status", updateTicketStatus);
+router.post("/webhook/:id", supportWebhook);
 
 module.exports = router;

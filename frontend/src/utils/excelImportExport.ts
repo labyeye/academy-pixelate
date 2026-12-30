@@ -78,6 +78,10 @@ export async function parseImportFile(
 
   const headerRow = raw[0].map((h) => String(h).trim());
   const labelToKey: Record<string, string> = {};
+  // The field key works too, so sheets made with an older label still import.
+  headers.forEach((h) => {
+    labelToKey[h.key.toLowerCase()] = h.key;
+  });
   headers.forEach((h) => {
     labelToKey[h.label.toLowerCase()] = h.key;
   });

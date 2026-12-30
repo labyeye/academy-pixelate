@@ -37,7 +37,7 @@ interface ReportEntry {
 const REPORTS: ReportEntry[] = [
   {
     title: 'Student Attendance Report',
-    desc: 'Attendance by date, batch, sport & status',
+    desc: 'Attendance by date, batch, group & status',
     screen: 'StudentAttendanceReport',
     icon: Clock,
     color: colors.blue,
@@ -78,8 +78,8 @@ const REPORTS: ReportEntry[] = [
     color: colors.green,
   },
   {
-    title: 'Sport-wise Summary',
-    desc: 'Student counts & revenue by sport',
+    title: 'Group-wise Summary',
+    desc: 'Student counts & revenue by group',
     screen: 'SportSummaryReport',
     icon: Trophy,
     color: colors.purple,

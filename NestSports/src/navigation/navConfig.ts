@@ -174,7 +174,7 @@ const baseGroups: NavGroup[] = [
         screen: 'Inventory',
         icon: Package,
         roles: OWNER_STAFF,
-        desc: 'Track sports equipment & gear',
+        desc: 'Track equipment & gear',
       },
       {
         title: 'My Assets',

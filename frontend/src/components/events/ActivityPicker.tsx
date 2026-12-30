@@ -1,4 +1,5 @@
-import { SportPicker } from "@/components/SportPicker";
+import { SportPicker, useGroupOptions } from "@/components/SportPicker";
+import { CreatableSelect } from "@/components/ui/CreatableSelect";
 import { activityCategories } from "@/config/eventTypeConfig";
 
 interface ActivityPickerProps {
@@ -8,49 +9,36 @@ interface ActivityPickerProps {
   required?: boolean;
 }
 
-// Wraps the existing per-academy SportPicker when activityCategory is
-// "sports" (keeps the existing Sport list/counts intact); otherwise a
-// free-text input with a <datalist> of suggestions from the registry.
+// Competitions ("sports" category) only accept students of the chosen group,
+// so they pick a real group. Other events may use any activity name.
 export function ActivityPicker({
   value,
   onChange,
   activityCategory,
   required,
 }: ActivityPickerProps) {
-  if (activityCategory === "sports") {
-    return (
-      <div>
-        <label className="block text-xs font-bold uppercase mb-1">
-          Event{required ? " *" : ""}
-        </label>
-        <SportPicker value={value} onChange={onChange} required={required} />
-      </div>
-    );
-  }
-
-  const suggestions =
-    activityCategory && (activityCategories as any)[activityCategory]
-      ? ((activityCategories as any)[activityCategory].activities as string[])
-      : Object.values(activityCategories).flatMap((c) => c.activities);
+  const { groups } = useGroupOptions();
+  const suggestions = Object.values(activityCategories)
+    .flatMap((c) => c.activities as readonly string[])
+    .filter((a) => a !== "Custom");
 
   return (
     <div>
       <label className="block text-xs font-bold uppercase mb-1">
-        Activity{required ? " *" : ""}
+        Group / Activity{required ? " *" : ""}
       </label>
-      <input
-        list="activity-suggestions"
-        value={value}
-        required={required}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder="e.g. Hip Hop, Yoga, Music"
-        className="w-full border-2 border-black px-3 py-2 text-sm font-medium outline-none bg-white"
-      />
-      <datalist id="activity-suggestions">
-        {suggestions.map((s) => (
-          <option key={s} value={s} />
-        ))}
-      </datalist>
+      {activityCategory === "sports" ? (
+        <SportPicker value={value} onChange={onChange} required={required} />
+      ) : (
+        <CreatableSelect
+          value={value}
+          onChange={onChange}
+          required={required}
+          options={[...new Set([...groups, ...suggestions])]}
+          placeholder="Select activity..."
+          addLabel="+ Other activity"
+        />
+      )}
     </div>
   );
 }

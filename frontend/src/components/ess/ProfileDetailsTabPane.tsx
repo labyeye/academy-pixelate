@@ -556,7 +556,7 @@ export function ProfileDetailsTabPane({ employee, toast, onRefresh }: Props) {
               >
                 <div>
                   <label className="block text-[10px] font-bold uppercase mb-1">
-                    SportsClub
+                    Academy
                   </label>
                   <input
                     value={e.company}
@@ -566,7 +566,7 @@ export function ProfileDetailsTabPane({ employee, toast, onRefresh }: Props) {
                       setExperience(updated);
                     }}
                     className="w-full border border-black px-2 py-1.5 text-xs font-medium focus:outline-none"
-                    placeholder="SportsClub Name"
+                    placeholder="Academy Name"
                   />
                 </div>
                 <div>

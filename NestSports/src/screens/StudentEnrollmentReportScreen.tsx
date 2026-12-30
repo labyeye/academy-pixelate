@@ -75,7 +75,7 @@ export default function StudentEnrollmentReportScreen() {
         { key: 'type', label: 'Type' },
         { key: 'student', label: 'Student' },
         { key: 'studentId', label: 'Student ID' },
-        { key: 'sport', label: 'Sport' },
+        { key: 'sport', label: 'Group' },
         { key: 'batch', label: 'Batch' },
         { key: 'date', label: 'Date' },
       ],

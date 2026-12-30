@@ -80,7 +80,7 @@ export default function CompanyDetailsForm({
 
     const nameValidation = validators.name(form.name);
     if (!nameValidation.valid) {
-      onError(nameValidation.error || "Invalid SportsClub name");
+      onError(nameValidation.error || "Invalid Academy name");
       return;
     }
 
@@ -127,7 +127,7 @@ export default function CompanyDetailsForm({
     try {
       await onSubmit({ ...form, phone: fullPhone });
     } catch (err) {
-      onError((err as Error).message || "Failed to create SportsClub");
+      onError((err as Error).message || "Failed to create Academy");
     }
   };
 
@@ -143,13 +143,13 @@ export default function CompanyDetailsForm({
         <div className="space-y-2 md:flex-1">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black">
             <Building2 className="w-3.5 h-3.5" />
-            SportsClub Name *
+            Academy Name *
           </label>
           <input
             type="text"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="Enter Your Club Name"
+            placeholder="Enter Your Academy Name"
             className="w-full px-3 py-2.5 text-sm font-medium bg-white border-2 border-black focus:outline-none focus:ring-2 focus:ring-[#024BAB] focus:ring-offset-2"
             required
             autoFocus
@@ -158,13 +158,13 @@ export default function CompanyDetailsForm({
         <div className="space-y-2 md:flex-1">
           <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black">
             <Mail className="w-3.5 h-3.5" />
-            SportsClub Email
+            Academy Email
           </label>
           <input
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="Enter Your Club Email"
+            placeholder="Enter Your Academy Email"
             className="w-full px-3 py-2.5 text-sm font-medium bg-white border-2 border-black focus:outline-none focus:ring-2 focus:ring-[#024BAB] focus:ring-offset-2"
           />
         </div>
@@ -202,7 +202,7 @@ export default function CompanyDetailsForm({
                       : digits;
                 setForm({ ...form, phone: formatted });
               }}
-              placeholder="Enter Your Club Phone Number"
+              placeholder="Enter Your Academy Phone Number"
               className="flex-1 min-w-0 px-3 py-2.5 text-sm font-medium bg-white outline-none"
               required
             />
@@ -217,7 +217,7 @@ export default function CompanyDetailsForm({
             type="url"
             value={form.website}
             onChange={(e) => setForm({ ...form, website: e.target.value })}
-            placeholder="Enter Your Club Website"
+            placeholder="Enter Your Academy Website"
             className="w-full px-3 py-2.5 text-sm font-medium bg-white border-2 border-black focus:outline-none focus:ring-2 focus:ring-[#024BAB] focus:ring-offset-2"
           />
         </div>
@@ -394,7 +394,7 @@ export default function CompanyDetailsForm({
         {loading ? (
           <span className="flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
-            Creating SportsClub...
+            Creating Academy...
           </span>
         ) : (
           <span className="flex items-center justify-center gap-2">

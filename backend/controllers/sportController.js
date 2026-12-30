@@ -3,6 +3,8 @@ const { stripProtected } = require("../middleware/validate");
 const Sport = require("../models/Sport");
 const Student = require("../models/Student");
 const Employee = require("../models/Employee");
+const SportsPlan = require("../models/SportsPlan");
+const BatchSchedule = require("../models/BatchSchedule");
 const { getMonthlyFeeSummary } = require("../utils/feeSummary");
 const { validateBody } = require("../middleware/validate");
 
@@ -57,6 +59,41 @@ const getSports = asyncHandler(async (req, res) => {
   res.json({ success: true, data });
 });
 
+// Names for the group and batch pickers. Includes names typed as free text on
+// older students and plans, so existing data is never missing from the list.
+const getSportOptions = asyncHandler(async (req, res) => {
+  const company = req.user.company;
+  const pair = { $group: { _id: { sport: "$sport", batch: "$batch" } } };
+  const [sports, planSports, students, slots] = await Promise.all([
+    Sport.find({ company }).select("name active").lean(),
+    SportsPlan.distinct("sport", { company }),
+    Student.aggregate([
+      { $match: { company, status: { $ne: "inactive" } } },
+      pair,
+    ]),
+    BatchSchedule.aggregate([{ $match: { company } }, pair]),
+  ]);
+  const pairs = [...students, ...slots].map((r) => r._id);
+  const hidden = new Set(sports.filter((s) => !s.active).map((s) => s.name));
+  const groups = [
+    ...new Set([
+      ...sports.map((s) => s.name),
+      ...planSports,
+      ...pairs.map((p) => p.sport),
+    ]),
+  ]
+    .filter((n) => n && !hidden.has(n))
+    .sort((a, b) => a.localeCompare(b));
+  const batches = [
+    ...new Map(
+      pairs
+        .filter((p) => p.batch)
+        .map((p) => [JSON.stringify([p.sport, p.batch]), p]),
+    ).values(),
+  ].sort((a, b) => a.batch.localeCompare(b.batch));
+  res.json({ success: true, data: { groups, batches } });
+});
+
 const createSport = [
   validateBody(createSchema),
   asyncHandler(async (req, res) => {
@@ -83,7 +120,7 @@ const updateSport = [
     );
     if (!sport) {
       res.status(404);
-      throw new Error("Sport not found");
+      throw new Error("Group not found");
     }
     res.json({ success: true, data: sport });
   }),
@@ -97,9 +134,15 @@ const deleteSport = asyncHandler(async (req, res) => {
   );
   if (!sport) {
     res.status(404);
-    throw new Error("Sport not found");
+    throw new Error("Group not found");
   }
-  res.json({ success: true, message: "Sport deactivated" });
+  res.json({ success: true, message: "Group deactivated" });
 });
 
-module.exports = { getSports, createSport, updateSport, deleteSport };
+module.exports = {
+  getSports,
+  getSportOptions,
+  createSport,
+  updateSport,
+  deleteSport,
+};

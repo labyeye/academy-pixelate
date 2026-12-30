@@ -9,7 +9,7 @@ const PRODUCT = {
   name: "NestAcademy",
   tab: "nestplay", // tab on the privacy policy page
   stores:
-    "students and parents, staff, attendance, fees and payments, sports plans, bookings, events and documents",
+    "students and parents, staff, attendance, fees and payments, plans, bookings, events and documents",
 };
 const SITE = "https://www.pixelatenest.com/legal";
 

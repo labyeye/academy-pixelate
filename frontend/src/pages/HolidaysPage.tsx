@@ -256,7 +256,7 @@ export default function HolidaysPage() {
         <div className="flex items-start justify-between mb-6">
           <div>
             <h1 className="font-display font-bold text-3xl text-black">
-              SportsClub Holidays
+              Academy Holidays
             </h1>
             <p className="text-gray-600 font-medium mt-1">
               Declare holidays — attendance is automatically blocked on these
@@ -429,7 +429,7 @@ export default function HolidaysPage() {
             </p>
             {canManage && (
               <p className="text-sm text-gray-400 mt-1">
-                Click "Add Holiday" to declare SportsClub holidays.
+                Click "Add Holiday" to declare Academy holidays.
               </p>
             )}
           </div>
