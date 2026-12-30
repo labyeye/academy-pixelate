@@ -7,6 +7,7 @@ const Student = require("../models/Student");
 const User = require("../models/User");
 const Company = require("../models/Company");
 const Setting = require("../models/Setting");
+const PaymentLink = require("../models/PaymentLink");
 const { applyResume } = require("../utils/subscriptionPause");
 const { priceFor } = require("../utils/siblingDiscount");
 const { validateMagicBytes } = require("../middleware/upload");
@@ -134,6 +135,18 @@ async function notifyPaymentVerified(
   }
 }
 
+// A parent says they paid: tell the owners to check it.
+async function notifyPaymentToCheck(subscription, payment) {
+  const student = await Student.findById(subscription.student).select("firstName lastName").catch(() => null);
+  const how = payment.method === "cash" ? "in cash" : `by UPI, UTR ${payment.utrNumber}`;
+  await notifyOwners(subscription.company, {
+    type: "payment",
+    title: "Payment to check",
+    message: `${`${student?.firstName || ""} ${student?.lastName || ""}`.trim() || "A student"} (${subscription.planName}): ₹${payment.amount} ${how}. Open Subscriptions and press Review.`,
+    student: student?._id,
+  });
+}
+
 async function notifyPaymentRejected(subscription, payment, companyId) {
   try {
     const student = await Student.findById(subscription.student).select(
@@ -206,7 +219,7 @@ async function recalcSubscriptionTotals(subscription) {
   return subscription;
 }
 
-// ponytail: a UTR is trusted as given (a plain UPI ID has no bank API); it can only be used once per academy.
+// A UTR can only be used once per academy. Staff check it against their UPI app before it counts as paid.
 async function utrUsed(company, utr) {
   return StudentSubscription.exists({
     company,
@@ -347,18 +360,8 @@ async function handlePaymentSubmission(req, res, { subscription }) {
     method,
   });
 
-  // UPI with a UTR is booked at once (like a gateway) so the club has nothing to approve; staff can still
-  // reject it later if the money never arrived. Cash stays pending until the club confirms it.
-  if (method === "qr") {
-    const payment = subscription.payments[subscription.payments.length - 1];
-    payment.status = "verified";
-    payment.verifiedAt = new Date();
-    payment.autoVerified = true;
-    const updated = await recalcSubscriptionTotals(subscription);
-    await updated.populate("student", "firstName lastName");
-    notifyPaymentVerified(updated, payment, subscription.company, "UPI (auto)");
-    return res.json({ success: true, message: "Payment recorded", data: updated });
-  }
+  // Anyone can type 12 digits, so nothing counts as paid until the club has seen the money.
+  notifyPaymentToCheck(subscription, subscription.payments[subscription.payments.length - 1]);
 
   res.json({
     success: true,
@@ -733,10 +736,35 @@ const verifyQrPayment = asyncHandler(async (req, res) => {
     throw new Error("This payment is not awaiting verification");
   }
 
+  if (payment.paymentLink) {
+    const link = await PaymentLink.findOneAndUpdate(
+      { _id: payment.paymentLink, status: { $ne: "paid" } },
+      { $set: { status: "paid", paidAt: new Date() } },
+    );
+    if (!link) {
+      res.status(409);
+      throw new Error("This fee was already paid online. Mark this one as not verified.");
+    }
+  }
+  if (payment.renewal) {
+    // New period: start counting at this payment, so earlier ones don't count towards it.
+    subscription.amount = payment.amount;
+    subscription.startDate = payment.submittedAt;
+    subscription.amountPaid = 0;
+    subscription.paymentStatus = "pending";
+  }
+
   payment.status = "verified";
   payment.verifiedBy = req.user._id;
   payment.verifiedAt = new Date();
-  const updated = await recalcSubscriptionTotals(subscription);
+  let updated;
+  try {
+    updated = await recalcSubscriptionTotals(subscription);
+  } catch (err) {
+    if (payment.paymentLink)
+      await PaymentLink.updateOne({ _id: payment.paymentLink }, { $set: { status: "review" }, $unset: { paidAt: 1 } });
+    throw err;
+  }
   await updated.populate("student", "firstName lastName");
 
   notifyPaymentVerified(updated, payment, req.user.company, req.user.name);
@@ -777,6 +805,9 @@ const rejectQrPayment = asyncHandler(async (req, res) => {
   payment.rejectedBy = req.user._id;
   payment.rejectionReason = reason || "";
   await subscription.save();
+  // The parent can use the same link again with the right UTR.
+  if (payment.paymentLink)
+    await PaymentLink.updateOne({ _id: payment.paymentLink, status: "review" }, { $set: { status: "pending" } });
 
   await subscription.populate("student", "firstName lastName");
 
@@ -1019,6 +1050,7 @@ const bulkImportSubscriptions = asyncHandler(async (req, res) => {
 
 module.exports = {
   utrUsed,
+  notifyPaymentToCheck,
   getSubscriptions,
   createQrRenewalRequest,
   assignSubscription,

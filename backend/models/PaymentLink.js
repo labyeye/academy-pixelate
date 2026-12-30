@@ -34,7 +34,8 @@ const paymentLinkSchema = new mongoose.Schema(
     guardianPhone: { type: String, required: true },
     status: {
       type: String,
-      enum: ["pending", "paid", "expired"],
+      // review = the parent gave a UTR, staff must still check that the money came
+      enum: ["pending", "review", "paid", "expired"],
       default: "pending",
     },
     expiresAt: { type: Date, required: true },

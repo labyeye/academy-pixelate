@@ -215,7 +215,7 @@ async function getPublicDetails(token) {
     upiId: upi?.vpa || null,
     upiUri: upi ? upiUri(upi, link.amount, `${link.planName || "Fee"}`) : null,
     paymentQrUrl: status === "pending" ? setting?.paymentQrUrl || null : null,
-    status, // pending | paid | expired | settled
+    status, // pending | review | paid | expired | settled
     academyName: setting?.companyName || company?.name || "Your academy",
     studentName: student ? `${student.firstName} ${student.lastName}` : "",
     planName: link.planName,
@@ -227,24 +227,44 @@ async function getPublicDetails(token) {
 }
 
 async function claimUtr(token, rawUtr) {
-  const { utrUsed } = require("../controllers/subscriptionController");
+  const { utrUsed, notifyPaymentToCheck } = require("../controllers/subscriptionController");
   const utr = String(rawUtr || "").replace(/\s/g, "");
   if (!/^\d{12}$/.test(utr))
     return { error: "Enter the 12-digit UTR / UPI reference number from your payment app", code: 400 };
   const link = await loadLink(token);
   if (!link) return { error: "Payment link not found", code: 404 };
-  if (link.status === "paid") return { data: { status: "paid" } };
+  if (link.status === "paid" || link.status === "review") return { data: { status: link.status } };
   if (link.status === "expired") return { error: "This payment link has expired", code: 410 };
   if (await utrUsed(link.company, utr))
     return { error: "This UTR was already used for another payment", code: 409 };
-  const { due } = await refreshDue(link);
+  const { sub, due } = await refreshDue(link);
   if (!due) return { error: "Nothing is due on this plan any more", code: 409 };
+  if (sub.payments.some((p) => p.status === "pending"))
+    return { error: "A payment for this fee is already waiting for the academy to check", code: 409 };
 
-  return bookLink(link, {
-    method: "qr",
-    utrNumber: utr,
-    autoVerified: true,
-  }, "UPI (payment link)");
+  // Claim the link first, so a double tap cannot send the same payment twice.
+  const claimed = await PaymentLink.findOneAndUpdate(
+    { _id: link._id, status: "pending" },
+    { $set: { status: "review" } },
+  );
+  if (!claimed) return { data: { status: "review" } };
+  try {
+    sub.payments.push({
+      amount: link.amount,
+      method: "qr",
+      utrNumber: utr,
+      status: "pending",
+      submittedAt: new Date(),
+      paymentLink: link._id,
+      renewal: link.type === "renewal",
+    });
+    await sub.save();
+  } catch (err) {
+    await PaymentLink.updateOne({ _id: link._id, status: "review" }, { $set: { status: "pending" } });
+    throw err;
+  }
+  notifyPaymentToCheck(sub, sub.payments[sub.payments.length - 1]);
+  return { data: { status: "review" } };
 }
 
 /**
@@ -257,9 +277,9 @@ async function bookLink(link, entry, label) {
     notifyPaymentVerified,
   } = require("../controllers/subscriptionController");
   const claimed = await PaymentLink.findOneAndUpdate(
-    { _id: link._id, status: "pending" },
+    // "review" too: real money from the gateway counts even if a UTR is still waiting to be checked
+    { _id: link._id, status: { $in: ["pending", "review"] } },
     { $set: { status: "paid", paidAt: new Date() } },
-    { new: true },
   );
   if (!claimed) return { data: { status: "paid" } };
   try {
@@ -283,7 +303,7 @@ async function bookLink(link, entry, label) {
     await updated.populate("student", "firstName lastName");
     notifyPaymentVerified(updated, updated.payments[updated.payments.length - 1], link.company, label);
   } catch (err) {
-    await PaymentLink.updateOne({ _id: link._id }, { $set: { status: "pending" }, $unset: { paidAt: 1 } });
+    await PaymentLink.updateOne({ _id: link._id }, { $set: { status: claimed.status }, $unset: { paidAt: 1 } });
     throw err;
   }
   return { data: { status: "paid" } };
@@ -315,7 +335,7 @@ async function ensureLinkFor(sub, payer = {}) {
     { upsert: true },
   );
   const link = await PaymentLink.findOne({ subscription: sub._id, month });
-  if (link.status === "expired" || link.expiresAt < new Date()) {
+  if (link.status !== "review" && (link.status === "expired" || link.expiresAt < new Date())) {
     link.status = "pending";
     link.expiresAt = new Date(Date.now() + LINK_TTL_DAYS * 86400000);
     await link.save();

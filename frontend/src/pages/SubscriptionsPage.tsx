@@ -335,10 +335,10 @@ export default function SubscriptionsPage() {
         });
       }
       toast({
-        title: qrMethod === "qr" ? "Payment recorded" : "Submitted",
+        title: "Submitted",
         description:
           qrMethod === "qr"
-            ? "Thank you! The receipt is on its way."
+            ? "The club will check your UTR and send the receipt."
             : "Waiting for the club to confirm the cash.",
       });
       setShowQrModal(false);
@@ -386,7 +386,7 @@ export default function SubscriptionsPage() {
     }
   };
 
-// UPI recorded from the parent's UTR but the money never reached the academy: take it back.
+  // Older entries were booked from the UTR without a check. If the money never reached the academy: take it back.
   const handleNotReceived = async (subId: string, p: PaymentEntry) => {
     if (!(await confirmDialog(`UTR ${p.utrNumber}: ₹${p.amount} not received? It will be taken off this plan.`)))
       return;
@@ -805,7 +805,8 @@ export default function SubscriptionsPage() {
               <>
                 <p className="text-sm text-muted-foreground mb-3">
                   Scan the QR code below, complete the payment, then submit the
-                  12-digit UTR from your UPI app. It is recorded right away.
+                  12-digit UTR from your UPI app. The club checks it and then
+                  marks the fee paid.
                 </p>
                 <div className="mb-4">
                   <UpiPay
@@ -1141,7 +1142,7 @@ export default function SubscriptionsPage() {
               <p className="text-xs text-muted-foreground mb-4">
                 {reviewPayment.method === "cash"
                   ? "Self-declared cash payment — confirm you've received the cash before verifying."
-                  : "No screenshot uploaded."}
+                  : "No screenshot. Find this UTR in your UPI app or bank statement before verifying."}
               </p>
             )}
             <div className="flex gap-3">

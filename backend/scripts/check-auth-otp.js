@@ -21,6 +21,7 @@ const q = (r) =>
   Object.assign(Promise.resolve(r), {
     select: () => q(r),
     populate: () => q(r),
+    lean: () => q(r),
   });
 const stub = (rel, exports) => {
   const file = require.resolve(path.join(root, rel));
@@ -28,6 +29,8 @@ const stub = (rel, exports) => {
 };
 
 stub("models/User.js", {
+  find: (f) => q(users.filter((u) => match(u, f))),
+  updateMany: async (f, { $set }) => users.filter((u) => match(u, f)).forEach((u) => Object.assign(u, $set)),
   findOne: (f) => q(users.find((u) => match(u, f)) || null),
   findById: (id) => q(users.find((u) => String(u._id) === String(id)) || null),
 });
@@ -122,7 +125,7 @@ const call = (handler, { body = {}, query = {}, user } = {}) =>
   assert.strictEqual(
     (
       await call(c.resetPasswordWithOtp, {
-        body: { email: a.email, otp: "111111", password: "Newpass1" },
+        body: { email: a.email, otp: "111111", password: "Newpass@1" },
       })
     ).status,
     400,
@@ -138,12 +141,12 @@ const call = (handler, { body = {}, query = {}, user } = {}) =>
   assert.strictEqual(
     (
       await call(c.resetPasswordWithOtp, {
-        body: { email: a.email, otp: resetCode, password: "Newpass1" },
+        body: { email: a.email, otp: resetCode, password: "Newpass@1" },
       })
     ).status,
     200,
   );
-  assert.strictEqual(a.password, "Newpass1");
+  assert.strictEqual(a.password, "Newpass@1");
   assert.strictEqual(
     (
       await call(c.resetPasswordWithOtp, {
@@ -171,15 +174,15 @@ const call = (handler, { body = {}, query = {}, user } = {}) =>
     twoFactorBackupCodes: ["aaaa1111"],
   });
   const totpNow = () => speakeasy.totp({ secret, encoding: "base32" });
-  const reset = (token, password = "Newpass1") =>
+  const reset = (token, password = "Newpass@1") =>
     call(c.resetPasswordWithTotp, {
       body: { email: t.email, token, password },
     });
   assert.strictEqual((await reset("000000")).status, 401);
   assert.strictEqual((await reset(totpNow())).status, 200);
-  assert.strictEqual((await reset("aaaa1111", "Backup11")).status, 200);
+  assert.strictEqual((await reset("aaaa1111", "Backup@11")).status, 200);
   assert.strictEqual(
-    (await reset("aaaa1111", "Backup22")).status,
+    (await reset("aaaa1111", "Backup@22")).status,
     401,
     "backup code is single-use",
   );
@@ -192,7 +195,7 @@ const call = (handler, { body = {}, query = {}, user } = {}) =>
   assert.strictEqual(
     (
       await call(c.resetPasswordWithTotp, {
-        body: { email: a.email, token: "123456", password: "Newpass1" },
+        body: { email: a.email, token: "123456", password: "Newpass@1" },
       })
     ).status,
     400,

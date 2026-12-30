@@ -5,7 +5,7 @@ import { payLinkAPI } from "@/services/api";
 import UpiPay from "@/components/UpiPay";
 import { payWithCashfree } from "@/lib/cashfree";
 
-type Status = "pending" | "paid" | "expired" | "settled";
+type Status = "pending" | "review" | "paid" | "expired" | "settled";
 
 interface Details {
   status: Status;
@@ -111,14 +111,18 @@ export default function PayLinkPage() {
           <Clock className="w-12 h-12 text-orange-500 mx-auto mb-3" />
         )}
         <h2 className="font-bold text-xl text-black mb-1">
-          {details.status === "paid"
+          {details.status === "review"
+            ? "Waiting for the academy to check"
+            : details.status === "paid"
             ? "Payment received"
             : details.status === "settled"
               ? "Nothing due"
               : "Link expired"}
         </h2>
         <p className="text-sm text-gray-500">
-          {details.status === "paid"
+          {details.status === "review"
+            ? `Thank you! ${details.academyName} will match your UTR with their UPI account. You will get the receipt once it is confirmed.`
+            : details.status === "paid"
             ? `Thank you! ${details.studentName}'s ${details.planName} fee is paid. A receipt has been sent on WhatsApp.`
             : details.status === "settled"
               ? `${details.studentName}'s ${details.planName} fee is already paid.`

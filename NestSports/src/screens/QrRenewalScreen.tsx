@@ -145,9 +145,9 @@ export default function QrRenewalScreen({ route, navigation }: any) {
         });
       }
       Alert.alert(
-        method === 'qr' ? 'Payment recorded' : 'Submitted',
+        'Submitted',
         method === 'qr'
-          ? 'Thank you! The receipt is on its way.'
+          ? 'The club will check your UTR and send the receipt.'
           : 'Waiting for the club to confirm the cash.',
         [
         {

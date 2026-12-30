@@ -151,6 +151,8 @@ async function onlineReady(tenantId) {
 
 async function startLinkPayment(link) {
   const { refreshDue } = require("./paymentLinkService");
+  if (link.status === "review")
+    throw fail(409, "The academy is already checking a payment for this fee.");
   if (!(await onlineReady(link.company)))
     throw fail(400, "Online payment is not set up for this academy yet. Please pay by UPI.");
   const { due } = await refreshDue(link);

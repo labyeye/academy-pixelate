@@ -13,7 +13,9 @@ const paymentAttemptSchema = new mongoose.Schema(
       default: "qr",
     },
     utrNumber: { type: String },
-    autoVerified: { type: Boolean, default: false }, // UPI booked from the parent's UTR, not checked by staff
+    autoVerified: { type: Boolean, default: false }, // older entries only: booked from the UTR without a check by staff
+    paymentLink: { type: mongoose.Schema.Types.ObjectId, ref: "PaymentLink" }, // sent through a WhatsApp fee link
+    renewal: { type: Boolean }, // starts a new period once verified
     transactionNumber: { type: String },
     screenshot: { type: String },
     razorpayOrderId: { type: String },
