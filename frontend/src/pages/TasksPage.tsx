@@ -20,6 +20,7 @@ import {
   MessageSquare,
   X,
 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type Status = "pending" | "in_progress" | "completed";
 type Priority = "low" | "medium" | "high";
@@ -291,9 +292,7 @@ export default function TasksPage() {
         </div>
 
         {loading ? (
-          <div className="py-16 flex justify-center">
-            <Loader2 className="w-6 h-6 animate-spin" />
-          </div>
+          <ContentSkeleton />
         ) : shown.length === 0 ? (
           <div className="border-2 border-black bg-white p-10 text-center">
             <ListChecks className="w-10 h-10 mx-auto text-gray-300 mb-2" />

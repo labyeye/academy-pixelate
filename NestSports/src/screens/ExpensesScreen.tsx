@@ -10,9 +10,10 @@ import {
   RefreshControl,
   StyleSheet,
   Alert,
-  Modal,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react-native';
 import { expenseAPI } from '../api/client';
 import {
+  DateTimeField,
   Card,
   EmptyState,
   LoadingView,
@@ -54,15 +56,11 @@ const CATEGORIES = [
   'other',
 ] as const;
 
-function toDateStr(d: Date) {
-  return d.toISOString().slice(0, 10);
-}
-
 const EMPTY_FORM = {
   category: 'equipment' as (typeof CATEGORIES)[number],
   title: '',
   amount: '',
-  date: toDateStr(new Date()),
+  date: '',
   description: '',
 };
 
@@ -110,7 +108,7 @@ export default function ExpensesScreen() {
 
   const openAdd = () => {
     setEditingExpense(null);
-    setForm(EMPTY_FORM);
+    setForm({ ...EMPTY_FORM, date: todayYmd() });
     setFormVisible(true);
   };
 
@@ -120,7 +118,7 @@ export default function ExpensesScreen() {
       category: e.category || 'equipment',
       title: e.title || '',
       amount: e.amount ? String(e.amount) : '',
-      date: e.date ? String(e.date).slice(0, 10) : toDateStr(new Date()),
+      date: e.date ? String(e.date).slice(0, 10) : todayYmd(),
       description: e.description || '',
     });
     setFormVisible(true);
@@ -224,8 +222,8 @@ export default function ExpensesScreen() {
           </Card>
         ) : (
           expenses.map((e, index) => (
-            <SlideInCard index={index}>
-              <Card key={e._id}>
+            <SlideInCard key={e._id} index={index}>
+              <Card>
                 <View style={styles.cardHeaderRow}>
                   <Text style={styles.name}>{e.title}</Text>
                   <Badge
@@ -309,12 +307,11 @@ export default function ExpensesScreen() {
               keyboardType="numeric"
               required
             />
-            <TextField
+            <DateTimeField
               label="Date"
               icon={Calendar}
               value={form.date}
               onChangeText={v => setForm(p => ({ ...p, date: v }))}
-              placeholder="YYYY-MM-DD"
             />
             <TextField
               label="Description"

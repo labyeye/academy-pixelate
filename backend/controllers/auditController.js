@@ -27,7 +27,7 @@ const getLogs = asyncHandler(async (req, res) => {
   const total = await AuditLog.countDocuments(filter);
   const logs = await AuditLog.find(filter)
     .populate("user", "name email role")
-    .sort({ createdAt: -1 })
+    .sort({ createdAt: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Modal,
   ScrollView,
   StyleSheet,
   Switch,
@@ -12,6 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
@@ -59,6 +59,7 @@ import {
   type IdEl,
   type IdSide,
 } from '../idcard/idCard';
+import Skeleton from '../components/Skeleton';
 
 const SWATCHES = [
   '#000000', '#111827', '#475569', '#94a3b8', '#ffffff',
@@ -246,7 +247,7 @@ export default function IdCardDesignerScreen() {
   if (!template || !company || !cur)
     return (
       <SafeAreaView style={[s.safe, { justifyContent: 'center' }]}>
-        <ActivityIndicator color={C.primary} />
+        <Skeleton variant="form" />
       </SafeAreaView>
     );
 

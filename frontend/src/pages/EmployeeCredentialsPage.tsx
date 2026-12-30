@@ -3,7 +3,6 @@
 // profile credentials (authAPI.updateProfile).
 
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { employeeAPI, parentAPI, authAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -24,6 +23,7 @@ import {
   Mail,
 } from "lucide-react";
 import { useToast, notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Parent {
   _id: string;
@@ -474,9 +474,7 @@ export default function EmployeeCredentialsPage() {
 
       {}
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : tab === "staff" ? (
         employees.length === 0 ? (
           <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">

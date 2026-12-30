@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ListOrdered } from "lucide-react";
 import { eventAPI } from "@/services/api";
 import type { Event, EventFixture } from "@/types/hrms";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Props {
   event: Event;
@@ -72,7 +73,7 @@ export function PointsTableTab({ event }: Props) {
 
   if (loading)
     return (
-      <p className="text-sm text-muted-foreground">Loading points table...</p>
+      <ContentSkeleton rows={3} />
     );
 
   if (event.format !== "round_robin") {

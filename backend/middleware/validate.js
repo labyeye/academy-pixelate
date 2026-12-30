@@ -33,9 +33,9 @@ function safePagination(query, defaultLimit = 20, maxLimit = 100) {
 function safeSort(query, allowedFields, fallback) {
   const dir = query.sortDir === "asc" ? 1 : -1;
   if (query.sortBy && allowedFields.includes(query.sortBy)) {
-    return { [query.sortBy]: dir };
+    return { [query.sortBy]: dir, _id: dir };
   }
-  return fallback;
+  return { ...fallback, _id: -1 };
 }
 
 function checkField(value, rule, fieldName, errors) {

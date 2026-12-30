@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
-  Modal,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from './common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Edit2, Plus, Trash2, X } from 'lucide-react-native';
 import {
@@ -16,6 +16,7 @@ import {
   ChipSelect,
   EmptyState,
   LoadingView,
+  DateTimeField,
   PickerField,
   SearchBar,
   TextField,
@@ -31,7 +32,7 @@ import { notifyError } from '../utils/notifyError';
 export type CrudField = {
   key: string;
   label: string;
-  kind?: 'text' | 'number' | 'multiline' | 'select' | 'ref' | 'toggle';
+  kind?: 'text' | 'time' | 'number' | 'multiline' | 'select' | 'ref' | 'toggle';
   options?: string[]; // select
   labels?: Record<string, string>; // select: value -> display label
   ref?: string; // ref: key into CrudConfig.refs; form value is the record _id
@@ -299,6 +300,17 @@ export default function ConfigCrud({ config }: { config: CrudConfig }) {
                   />
                 );
               }
+              if (k.kind === 'time')
+                return (
+                  <DateTimeField
+                    key={k.key}
+                    label={k.label}
+                    mode="time"
+                    required={k.required}
+                    value={String(form[k.key] ?? '')}
+                    onChangeText={set}
+                  />
+                );
               return (
                 <TextField
                   key={k.key}

@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Modal,
   Platform,
   StyleSheet,
   Text,
@@ -9,6 +8,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import Modal from './Modal';
 import { Ellipsis } from 'lucide-react-native';
 import { C } from '../../theme';
 import HeaderIconBtn from './HeaderIconBtn';

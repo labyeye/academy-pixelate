@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import {
   attendanceSettingsAPI,
   employeeAPI,
@@ -23,6 +22,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface AttendanceSettings {
   shiftStartHour: number;
@@ -576,9 +576,7 @@ export default function AttendanceSettingsPage() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-20">
-            <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-          </div>
+          <ContentSkeleton />
         ) : (
           <div className="space-y-4">
             <div className="flex border-2 border-black bg-white">
@@ -1111,9 +1109,7 @@ export default function AttendanceSettingsPage() {
                 </h2>
               </div>
               {loadingBalances ? (
-                <div className="flex justify-center py-10">
-                  <Loader2 className="w-6 h-6 animate-spin text-[#024BAB]" />
-                </div>
+                <ContentSkeleton rows={3} />
               ) : balances.length === 0 ? (
                 <p className="text-center text-sm text-muted-foreground py-10">
                   No usage recorded yet this month.

@@ -8,9 +8,9 @@ import {
   ActivityIndicator,
   Alert,
   TextInput,
-  Modal,
   RefreshControl,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Cpu,
@@ -46,6 +46,7 @@ import ScreenHeader from '../components/ScreenHeader';
 import { Button, ChipSelect, LoadingView, } from '../components/ui';
 import { getErrorMessage } from '../utils/format';
 import { notifyError } from '../utils/notifyError';
+import Skeleton from '../components/Skeleton';
 
 interface Location {
   _id: string;
@@ -865,9 +866,7 @@ export default function BiometricDeviceScreen() {
                 </View>
 
                 {peopleLoading ? (
-                  <View style={{ padding: 32, alignItems: 'center' }}>
-                    <ActivityIndicator size="large" color={colors.blue} />
-                  </View>
+                  <Skeleton />
                 ) : people.length === 0 ? (
                   <Text style={[sync.hint, { padding: 16 }]}>
                     No {personType === 'employee' ? 'staff' : 'students'} found.
@@ -1093,9 +1092,7 @@ export default function BiometricDeviceScreen() {
                   </TouchableOpacity>
                 </View>
                 {cmdLoading ? (
-                  <View style={{ padding: 24, alignItems: 'center' }}>
-                    <ActivityIndicator color={colors.blue} />
-                  </View>
+                  <Skeleton />
                 ) : commands.length === 0 ? (
                   <Text style={[sync.hint, { padding: 16 }]}>
                     No commands — sync a person to create one.
@@ -1142,7 +1139,12 @@ export default function BiometricDeviceScreen() {
       )}
 
       {/* RFID Modal */}
-      <Modal visible={!!rfidModal} transparent animationType="slide">
+      <Modal
+        visible={!!rfidModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setRfidModal(null)}
+      >
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>
@@ -1183,7 +1185,12 @@ export default function BiometricDeviceScreen() {
       </Modal>
 
       {/* Location Modal */}
-      <Modal visible={locModal} transparent animationType="slide">
+      <Modal
+        visible={locModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setLocModal(false)}
+      >
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>
@@ -1228,7 +1235,12 @@ export default function BiometricDeviceScreen() {
       </Modal>
 
       {/* Device Modal */}
-      <Modal visible={devModal} transparent animationType="slide">
+      <Modal
+        visible={devModal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setDevModal(false)}
+      >
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>

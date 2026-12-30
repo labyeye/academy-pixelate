@@ -4,9 +4,9 @@ import {
   Text,
   TouchableOpacity,
   Image,
-  Modal,
   StyleSheet,
 } from 'react-native';
+import Modal from './Modal';
 import {
   ChevronDown,
   ChevronUp,

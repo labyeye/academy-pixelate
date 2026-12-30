@@ -21,7 +21,7 @@ const getHolidays = asyncHandler(async (req, res) => {
 
   const total = await Holiday.countDocuments(filter);
   const holidays = await Holiday.find(filter)
-    .sort({ date: 1 })
+    .sort({ date: 1, _id: -1 })
     .skip(skip)
     .limit(limit);
   res.json({ success: true, data: holidays, total });

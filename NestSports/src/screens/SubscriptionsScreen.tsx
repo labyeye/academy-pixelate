@@ -8,9 +8,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   Alert,
-  Modal,
   ScrollView,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { DateTimePickerModal } from '../components/common/DateTimeField';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   SlidersHorizontal,
@@ -162,6 +163,7 @@ export default function SubscriptionsScreen({ navigation }: any) {
   // no pending-review step. cashTopUpSub set = topping up an existing
   // subscription; null = recording a brand-new one for a walk-in.
   const [showCashModal, setShowCashModal] = useState(false);
+  const [pauseId, setPauseId] = useState<string | null>(null);
   const [cashTopUpSub, setCashTopUpSub] = useState<any | null>(null);
   const [cashStudents, setCashStudents] = useState<any[]>([]);
   const [cashPlans, setCashPlans] = useState<any[]>([]);
@@ -235,28 +237,22 @@ export default function SubscriptionsScreen({ navigation }: any) {
     }
   };
 
-  const handlePause = (id: string) => {
-    const run = async (until?: string) => {
-      try {
-        await subscriptionAPI.pause(id, { until });
-        await load();
-      } catch (e: unknown) {
-        Alert.alert('Error', getErrorMessage(e) || 'Failed to pause');
-      }
-    };
-    if (Alert.prompt) {
-      Alert.prompt(
-        'Pause subscription',
-        'Resume automatically on (YYYY-MM-DD)? Leave blank to resume manually.',
-        v => run(v?.trim() || undefined),
-      );
-    } else {
-      Alert.alert('Pause subscription', 'Pause until you resume it manually?', [
-        { text: 'No', style: 'cancel' },
-        { text: 'Pause', onPress: () => run() },
-      ]);
+  const pause = async (id: string, until?: string) => {
+    setPauseId(null);
+    try {
+      await subscriptionAPI.pause(id, { until });
+      await load();
+    } catch (e: unknown) {
+      Alert.alert('Error', getErrorMessage(e) || 'Failed to pause');
     }
   };
+
+  const handlePause = (id: string) =>
+    Alert.alert('Pause subscription', 'When should it start again?', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Pick a date', onPress: () => setPauseId(id) },
+      { text: 'I will resume it', onPress: () => pause(id) },
+    ]);
 
   const handleResume = async (id: string) => {
     try {
@@ -1003,6 +999,13 @@ export default function SubscriptionsScreen({ navigation }: any) {
           </View>
         </View>
       </Modal>
+      <DateTimePickerModal
+        visible={!!pauseId}
+        title="Start again on"
+        value=""
+        onPick={v => pauseId && pause(pauseId, v)}
+        onClose={() => setPauseId(null)}
+      />
     </SafeAreaView>
   );
 }

@@ -5,7 +5,6 @@
 // Mobile counterpart: NestSports ManageScreen.
 
 import { useState, useEffect } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   shiftAPI,
@@ -33,6 +32,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 // Neo-brutalist styled select used across the Manage sections.
 function NbSelect({
@@ -339,9 +339,7 @@ function ShiftsSection({ onBack }: { onBack: () => void }) {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : (
         <NbTable
           headers={[
@@ -576,9 +574,7 @@ function SalaryHeadsSection({ onBack }: { onBack: () => void }) {
         addLabel="Add Component"
       />
       {loading ? (
-        <div className="flex justify-center py-12">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : (
         <NbTable
           headers={[
@@ -827,9 +823,7 @@ function DesignationsSection({ onBack }: { onBack: () => void }) {
         addLabel="Add Designation"
       />
       {loading ? (
-        <div className="flex justify-center py-12">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : (
         <NbTable
           headers={[
@@ -1023,9 +1017,7 @@ function OfferLettersSection({ onBack }: { onBack: () => void }) {
         addLabel="Add Template"
       />
       {loading ? (
-        <div className="flex justify-center py-12">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : (
         <NbTable
           headers={["#", "Template Name", "For Role", "Uses", "Action"]}

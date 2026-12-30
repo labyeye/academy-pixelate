@@ -8,10 +8,11 @@ import {
   StyleSheet,
   TouchableOpacity,
   Alert,
-  Modal,
   ActivityIndicator,
   Linking,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { formatHm, todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   ArrowUpDown,
@@ -28,6 +29,8 @@ import {
   inventoryAPI,
 } from '../api/client';
 import {
+  PersonPicker,
+  DateTimeField,
   Card,
   EmptyState,
   LoadingView,
@@ -37,7 +40,6 @@ import {
   SortSheet,
   LoadMoreFooter,
   SortOption,
-  TextField,
   SectionTitle,
   } from '../components/ui';
 import { colors, FONT } from '../theme/colors';
@@ -46,15 +48,12 @@ import ScreenHeader, { headerBtn } from '../components/ScreenHeader';
 import { getErrorMessage } from '../utils/format';
 import { notifyError } from '../utils/notifyError';
 import ExportAction from '../components/common/ExportAction';
-
-function toDateStr(d: Date) {
-  return d.toISOString().slice(0, 10);
-}
+import Skeleton from '../components/Skeleton';
 
 const EMPTY_BOOKING_FORM = {
   facilityId: '',
   studentId: '',
-  date: toDateStr(new Date()),
+  date: '',
   startTime: '09:00',
   endTime: '10:00',
 };
@@ -151,7 +150,7 @@ export default function BookingsScreen() {
   };
 
   const openAdd = () => {
-    setBookingForm(EMPTY_BOOKING_FORM);
+    setBookingForm({ ...EMPTY_BOOKING_FORM, date: todayYmd() });
     setGear({});
     setFormVisible(true);
     inventoryAPI
@@ -171,6 +170,14 @@ export default function BookingsScreen() {
   const submitBooking = async () => {
     if (!bookingForm.facilityId) {
       Alert.alert('Missing field', 'Choose a facility');
+      return;
+    }
+    if (!bookingForm.date || !bookingForm.startTime || !bookingForm.endTime) {
+      Alert.alert('Missing field', 'Choose the date, start time and end time');
+      return;
+    }
+    if (bookingForm.endTime <= bookingForm.startTime) {
+      Alert.alert('Check the time', 'End time must be after start time');
       return;
     }
     setCreating(true);
@@ -322,8 +329,16 @@ export default function BookingsScreen() {
                         year: 'numeric',
                       })
                     : '—'}{' '}
-                  · {b.startTime}–{b.endTime}
+                  · {formatHm(b.startTime) || b.startTime} –{' '}
+                  {formatHm(b.endTime) || b.endTime}
                 </Text>
+                {b.student || b.bookedBy ? (
+                  <Text style={styles.dateText}>
+                    {b.student
+                      ? `${b.student.firstName} ${b.student.lastName || ''}`.trim()
+                      : `Booked by ${b.bookedBy.name}`}
+                  </Text>
+                ) : null}
                 <Text style={styles.feeText}>
                   {b.fee > 0 ? `₹${b.fee.toLocaleString('en-IN')}` : 'Free'}
                 </Text>
@@ -408,7 +423,7 @@ export default function BookingsScreen() {
             <SectionTitle title="Facility" />
             <ScrollView style={styles.pickList} nestedScrollEnabled>
               {facilities.length === 0 ? (
-                <Text style={styles.emptyPickText}>Loading facilities…</Text>
+                <Skeleton />
               ) : (
                 facilities.map((f: any) => {
                   const selected = bookingForm.facilityId === f._id;
@@ -437,33 +452,15 @@ export default function BookingsScreen() {
               )}
             </ScrollView>
 
-            <SectionTitle title="Student (optional)" />
-            <ScrollView style={styles.pickList} nestedScrollEnabled>
-              {students.map((s: any) => {
-                const selected = bookingForm.studentId === s._id;
-                return (
-                  <TouchableOpacity
-                    key={s._id}
-                    onPress={() =>
-                      setBookingForm(p => ({
-                        ...p,
-                        studentId: selected ? '' : s._id,
-                      }))
-                    }
-                    style={[styles.pickRow, selected && styles.pickRowSelected]}
-                  >
-                    <Text
-                      style={[
-                        styles.pickRowText,
-                        selected && { color: colors.white },
-                      ]}
-                    >
-                      {s.firstName} {s.lastName}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
+            <PersonPicker
+              label="Student (optional)"
+              people={students}
+              value={bookingForm.studentId}
+              onChange={studentId =>
+                setBookingForm(p => ({ ...p, studentId }))
+              }
+              allowNone
+            />
 
             <SectionTitle title="Equipment from inventory (optional)" />
             <ScrollView style={styles.pickList} nestedScrollEnabled>
@@ -515,26 +512,25 @@ export default function BookingsScreen() {
               )}
             </ScrollView>
 
-            <TextField
+            <DateTimeField
               label="Date"
               value={bookingForm.date}
               onChangeText={v => setBookingForm(p => ({ ...p, date: v }))}
-              placeholder="YYYY-MM-DD"
               required
               icon={Calendar}
             />
-            <TextField
+            <DateTimeField
               label="Start Time"
+              mode="time"
               value={bookingForm.startTime}
               onChangeText={v => setBookingForm(p => ({ ...p, startTime: v }))}
-              placeholder="09:00"
               icon={Clock}
             />
-            <TextField
+            <DateTimeField
               label="End Time"
+              mode="time"
               value={bookingForm.endTime}
               onChangeText={v => setBookingForm(p => ({ ...p, endTime: v }))}
-              placeholder="10:00"
               icon={Clock}
             />
             <Button

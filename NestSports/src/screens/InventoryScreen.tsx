@@ -8,10 +8,10 @@ import {
   RefreshControl,
   StyleSheet,
   TouchableOpacity,
-  Modal,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   launchCamera,

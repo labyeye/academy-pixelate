@@ -2,19 +2,20 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Modal,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { Printer, X } from 'lucide-react-native';
 import { C } from '../theme';
 import IdCardView from './IdCardView';
 import { loadIdCardSetup } from './data';
 import { printIdCards } from './printHtml';
 import type { CardKind, IdCardTemplate, IdCompany } from './idCard';
+import Skeleton from '../components/Skeleton';
 
 /** "Print ID card(s)" for one or more employees, using the design saved in the ID Card Designer. */
 export default function PrintIdCardModal({
@@ -86,7 +87,7 @@ export default function PrintIdCardModal({
             </TouchableOpacity>
           </View>
           <ScrollView contentContainerStyle={{ padding: 16, gap: 14 }}>
-            {!setup && !error && <ActivityIndicator color={C.primary} style={{ margin: 30 }} />}
+            {!setup && !error && <Skeleton />}
             {!!error && <Text style={s.err}>{error}</Text>}
             {setup && first && (
               <>

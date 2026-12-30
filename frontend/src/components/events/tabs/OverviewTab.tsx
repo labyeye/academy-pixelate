@@ -10,6 +10,7 @@ import {
 import { eventAPI } from "@/services/api";
 import type { Event, EventDashboard } from "@/types/hrms";
 import { notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Props {
   event: Event;
@@ -57,7 +58,7 @@ export function OverviewTab({ event }: Props) {
   }, [event._id]);
 
   if (loading)
-    return <p className="text-sm text-muted-foreground">Loading overview...</p>;
+    return <ContentSkeleton rows={3} />;
   if (!dash)
     return (
       <p className="text-sm text-muted-foreground">Overview unavailable.</p>

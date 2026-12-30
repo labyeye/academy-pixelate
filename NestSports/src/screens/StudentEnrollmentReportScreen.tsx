@@ -106,10 +106,10 @@ export default function StudentEnrollmentReportScreen() {
 
       <View style={styles.filterRow}>
         <View style={{ flex: 1 }}>
-          <DateTimeField label="From" value={from} onChangeText={setFrom} />
+          <DateTimeField label="From" required value={from} onChangeText={setFrom} />
         </View>
         <View style={{ flex: 1 }}>
-          <DateTimeField label="To" value={to} onChangeText={setTo} />
+          <DateTimeField label="To" required value={to} onChangeText={setTo} />
         </View>
       </View>
 

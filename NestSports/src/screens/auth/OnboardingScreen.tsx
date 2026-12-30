@@ -21,7 +21,7 @@ export default function OnboardingScreen() {
     >
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.logo}>
-          Nest<Text style={{ color: colors.orange }}>Sports</Text>
+          Nest<Text style={{ color: colors.orange }}>Academy</Text>
         </Text>
         <Card>
           <Text style={styles.heading}>Finish setting up your academy</Text>

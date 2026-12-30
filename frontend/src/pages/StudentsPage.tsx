@@ -1,6 +1,5 @@
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { SportPicker } from "@/components/SportPicker";
 import {
@@ -69,6 +68,7 @@ import { writePrintDocument } from "@/lib/printWindow";
 import { loadAdmissionFormSetup } from "@/lib/admissionFormData";
 import { buildAdmissionFormHTML } from "@/lib/admissionForm";
 import { StudentsInsights } from "@/components/insights/PageInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const STUDENT_FORM_TABS = [
   "Basic Info",
@@ -1810,9 +1810,7 @@ export default function StudentsPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <GraduationCap className="w-12 h-12 text-muted-foreground/30 mb-3" />

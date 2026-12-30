@@ -227,6 +227,17 @@ async function handleLateAllowance(employeeId, companyId, date, checkIn) {
 const getAttendance = asyncHandler(async (req, res) => {
   const { page, limit, skip } = safePagination(req.query, 50, 200);
   const { month, year, employeeId, department } = req.query;
+  // One day (staff dates are stored at server-local midnight, see markAttendance).
+  let dayFilter = null;
+  if (req.query.date) {
+    const start = new Date(req.query.date);
+    if (!isNaN(start)) {
+      start.setHours(0, 0, 0, 0);
+      const end = new Date(start);
+      end.setDate(end.getDate() + 1);
+      dayFilter = { $gte: start, $lt: end };
+    }
+  }
 
   if (req.user.role === "employee") {
     let selfEmp = await Employee.findOne({ user: req.user._id }).select("_id");
@@ -247,6 +258,7 @@ const getAttendance = asyncHandler(async (req, res) => {
       if (!isNaN(m) && !isNaN(y))
         filter.date = { $gte: new Date(y, m - 1, 1), $lte: new Date(y, m, 0) };
     }
+    if (dayFilter) filter.date = dayFilter;
     const total = await Attendance.countDocuments(filter);
     const records = await Attendance.find(filter)
       .populate({
@@ -254,7 +266,7 @@ const getAttendance = asyncHandler(async (req, res) => {
         select: "firstName lastName employeeId designation department avatar",
         populate: { path: "department", select: "name" },
       })
-      .sort({ date: -1 })
+      .sort({ date: -1, _id: -1 })
       .skip(skip)
       .limit(limit);
     return res.json({
@@ -295,6 +307,7 @@ const getAttendance = asyncHandler(async (req, res) => {
       filter.date = { $gte: new Date(y, m - 1, 1), $lte: new Date(y, m, 0) };
     }
   }
+  if (dayFilter) filter.date = dayFilter;
 
   const total = await Attendance.countDocuments(filter);
   const records = await Attendance.find(filter)
@@ -303,7 +316,7 @@ const getAttendance = asyncHandler(async (req, res) => {
       select: "firstName lastName employeeId designation department avatar",
       populate: { path: "department", select: "name" },
     })
-    .sort({ date: -1 })
+    .sort({ date: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

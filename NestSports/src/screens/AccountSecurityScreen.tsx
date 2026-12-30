@@ -32,6 +32,7 @@ import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import { colors } from '../theme/colors';
 import ScreenHeader from '../components/ScreenHeader';
 import PrivacyDataSection from '../components/PrivacyDataSection';
+import Skeleton from '../components/Skeleton';
 
 // Same palette names the Nest Academy screen was written with, mapped onto NestSports' tokens.
 const C = {
@@ -299,7 +300,7 @@ function PasskeyBody() {
         no password to type or remember.
       </Text>
       {loading ? (
-        <ActivityIndicator color={C.primary} style={{ marginTop: 8 }} />
+        <Skeleton rows={3} flat />
       ) : (
         list.map(p => (
           <View key={p._id} style={styles.row}>
@@ -378,7 +379,7 @@ function DevicesBody() {
     ]);
 
   if (loading)
-    return <ActivityIndicator color={C.primary} style={{ margin: 8 }} />;
+    return <Skeleton rows={3} flat />;
   return (
     <View style={{ gap: 8 }}>
       {list.length === 0 && (

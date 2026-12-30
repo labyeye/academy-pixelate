@@ -11,7 +11,7 @@ const getNotifications = asyncHandler(async (req, res) => {
     Notification.find(filter)
       .populate("student", "firstName lastName studentId")
       .populate("employee", "firstName lastName employeeId")
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit),
     Notification.countDocuments(filter),

@@ -4,7 +4,6 @@
 
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { inventoryAPI, studentAPI, employeeAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -46,6 +45,7 @@ import {
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { InventoryInsights } from "@/components/insights/PageInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const INVENTORY_IMPORT_HEADERS: ImportHeader[] = [
   { key: "name", label: "Item Name", required: true, example: "Tennis Racket" },
@@ -1028,9 +1028,7 @@ export default function InventoryPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <Package className="w-12 h-12 text-muted-foreground/30 mb-3" />

@@ -1,6 +1,5 @@
 import React, { useCallback, useState } from 'react';
 import {
-  ActivityIndicator,
   FlatList,
   RefreshControl,
   StyleSheet,
@@ -15,6 +14,7 @@ import { notificationAPI } from '../api/client';
 import { colors, FONT } from '../theme/colors';
 import ScreenHeader, { headerBtn } from '../components/ScreenHeader';
 import { notifyError } from '../utils/notifyError';
+import Skeleton from '../components/Skeleton';
 
 function relativeTime(iso: string) {
   const m = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
@@ -91,7 +91,7 @@ export default function NotificationsScreen() {
         }
       />
       {loading ? (
-        <ActivityIndicator style={styles.loader} color={colors.blue} />
+        <Skeleton rows={3} flat />
       ) : (
         <FlatList
           data={items}
@@ -154,7 +154,6 @@ const styles = StyleSheet.create({
     color: colors.black,
   },
   readAll: { padding: 4 },
-  loader: { marginTop: 40 },
   list: { padding: 16, gap: 12, flexGrow: 1 },
   empty: { alignItems: 'center', marginTop: 80, gap: 10 },
   emptyText: { fontFamily: FONT.medium, color: colors.muted, fontSize: 14 },

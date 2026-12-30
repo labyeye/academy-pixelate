@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
   Linking,
-  Modal,
   Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from './common/Modal';
 import { API_BASE_URL } from '../config';
 import { colors, FONT } from '../theme/colors';
 import { APP_VERSION } from '../config/version';
@@ -51,7 +51,13 @@ export default function UpdatePrompt() {
   if (!store || (!forced && (!nudge || dismissed))) return null;
 
   return (
-    <Modal transparent animationType="fade" visible>
+    <Modal
+      transparent
+      animationType="fade"
+      visible
+      // A required update stays; the optional one closes with the back button.
+      onRequestClose={() => !forced && setDismissed(true)}
+    >
       <View style={s.backdrop}>
         <View style={s.card}>
           <Text style={s.title}>

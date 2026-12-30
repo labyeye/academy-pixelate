@@ -2,7 +2,6 @@
 // marked on a holiday date is stored with status "holiday". Backend: holidayAPI.
 
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { holidayAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,6 +21,7 @@ import {
   Lock,
   } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Holiday {
   _id: string;
@@ -420,9 +420,7 @@ export default function HolidaysPage() {
 
         {}
         {loading ? (
-          <div className="flex justify-center py-16">
-            <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-          </div>
+          <ContentSkeleton />
         ) : holidays.length === 0 ? (
           <div className="text-center py-16 bg-white border-2 border-black">
             <CalendarDays className="w-14 h-14 text-gray-200 mx-auto mb-3" />

@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { leaveAPI, employeeAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -24,6 +23,7 @@ import {
 } from "lucide-react";
 import { ActionModal } from "@/components/ui/ActionModal";
 import { notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "bg-[#FA731C]/10 text-[#FA731C] border-[#FA731C] px-2 py-0.5",
@@ -585,9 +585,7 @@ export default function LeavePage() {
 
       {}
       {loading ? (
-        <div className="flex items-center justify-center h-48">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayedLeaves.length === 0 ? (
         <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">
           <CalendarDays className="w-12 h-12 text-muted-foreground/30 mb-3" />

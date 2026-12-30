@@ -18,7 +18,6 @@ import {
   LabelList,
 } from "recharts";
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import payrollChequePdf from "../../assets/payrollcheque.pdf";
 import * as pdfjsLib from "pdfjs-dist";
 import jsPDF from "jspdf";
@@ -54,6 +53,7 @@ import { ActionModal } from "@/components/ui/ActionModal";
 import { fillVars, normalizeTemplate, type VarCtx } from "@/lib/chequeTemplate";
 import { imageNaturalSize } from "@/components/settings/cheque-designer/imageUtil";
 import { notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 // ── Indian number to words ───────────────────────────────────────────────────
 function toIndianWords(n: number): string {
@@ -1365,9 +1365,7 @@ export default function PayrollPage() {
 
           {}
           {loading ? (
-            <div className="flex items-center justify-center h-48">
-              <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-            </div>
+            <ContentSkeleton />
           ) : payrolls.length === 0 ? (
             <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">
               <IndianRupee className="w-12 h-12 text-muted-foreground/30 mb-3" />
@@ -1802,9 +1800,7 @@ export default function PayrollPage() {
                       </label>
                     ))}
                     {activeEmployees.length === 0 && (
-                      <p className="text-xs text-center text-muted-foreground py-4">
-                        Loading employees...
-                      </p>
+                      <ContentSkeleton rows={3} />
                     )}
                   </div>
 

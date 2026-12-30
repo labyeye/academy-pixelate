@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
   StyleSheet,
@@ -13,6 +12,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import RNPrint from 'react-native-print';
 import { departmentAPI } from '../api/client';
 import {
+  DateTimeField,
   Button,
   Card,
   EmptyState,
@@ -30,6 +30,7 @@ import {
 import { colors, FONT } from '../theme/colors';
 import ScreenHeader from '../components/ScreenHeader';
 import { notifyError } from '../utils/notifyError';
+import Skeleton from '../components/Skeleton';
 
 const MONTHS = [
   'Jan',
@@ -284,6 +285,15 @@ ${table.rows
             />
           );
         }
+        if (x.kind === 'date')
+          return (
+            <DateTimeField
+              key={x.key}
+              label={x.label}
+              value={filters[x.key]}
+              onChangeText={v => set(x.key, v)}
+            />
+          );
         return (
           <TextField
             key={x.key}
@@ -330,7 +340,7 @@ ${table.rows
         ListHeaderComponent={header}
         ListEmptyComponent={
           loading ? (
-            <ActivityIndicator style={{ marginTop: 24 }} color={colors.blue} />
+            <Skeleton rows={3} flat />
           ) : (
             <EmptyState title="No data for these filters" />
           )

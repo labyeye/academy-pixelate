@@ -126,7 +126,7 @@ const getLeaves = asyncHandler(async (req, res) => {
         populate: { path: "department", select: "name" },
       })
       .populate("approvedBy", "name")
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit);
     return res.json({
@@ -182,7 +182,7 @@ const getLeaves = asyncHandler(async (req, res) => {
       populate: { path: "department", select: "name" },
     })
     .populate("approvedBy", "name")
-    .sort({ createdAt: -1 })
+    .sort({ createdAt: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

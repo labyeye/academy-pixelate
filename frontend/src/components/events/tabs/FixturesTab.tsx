@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn, getErrorMessage } from "@/lib/utils";
 import type { Event, EventFixture } from "@/types/hrms";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Props {
   event: Event;
@@ -286,7 +287,7 @@ export function FixturesTab({ event, onChanged }: Props) {
     event.format === "knockout" || event.format === "round_robin";
 
   if (loading)
-    return <p className="text-sm text-muted-foreground">Loading fixtures...</p>;
+    return <ContentSkeleton rows={3} />;
 
   return (
     <div className="space-y-4">

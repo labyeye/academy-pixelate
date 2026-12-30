@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { studentAPI, studentAttendanceAPI } from "@/services/api";
 import { ChildSelect } from "@/components/parent/ChildSelect";
@@ -19,6 +18,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { ParentAttendanceInsights } from "@/components/insights/MoreInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Student {
   _id: string;
@@ -273,9 +273,7 @@ export default function ParentAttendancePage() {
           </div>
 
           {loading ? (
-            <div className="border-2 border-black bg-white flex items-center justify-center h-48">
-              <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-            </div>
+            <ContentSkeleton className="border-2 border-black bg-white" />
           ) : childRecords.length === 0 ? (
             <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
               <Clock className="w-12 h-12 text-muted-foreground/30 mb-3" />

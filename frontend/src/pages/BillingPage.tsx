@@ -36,6 +36,7 @@ import {
   priceFor,
   type PlanId,
 } from "@/lib/plans";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 export default function BillingPage() {
   const { user } = useAuth();
@@ -227,9 +228,7 @@ export default function BillingPage() {
   if (loading) {
     return (
       <AppLayout title="Billing">
-        <div className="flex items-center justify-center h-[60vh]">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton variant="dashboard" rows={3} />
       </AppLayout>
     );
   }

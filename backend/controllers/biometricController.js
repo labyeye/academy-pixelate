@@ -869,7 +869,7 @@ const getLogs = asyncHandler(async (req, res) => {
     .populate("person", "firstName lastName employeeId studentId")
     .populate("device", "name")
     .populate("location", "name address")
-    .sort({ timestamp: -1 })
+    .sort({ timestamp: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

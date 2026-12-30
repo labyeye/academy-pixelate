@@ -7,7 +7,8 @@ import { makeupAPI, studentAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { cn, getErrorMessage } from "@/lib/utils";
 import { confirmDialog } from "@/lib/confirmDialog";
-import { CalendarClock, Plus, Trash2, Loader2, X } from "lucide-react";
+import { CalendarClock, Plus, Trash2, X } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type Status = "scheduled" | "completed" | "missed" | "cancelled";
 interface Makeup {
@@ -178,9 +179,7 @@ export default function MakeupClassesPage() {
         </div>
 
         {loading ? (
-          <div className="py-16 flex justify-center">
-            <Loader2 className="w-6 h-6 animate-spin" />
-          </div>
+          <ContentSkeleton />
         ) : shown.length === 0 ? (
           <div className="border-2 border-black bg-white p-10 text-center">
             <CalendarClock className="w-10 h-10 mx-auto text-gray-300 mb-2" />

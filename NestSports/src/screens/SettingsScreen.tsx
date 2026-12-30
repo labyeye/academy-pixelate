@@ -14,10 +14,10 @@ import {
   RefreshControl,
   StyleSheet,
   Alert,
-  Modal,
   FlatList,
   TextInput,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   launchCamera,

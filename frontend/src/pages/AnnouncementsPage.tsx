@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const CATEGORIES = ["general", "urgent", "event", "holiday", "policy", "hr"];
 const PRIORITIES = ["low", "medium", "high", "critical"];
@@ -258,7 +259,7 @@ export default function AnnouncementsPage() {
         )}
 
         {loading ? (
-          <p className="text-sm text-gray-500">Loading…</p>
+          <ContentSkeleton rows={3} />
         ) : items.length === 0 ? (
           <div className="border-2 border-black bg-white p-10 text-center">
             <Megaphone className="w-8 h-8 mx-auto mb-2 text-gray-400" />

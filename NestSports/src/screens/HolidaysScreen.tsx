@@ -7,9 +7,9 @@ import {
   RefreshControl,
   StyleSheet,
   Alert,
-  Modal,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -18,6 +18,7 @@ import {
   } from 'lucide-react-native';
 import { holidayAPI } from '../api/client';
 import {
+  DateTimeField,
   Card,
   Row,
   EmptyState,
@@ -180,9 +181,8 @@ export default function HolidaysScreen() {
             <EmptyState title="No holidays found" />
           ) : (
             holidays.map((h: any, index: number) => (
-              <SlideInCard index={index}>
+              <SlideInCard key={h._id} index={index}>
                 <Row
-                  key={h._id}
                   title={h.name}
                   subtitle={`${formatDate(h.date)} · ${h.type}`}
                   onPress={() => openEdit(h)}
@@ -228,11 +228,10 @@ export default function HolidaysScreen() {
               placeholder="e.g. Republic Day"
               required
             />
-            <TextField
+            <DateTimeField
               label="Date"
               value={form.date}
               onChangeText={v => setForm(p => ({ ...p, date: v }))}
-              placeholder="YYYY-MM-DD"
               required
             />
             <ChipSelect

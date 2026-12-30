@@ -8,10 +8,10 @@ import {
   ActivityIndicator,
   Alert,
   TextInput,
-  Modal,
   RefreshControl,
   Image,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   CreditCard,
@@ -29,6 +29,7 @@ import { biometricAPI, employeeAPI } from '../api/client';
 import HeaderIconBtn from '../components/common/HeaderIconBtn';
 import SearchModal from '../components/common/SearchModal';
 import { C } from '../theme';
+import Skeleton from '../components/Skeleton';
 
 interface Employee {
   _id: string;
@@ -205,9 +206,7 @@ export default function NfcManagerScreen() {
   if (loading) {
     return (
       <SafeAreaView style={styles.safe} edges={['top']}>
-        <View style={styles.loader}>
-          <ActivityIndicator size="large" color={C.primary} />
-        </View>
+        <Skeleton />
       </SafeAreaView>
     );
   }
@@ -346,7 +345,12 @@ export default function NfcManagerScreen() {
       </ScrollView>
 
       {/* Assign Modal */}
-      <Modal visible={modal} transparent animationType="slide">
+      <Modal
+        visible={modal}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setModal(false)}
+      >
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <View style={styles.modalHeader}>
@@ -504,7 +508,6 @@ export default function NfcManagerScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F8F9FA' },
-  loader: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

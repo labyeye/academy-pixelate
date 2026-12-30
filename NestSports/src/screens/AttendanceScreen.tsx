@@ -9,12 +9,12 @@ import {
   ActivityIndicator,
   RefreshControl,
   Alert,
-  Modal,
   ScrollView,
   Platform,
   Image,
   Linking,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { launchCamera } from 'react-native-image-picker';
@@ -59,6 +59,7 @@ import {
   XCircle as StatX,
   Clock as StatClock,
 } from 'lucide-react-native';
+import { formatDateOrDash } from '../utils/format';
 import { colors, FONT } from '../theme/colors';
 import { BackTitle, headerBtn } from '../components/ScreenHeader';
 import { DateTimeField, FilterPills, StatusPill } from '../components/ui';
@@ -66,6 +67,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { getErrorMessage } from '../utils/format';
 import { notifyError } from '../utils/notifyError';
 import ExportAction from '../components/common/ExportAction';
+import Skeleton from '../components/Skeleton';
 
 function openLocationInMaps(loc: { lat: number; lng: number }) {
   Linking.openURL(
@@ -408,7 +410,7 @@ export default function AttendanceScreen() {
         const res: any = await attendanceAPI.getAll({
           month: String(d.getMonth() + 1),
           year: String(d.getFullYear()),
-          limit: '200',
+          date: dateFilter,
         });
         const all: any[] = res.data || [];
         const forDate = all.filter(r =>
@@ -833,9 +835,7 @@ export default function AttendanceScreen() {
       )}
 
       {loading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size="large" color={colors.blue} />
-        </View>
+        <Skeleton />
       ) : (
         <FlatList
           data={filtered}
@@ -949,7 +949,7 @@ export default function AttendanceScreen() {
                   hrs: workHours ? `${workHours}h` : '—',
                 }}
                 details={[
-                  { label: 'Date', value: item.date?.slice(0, 10) },
+                  { label: 'Date', value: formatDateOrDash(item.date) },
                   { label: 'Status', value: statusLabel },
                   { label: 'Check In', value: ciTime },
                   { label: 'Check Out', value: coTime },
@@ -1119,6 +1119,7 @@ export default function AttendanceScreen() {
           visible={showModal}
           animationType="slide"
           presentationStyle="pageSheet"
+          onRequestClose={closeModal}
         >
           <SafeAreaView style={styles.safe} edges={['top']}>
             <View style={styles.modalHeader}>
@@ -1352,7 +1353,8 @@ export default function AttendanceScreen() {
               showsVerticalScrollIndicator={false}
             >
               <DateTimeField
-                label="Date *"
+                label="Date"
+                required
                 mode="date"
                 value={correctionForm.date}
                 onChangeText={v => setCorrectionForm(p => ({ ...p, date: v }))}
@@ -1634,7 +1636,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: colors.black,
   },
-  loader: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', paddingTop: 60, gap: 12 },
   emptyText: {
     fontFamily: FONT.bold,

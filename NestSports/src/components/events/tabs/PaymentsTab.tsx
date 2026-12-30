@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { CreditCard } from 'lucide-react-native';
 import { Card, SectionTitle, EmptyState } from '../../ui';
 import { colors, FONT } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 const STATUS_COLOR: Record<string, string> = {
   paid: colors.green,
@@ -29,7 +30,7 @@ export default function PaymentsTab({ eventId }: { eventId: string }) {
     <Card>
       <SectionTitle title={`Payments (${items.length})`} />
       {loading ? (
-        <ActivityIndicator color={colors.blue} />
+        <Skeleton rows={3} flat />
       ) : items.length === 0 ? (
         <EmptyState
           title="No payment records yet"

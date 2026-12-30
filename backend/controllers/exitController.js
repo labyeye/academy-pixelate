@@ -148,7 +148,7 @@ const getExits = asyncHandler(async (req, res) => {
     ExitRecord.find(filter)
       .populate("employee", "avatar designation")
       .populate("student", "avatar sport batch")
-      .sort({ exitDate: -1, createdAt: -1 })
+      .sort({ exitDate: -1, createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit),
     ExitRecord.aggregate([

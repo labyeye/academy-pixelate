@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   Pressable,
   StyleSheet,
@@ -11,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from './Modal';
 import { Search, X } from 'lucide-react-native';
 import { colors, FONT } from '../../theme/colors';
 const C = {

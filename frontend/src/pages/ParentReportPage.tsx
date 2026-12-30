@@ -11,9 +11,9 @@ import {
   GraduationCap,
   Printer,
   Download,
-  Loader2,
   Trophy,
 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Student {
   _id: string;
@@ -257,7 +257,7 @@ export default function ParentReportPage() {
                   className="h-16 w-auto"
                 />
               ) : (
-                <Loader2 className="w-8 h-8 animate-spin text-[#024BAB]" />
+                <ContentSkeleton rows={3} />
               )}
             </div>
           ) : rows.length === 0 ? (

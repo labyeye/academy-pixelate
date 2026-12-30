@@ -9,11 +9,11 @@ import {
   ActivityIndicator,
   RefreshControl,
   Alert,
-  Modal,
   ScrollView,
   Platform,
   Image,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { launchCamera } from 'react-native-image-picker';
 import {
@@ -49,6 +49,7 @@ import {
   XCircle as StatX,
   Clock as StatClock,
 } from 'lucide-react-native';
+import { formatDateOrDash } from '../utils/format';
 import { colors, FONT } from '../theme/colors';
 import { BackTitle, headerBtn } from '../components/ScreenHeader';
 import { DateTimeField, StatusPill } from '../components/ui';
@@ -66,6 +67,7 @@ import { getErrorMessage } from '../utils/format';
 import { notifyError } from '../utils/notifyError';
 import ExportAction from '../components/common/ExportAction';
 import { attendanceSource } from '../utils/attendanceSource';
+import Skeleton from '../components/Skeleton';
 
 // Mirrors AttendanceScreen's (staff) STATUS_CONFIG 1:1 — same colors, same
 // bg tints, same icon set — so the two attendance screens read as one
@@ -178,7 +180,7 @@ export default function StudentAttendanceScreen() {
         const res: any = await studentAttendanceAPI.getAll({
           month: String(d.getMonth() + 1),
           year: String(d.getFullYear()),
-          limit: '200',
+          date: dateFilter,
         });
         const all: any[] = res.data || [];
         const forDate = all.filter(r =>
@@ -557,9 +559,7 @@ export default function StudentAttendanceScreen() {
       </View>
 
       {loading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size="large" color={colors.blue} />
-        </View>
+        <Skeleton />
       ) : (
         <FlatList
           data={filtered}
@@ -665,7 +665,7 @@ export default function StudentAttendanceScreen() {
                 }}
                 cells={{ inn: ciTime || '—', out: coTime || '—' }}
                 details={[
-                  { label: 'Date', value: item.date?.slice(0, 10) },
+                  { label: 'Date', value: formatDateOrDash(item.date) },
                   { label: 'Status', value: statusLabel },
                   { label: 'Check In', value: ciTime },
                   { label: 'Check Out', value: coTime },
@@ -861,6 +861,7 @@ export default function StudentAttendanceScreen() {
         visible={showModal}
         animationType="slide"
         presentationStyle="pageSheet"
+        onRequestClose={closeModal}
       >
         <SafeAreaView style={styles.safe} edges={['top']}>
           <View style={styles.modalHeader}>
@@ -1193,7 +1194,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: colors.black,
   },
-  loader: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', paddingTop: 60, gap: 12 },
   emptyText: {
     fontFamily: FONT.bold,

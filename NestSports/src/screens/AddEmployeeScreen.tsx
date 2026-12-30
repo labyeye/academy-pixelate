@@ -10,9 +10,11 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
+import { todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { employeeAPI, departmentAPI, shiftAPI } from '../api/client';
 import {
+  DateTimeField,
   Button,
   Card,
   ChipSelect,
@@ -92,8 +94,6 @@ const TEXT_KEYS = [
   'geofenceRadiusMeters',
 ] as const;
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const today = () => new Date().toISOString().slice(0, 10);
 
 const initForm = (e: any) => {
   const f: Record<string, any> = {};
@@ -101,7 +101,7 @@ const initForm = (e: any) => {
     const v = e?.[k];
     f[k] = v == null ? '' : String(v);
   }
-  f.joinDate = (e?.joinDate || '').split('T')[0] || today();
+  f.joinDate = (e?.joinDate || '').split('T')[0] || todayYmd();
   f.dateOfBirth = (e?.dateOfBirth || '').split('T')[0];
   f.nationality = e?.nationality || 'Indian';
   f.geofenceRadiusMeters = String(e?.geofenceRadiusMeters || 200);
@@ -152,6 +152,21 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
       value={form[k]}
       onChangeText={v => set(k, v)}
       {...extra}
+    />
+  );
+
+  const picker = (
+    k: string,
+    label: string,
+    mode: 'date' | 'time',
+    required = false,
+  ) => (
+    <DateTimeField
+      label={label}
+      mode={mode}
+      required={required}
+      value={form[k]}
+      onChangeText={v => set(k, v)}
     />
   );
 
@@ -231,15 +246,6 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
         'First name, last name, email and designation are required',
       );
       return;
-    }
-    for (const [k, label] of [
-      ['joinDate', 'Join date'],
-      ['dateOfBirth', 'Date of birth'],
-    ] as const) {
-      if (t(k) && !DATE_RE.test(t(k))) {
-        Alert.alert('Invalid date', `${label} must be YYYY-MM-DD`);
-        return;
-      }
     }
     if (
       form.password &&
@@ -327,7 +333,7 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
     if (isEditing) payload.status = form.status;
     else {
       payload.email = t('email');
-      payload.joinDate = t('joinDate') || today();
+      payload.joinDate = t('joinDate') || todayYmd();
       if (form.password) payload.password = form.password;
     }
 
@@ -425,9 +431,7 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
             />
           )}
           {!isEditing &&
-            text('joinDate', 'Join Date (YYYY-MM-DD)', {
-              placeholder: today(),
-            })}
+            picker('joinDate', 'Join Date', 'date', true)}
           {text('salary', 'Salary (₹)', { keyboardType: 'numeric' })}
           {!isEditing &&
             text('password', 'Initial Password (optional)', {
@@ -445,9 +449,7 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
         </Card>
 
         <CollapsibleSection title="Personal Details">
-          {text('dateOfBirth', 'Date of Birth (YYYY-MM-DD)', {
-            placeholder: '1990-01-31',
-          })}
+          {picker('dateOfBirth', 'Date of Birth', 'date')}
           <ChipSelect
             label="Marital Status"
             options={MARITAL}
@@ -577,8 +579,8 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
           />
           {form.shiftId === 'custom' && (
             <>
-              {text('csStart', 'Start Time (HH:MM)', { placeholder: '09:00' })}
-              {text('csEnd', 'End Time (HH:MM)', { placeholder: '18:00' })}
+              {picker('csStart', 'Start Time', 'time')}
+              {picker('csEnd', 'End Time', 'time')}
               {text('csBreak', 'Break (minutes)', { keyboardType: 'numeric' })}
               {text('csHours', 'Working Hours', { keyboardType: 'numeric' })}
               {text('csOt', 'OT After (hours)', { keyboardType: 'numeric' })}

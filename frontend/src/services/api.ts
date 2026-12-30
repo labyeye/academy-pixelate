@@ -1,3 +1,4 @@
+import { fetchAllPages } from "@/lib/fetchAllPages";
 import { compressImageFile } from "@/lib/imageCompress";
 import { announceRefund, isRefundMessage } from "@/lib/refundNotice";
 import { withDocAccess } from "./docAccess";
@@ -324,6 +325,20 @@ export const dashboardAPI = {
   getTrend: (range: string) => request(`/dashboard/trend?range=${range}`),
 };
 
+// List endpoints send 20 rows by default and never more than 100 (200 for
+// attendance), whatever `limit` says. A caller that asks for one page gets it;
+// everyone else gets the complete list, so nobody is missing from a picker.
+const listAll = (path: string) => {
+  const one = (params?: Record<string, string>) =>
+    request(
+      path + (params ? "?" + new URLSearchParams(params).toString() : ""),
+    );
+  return (params?: Record<string, string>) =>
+    params?.page || Number(params?.limit) <= 100
+      ? one(params)
+      : fetchAllPages(one, params);
+};
+
 export const parentAPI = {
   getAll: (params?: Record<string, string>) => {
     const q = params ? "?" + new URLSearchParams(params).toString() : "";
@@ -340,10 +355,7 @@ export const parentAPI = {
 };
 
 export const employeeAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/employees${q}`);
-  },
+  getAll: listAll("/employees"),
   getMe: () => request("/employees/me"),
   getOne: (id: string) => request(`/employees/${id}`),
   create: (body: object) =>
@@ -437,10 +449,7 @@ export const attendanceAPI = {
       `/attendance/timing-insights${q}`,
     );
   },
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/attendance${q}`);
-  },
+  getAll: listAll("/attendance"),
   mark: (body: object) =>
     request("/attendance", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -476,10 +485,7 @@ export const attendanceAPI = {
 };
 
 export const leaveAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/leaves${q}`);
-  },
+  getAll: listAll("/leaves"),
   create: (body: object) =>
     request("/leaves", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -526,10 +532,7 @@ export const payrollAPI = {
       `/payroll/export/zoho?month=${month}&year=${year}`,
       `Zoho_Salary_${month}_${year}.csv`,
     ),
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/payroll${q}`);
-  },
+  getAll: listAll("/payroll"),
   getMy: (params?: Record<string, string>) => {
     const q = params ? "?" + new URLSearchParams(params).toString() : "";
     return request(`/payroll/my${q}`);
@@ -580,10 +583,7 @@ export const recruitmentAPI = {
 };
 
 export const departmentAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/departments${q}`);
-  },
+  getAll: listAll("/departments"),
   getOne: (id: string) => request(`/departments/${id}`),
   create: (body: object) =>
     request("/departments", { method: "POST", body: JSON.stringify(body) }),
@@ -1129,10 +1129,7 @@ export const supportAPI = {
 };
 
 export const documentAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/documents${q}`);
-  },
+  getAll: listAll("/documents"),
   upload: (body: {
     employeeId?: string;
     name: string;
@@ -1232,10 +1229,7 @@ export const attendanceCorrectionAPI = {
 // ── NestAcademy domain APIs ──────────────────────────────────────────────
 
 export const studentAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/students${q}`);
-  },
+  getAll: listAll("/students"),
   getOne: (id: string) => request(`/students/${id}`),
   create: (body: object) =>
     request("/students", { method: "POST", body: JSON.stringify(body) }),
@@ -1309,10 +1303,7 @@ export const studentAPI = {
 };
 
 export const studentAttendanceAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/student-attendance${q}`);
-  },
+  getAll: listAll("/student-attendance"),
   mark: (body: object) =>
     request("/student-attendance", {
       method: "POST",
@@ -1335,10 +1326,7 @@ export const sportAPI = {
 };
 
 export const sportsPlanAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/plans${q}`);
-  },
+  getAll: listAll("/plans"),
   create: (body: object) =>
     request("/plans", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -1352,10 +1340,7 @@ export const sportsPlanAPI = {
 };
 
 export const eventAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/events${q}`);
-  },
+  getAll: listAll("/events"),
   getOne: (id: string) => request(`/events/${id}`),
   create: (body: object) =>
     request("/events", { method: "POST", body: JSON.stringify(body) }),
@@ -1503,10 +1488,7 @@ export const paymentLinkAPI = {
 
 export const subscriptionAPI = {
   payLink: (id: string) => request(`/subscriptions/${id}/pay-link`),
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/subscriptions${q}`);
-  },
+  getAll: listAll("/subscriptions"),
   // Owner/staff assigns a plan to a student (e.g. from the student form) —
   // creates a pending subscription with no payment attached yet.
   assign: (body: {
@@ -1625,10 +1607,7 @@ export const subscriptionAPI = {
 };
 
 export const expenseAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/expenses${q}`);
-  },
+  getAll: listAll("/expenses"),
   create: (body: object) =>
     request("/expenses", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -1637,10 +1616,7 @@ export const expenseAPI = {
 };
 
 export const inventoryAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/inventory${q}`);
-  },
+  getAll: listAll("/inventory"),
   create: (body: object) =>
     request("/inventory", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -1683,10 +1659,7 @@ export const inventoryAPI = {
 };
 
 export const facilityAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/facilities${q}`);
-  },
+  getAll: listAll("/facilities"),
   create: (body: object) =>
     request("/facilities", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: object) =>
@@ -1695,10 +1668,7 @@ export const facilityAPI = {
 };
 
 export const bookingAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/bookings${q}`);
-  },
+  getAll: listAll("/bookings"),
   create: (body: object) =>
     request("/bookings", { method: "POST", body: JSON.stringify(body) }),
   markPaid: (id: string, reference?: string) =>
@@ -1725,10 +1695,7 @@ export const notificationAPI = {
 };
 
 export const exitAPI = {
-  getAll: (params?: Record<string, string>) => {
-    const q = params ? "?" + new URLSearchParams(params).toString() : "";
-    return request(`/exits${q}`);
-  },
+  getAll: listAll("/exits"),
   getOne: (id: string) => request(`/exits/${id}`),
   initiate: (body: object) =>
     request("/exits", { method: "POST", body: JSON.stringify(body) }),

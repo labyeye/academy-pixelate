@@ -5,17 +5,16 @@ import {
   Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const illustration1 = require('../../assets/images/1.png');
 const illustration2 = require('../../assets/images/2.png');
 const illustration3 = require('../../assets/images/3.png');
-const nestplaylogo = require('../../assets/logo.png');
 const { width } = Dimensions.get('window');
 const ONBOARDING_KEY = '@nestplay/onboarding-complete';
 
@@ -81,7 +80,9 @@ export default function IntroOnboardingScreen({ navigation }: any) {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
-        <Image source={nestplaylogo} style={styles.logo} />
+        <Text style={styles.logo}>
+          Nest<Text style={styles.logoAccent}>Academy</Text>
+        </Text>
         <TouchableOpacity onPress={finish} accessibilityRole="button">
           <Text style={styles.skip}>Skip</Text>
         </TouchableOpacity>
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
 
-  logo: { width: 100, height: 40 },
+  logo: { color: '#024BAB', fontSize: 20, lineHeight: 40 },
   logoAccent: { color: '#FA731C' },
   skip: { fontWeight: '400', color: '#64748B', fontSize: 14 },
   slides: { flex: 1 },

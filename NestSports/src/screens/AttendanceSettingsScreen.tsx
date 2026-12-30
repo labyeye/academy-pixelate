@@ -14,6 +14,7 @@ import {
   RefreshControl,
   StyleSheet,
 } from 'react-native';
+import { parseHm, toHm } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BarChart2, Percent, CalendarDays, Users } from 'lucide-react-native';
 import {
@@ -23,6 +24,7 @@ import {
   studentAPI,
 } from '../api/client';
 import {
+  DateTimeField,
   Card,
   SectionTitle,
   Button,
@@ -387,72 +389,32 @@ export default function AttendanceSettingsScreen() {
               <SectionTitle title="Shift Timings" />
               <View style={{ flexDirection: 'row', gap: 16 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.fieldLabel}>Shift Start</Text>
-                  <View style={styles.timeInputs}>
-                    <TextInput
-                      style={[styles.fieldInput, styles.timeInput]}
-                      value={pad(rules.shiftStartHour)}
-                      onChangeText={v =>
-                        set(
-                          'shiftStartHour',
-                          Math.min(23, Math.max(0, Number(v) || 0)),
-                        )
-                      }
-                      keyboardType="numeric"
-                      maxLength={2}
-                      placeholder="HH"
-                      placeholderTextColor={colors.muted}
-                    />
-                    <Text style={styles.timeSep}>:</Text>
-                    <TextInput
-                      style={[styles.fieldInput, styles.timeInput]}
-                      value={pad(rules.shiftStartMinute)}
-                      onChangeText={v =>
-                        set(
-                          'shiftStartMinute',
-                          Math.min(59, Math.max(0, Number(v) || 0)),
-                        )
-                      }
-                      keyboardType="numeric"
-                      maxLength={2}
-                      placeholder="MM"
-                      placeholderTextColor={colors.muted}
-                    />
-                  </View>
+                  <DateTimeField
+                    label="Shift Start"
+                    mode="time"
+                    required
+                    value={toHm(rules.shiftStartHour, rules.shiftStartMinute)}
+                    onChangeText={v => {
+                      const t = parseHm(v);
+                      if (!t) return;
+                      set('shiftStartHour', t.h);
+                      set('shiftStartMinute', t.m);
+                    }}
+                  />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.fieldLabel}>Shift End</Text>
-                  <View style={styles.timeInputs}>
-                    <TextInput
-                      style={[styles.fieldInput, styles.timeInput]}
-                      value={pad(rules.shiftEndHour)}
-                      onChangeText={v =>
-                        set(
-                          'shiftEndHour',
-                          Math.min(23, Math.max(0, Number(v) || 0)),
-                        )
-                      }
-                      keyboardType="numeric"
-                      maxLength={2}
-                      placeholder="HH"
-                      placeholderTextColor={colors.muted}
-                    />
-                    <Text style={styles.timeSep}>:</Text>
-                    <TextInput
-                      style={[styles.fieldInput, styles.timeInput]}
-                      value={pad(rules.shiftEndMinute)}
-                      onChangeText={v =>
-                        set(
-                          'shiftEndMinute',
-                          Math.min(59, Math.max(0, Number(v) || 0)),
-                        )
-                      }
-                      keyboardType="numeric"
-                      maxLength={2}
-                      placeholder="MM"
-                      placeholderTextColor={colors.muted}
-                    />
-                  </View>
+                  <DateTimeField
+                    label="Shift End"
+                    mode="time"
+                    required
+                    value={toHm(rules.shiftEndHour, rules.shiftEndMinute)}
+                    onChangeText={v => {
+                      const t = parseHm(v);
+                      if (!t) return;
+                      set('shiftEndHour', t.h);
+                      set('shiftEndMinute', t.m);
+                    }}
+                  />
                 </View>
               </View>
             </Card>

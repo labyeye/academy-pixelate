@@ -6,11 +6,11 @@ import {
   RefreshControl,
   StyleSheet,
   TouchableOpacity,
-  Modal,
   ScrollView,
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -266,7 +266,10 @@ export default function FacilitiesScreen() {
         <FilterPills
           options={[
             { value: '', label: 'All' },
-            ...TYPES.map(t => ({ value: t, label: t })),
+            ...TYPES.map(t => ({
+              value: t,
+              label: t[0].toUpperCase() + t.slice(1),
+            })),
           ]}
           value={type}
           onChange={setType}

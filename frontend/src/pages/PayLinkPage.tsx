@@ -4,6 +4,7 @@ import { CheckCircle, Clock, Loader2, XCircle } from "lucide-react";
 import { payLinkAPI } from "@/services/api";
 import UpiPay from "@/components/UpiPay";
 import { payWithCashfree } from "@/lib/cashfree";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type Status = "pending" | "review" | "paid" | "expired" | "settled";
 
@@ -80,12 +81,7 @@ export default function PayLinkPage() {
 
   if (state === "loading") {
     return shell(
-      <div className="text-center py-6">
-        <Loader2 className="w-10 h-10 animate-spin text-[#024BAB] mx-auto mb-3" />
-        <p className="font-bold text-black">
-          Loading…
-        </p>
-      </div>,
+      <ContentSkeleton rows={3} />,
     );
   }
 

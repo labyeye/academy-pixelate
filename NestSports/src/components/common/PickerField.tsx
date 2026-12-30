@@ -3,11 +3,11 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Modal,
   FlatList,
   Pressable,
   StyleSheet,
 } from 'react-native';
+import Modal from './Modal';
 import { ChevronDown, Check } from 'lucide-react-native';
 import { C } from '../../theme';
 

@@ -4,6 +4,7 @@ import { eventAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface GalleryItem {
   _id: string;
@@ -91,9 +92,7 @@ export function GalleryTab({ eventId }: Props) {
         />
       </div>
       {loading ? (
-        <div className="flex justify-center py-6">
-          <Loader2 className="w-5 h-5 animate-spin" />
-        </div>
+        <ContentSkeleton rows={3} />
       ) : items.length === 0 ? (
         <p className="text-xs text-muted-foreground text-center py-6">
           No photos yet — upload one above.

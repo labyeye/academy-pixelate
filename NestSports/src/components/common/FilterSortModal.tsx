@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -8,6 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from './Modal';
 import { colors, FONT } from '../../theme/colors';
 const C = {
   primary: colors.blue,

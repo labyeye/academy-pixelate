@@ -28,7 +28,7 @@ const getExpenses = asyncHandler(async (req, res) => {
   const expenses = await Expense.find(filter)
     .populate("requestedBy", "name")
     .populate("approvedBy", "name")
-    .sort({ date: -1 })
+    .sort({ date: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

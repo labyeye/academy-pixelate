@@ -3,7 +3,6 @@
 // (PLAN_IMPORT_HEADERS). Backend: sportsPlanAPI.
 
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { sportsPlanAPI } from "@/services/api";
 import { useToast, notifyError } from "@/hooks/use-toast";
@@ -36,6 +35,7 @@ import {
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { PlansInsights } from "@/components/insights/PageInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type ScheduleType = "unlimited" | "sessions_per_week" | "custom_days";
 type Weekday = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
@@ -684,9 +684,7 @@ export default function PlansPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <Gift className="w-12 h-12 text-muted-foreground/30 mb-3" />

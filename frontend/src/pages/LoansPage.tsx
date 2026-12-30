@@ -3,7 +3,6 @@
 // Approved loans are recovered as EMIs by payroll (backend utils/payrollCalc).
 
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { loanAPI, employeeAPI } from "@/services/api";
 import { useToast, notifyError } from "@/hooks/use-toast";
@@ -30,6 +29,7 @@ import {
   FileText,
 } from "lucide-react";
 import { Employee } from "@/types/hrms";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const LOAN_IMPORT_HEADERS: ImportHeader[] = [
   {
@@ -392,9 +392,7 @@ export default function LoansPage() {
 
       {/* Table */}
       {loading ? (
-        <div className="flex items-center justify-center h-48">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayedLoans.length === 0 ? (
         <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">
           <Banknote className="w-12 h-12 text-muted-foreground/30 mb-3" />

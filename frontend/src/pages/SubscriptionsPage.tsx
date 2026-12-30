@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   subscriptionAPI,
@@ -42,6 +41,7 @@ import {
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { SubscriptionsInsights } from "@/components/insights/PageInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const SUBSCRIPTION_IMPORT_HEADERS: ImportHeader[] = [
   { key: "studentId", label: "Student ID", required: true, example: "STU0001" },
@@ -1273,9 +1273,7 @@ export default function SubscriptionsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <Wallet className="w-12 h-12 text-muted-foreground/30 mb-3" />

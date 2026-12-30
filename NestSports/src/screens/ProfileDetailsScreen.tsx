@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Plus, Trash2 } from 'lucide-react-native';
 import { employeeAPI } from '../api/client';
 import {
+  DateTimeField,
   Button,
   Card,
   LoadingView,
@@ -25,7 +26,7 @@ import { notifyError } from '../utils/notifyError';
 
 // Mirrors web components/ess/ProfileDetailsTabPane.tsx: same fields, same
 // single PUT /employees/:id carrying all lists.
-type Field = { key: string; label: string; numeric?: boolean };
+type Field = { key: string; label: string; numeric?: boolean; date?: boolean };
 type ListDef = { key: string; title: string; fields: Field[] };
 
 const LISTS: ListDef[] = [
@@ -45,8 +46,8 @@ const LISTS: ListDef[] = [
     fields: [
       { key: 'company', label: 'Company' },
       { key: 'role', label: 'Role' },
-      { key: 'start', label: 'Start (YYYY-MM-DD)' },
-      { key: 'end', label: 'End (YYYY-MM-DD)' },
+      { key: 'start', label: 'Start', date: true },
+      { key: 'end', label: 'End', date: true },
       { key: 'description', label: 'Description' },
     ],
   },
@@ -65,7 +66,7 @@ const LISTS: ListDef[] = [
     fields: [
       { key: 'name', label: 'Name' },
       { key: 'relationship', label: 'Relationship' },
-      { key: 'dateOfBirth', label: 'Date of Birth (YYYY-MM-DD)' },
+      { key: 'dateOfBirth', label: 'Date of Birth', date: true },
       { key: 'percentage', label: 'Share %', numeric: true },
     ],
   },
@@ -75,7 +76,7 @@ const LISTS: ListDef[] = [
     fields: [
       { key: 'name', label: 'Name' },
       { key: 'relationship', label: 'Relationship' },
-      { key: 'dateOfBirth', label: 'Date of Birth (YYYY-MM-DD)' },
+      { key: 'dateOfBirth', label: 'Date of Birth', date: true },
       { key: 'phone', label: 'Phone', numeric: true },
     ],
   },
@@ -206,15 +207,24 @@ export default function ProfileDetailsScreen() {
               ) : null}
               {list(l.key).map((it, i) => (
                 <View key={i} style={styles.item}>
-                  {l.fields.map(f => (
-                    <TextField
-                      key={f.key}
-                      label={f.label}
-                      value={String(it[f.key] ?? '')}
-                      onChangeText={v => setItem(l.key, i, f.key, v)}
-                      keyboardType={f.numeric ? 'numeric' : 'default'}
-                    />
-                  ))}
+                  {l.fields.map(f =>
+                    f.date ? (
+                      <DateTimeField
+                        key={f.key}
+                        label={f.label}
+                        value={String(it[f.key] ?? '')}
+                        onChangeText={v => setItem(l.key, i, f.key, v)}
+                      />
+                    ) : (
+                      <TextField
+                        key={f.key}
+                        label={f.label}
+                        value={String(it[f.key] ?? '')}
+                        onChangeText={v => setItem(l.key, i, f.key, v)}
+                        keyboardType={f.numeric ? 'numeric' : 'default'}
+                      />
+                    ),
+                  )}
                   <TouchableOpacity
                     onPress={() =>
                       set(

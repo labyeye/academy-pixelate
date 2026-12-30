@@ -25,6 +25,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const ISSUE_TYPES = [
   { value: "attendance", label: "Attendance" },
@@ -253,9 +254,7 @@ export default function SupportPage() {
       {}
       {}
       {loading ? (
-        <div className="flex justify-center py-16">
-          <Loader2 className="w-6 h-6 animate-spin" />
-        </div>
+        <ContentSkeleton />
       ) : tickets.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <TicketCheck className="w-12 h-12 text-muted-foreground/30 mb-3" />

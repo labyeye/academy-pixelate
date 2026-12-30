@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ClipboardCheck, Loader2 } from "lucide-react";
+import { ClipboardCheck } from "lucide-react";
 import { eventAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface AttendanceRecord {
   _id: string;
@@ -46,9 +47,7 @@ export function AttendanceTab({ eventId }: Props) {
         <ClipboardCheck className="w-4 h-4" /> Attendance ({items.length})
       </h3>
       {loading ? (
-        <div className="flex justify-center py-6">
-          <Loader2 className="w-5 h-5 animate-spin" />
-        </div>
+        <ContentSkeleton rows={3} />
       ) : items.length === 0 ? (
         <p className="text-xs text-muted-foreground text-center py-6">
           No attendance recorded yet. Enable QR Check-in / Attendance Tracking

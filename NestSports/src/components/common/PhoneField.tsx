@@ -4,11 +4,11 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  Modal,
   FlatList,
   Pressable,
   StyleSheet,
 } from 'react-native';
+import Modal from './Modal';
 import { C } from '../../theme';
 import { modalCenter } from './PickerField';
 

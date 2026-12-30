@@ -5,10 +5,10 @@ import {
   Text,
   RefreshControl,
   ScrollView,
-  Modal,
   StyleSheet,
   Alert,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Users, X, Share2 } from 'lucide-react-native';
 import { studentAPI, sportAPI, reportAPI } from '../api/client';
@@ -24,6 +24,7 @@ import {
 import { StudentProfileView } from '../components/StudentProfileView';
 import { SOFT } from '../components/profile';
 import { exportRowsToExcel } from '../utils/excelImportExport';
+import { formatDateOrDash } from '../utils/format';
 import { colors, FONT } from '../theme/colors';
 import { BackTitle } from '../components/ScreenHeader';
 import { fetchAllPages } from '../utils/fetchAllPages';
@@ -143,7 +144,7 @@ export default function StudentDirectoryScreen() {
           field: 'Coach',
           value: st?.coach ? `${st.coach.firstName} ${st.coach.lastName}` : '',
         },
-        { field: 'Enrollment Date', value: st?.enrollmentDate?.slice(0, 10) },
+        { field: 'Enrollment Date', value: formatDateOrDash(st?.enrollmentDate) },
         { field: 'Attendance Present', value: att.present },
         { field: 'Attendance Late', value: att.late },
         { field: 'Attendance Absent', value: att.absent },

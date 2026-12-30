@@ -46,6 +46,7 @@ import {
 } from "@/lib/admissionForm";
 import { loadAdmissionFormSetup } from "@/lib/admissionFormData";
 import type { AfCompany } from "@/lib/admissionForm";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const PAGE_W_PX = A4_W * PX_PER_MM;
 const PAGE_H_PX = A4_H * PX_PER_MM;
@@ -296,7 +297,7 @@ export function AdmissionFormDesigner() {
   );
 
   if (error) return <div className="p-6 text-sm text-red-600">{error}</div>;
-  if (!template || !company || !page) return <div className="p-6 text-sm text-slate-500">Loading designer…</div>;
+  if (!template || !company || !page) return <ContentSkeleton rows={3} />;
 
   const W = PAGE_W_PX * zoom;
   const H = PAGE_H_PX * zoom;

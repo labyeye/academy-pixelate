@@ -22,6 +22,7 @@ import { cn, getErrorMessage } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast, notifyError } from "@/hooks/use-toast";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const DOC_TYPES = [
   { value: "id_proof", label: "ID Proof", icon: Shield },
@@ -283,9 +284,7 @@ export default function DocumentVaultPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center h-48">
-          <div className="w-8 h-8 border-4 border-[#024BAB] border-t-transparent rounded-full animate-spin" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">
           <FolderOpen className="w-12 h-12 text-muted-foreground/30 mb-3" />

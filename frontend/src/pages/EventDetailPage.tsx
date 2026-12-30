@@ -23,8 +23,8 @@ import { PaymentsTab } from "@/components/events/tabs/PaymentsTab";
 import { AttendanceTab } from "@/components/events/tabs/AttendanceTab";
 import { eventTypes } from "@/config/eventTypeConfig";
 import type { Event } from "@/types/hrms";
-import { Loader2 } from "lucide-react";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const STATUS_COLOR: Record<Event["status"], string> = {
   draft: "#6B7280",
@@ -72,9 +72,7 @@ export default function EventDetailPage() {
   if (loading || !event) {
     return (
       <AppLayout title="Event">
-        <div className="flex justify-center py-20">
-          <Loader2 className="w-6 h-6 animate-spin" />
-        </div>
+        <ContentSkeleton />
       </AppLayout>
     );
   }

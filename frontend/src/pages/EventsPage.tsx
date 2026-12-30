@@ -23,6 +23,7 @@ import {
 import type { Event } from "@/types/hrms";
 import { getErrorMessage } from "@/lib/utils";
 import { EventsInsights } from "@/components/insights/MoreInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type SortKey = "name" | "startDate" | "createdAt";
 
@@ -240,9 +241,7 @@ export default function EventsPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16">
-          <Loader2 className="w-6 h-6 animate-spin" />
-        </div>
+        <ContentSkeleton />
       ) : events.length === 0 ? (
         <div className="border-2 border-black bg-white p-10 text-center">
           <Trophy className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />

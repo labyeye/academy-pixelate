@@ -39,8 +39,8 @@ import {
   Wallet,
   Bell,
 } from "lucide-react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 function KpiCard({
   title,
@@ -151,9 +151,7 @@ export default function DashboardPage() {
   if (loading || !data) {
     return (
       <AppLayout title="Dashboard">
-        <div className="flex h-[80vh] items-center justify-center">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton variant="dashboard" rows={3} />
       </AppLayout>
     );
   }

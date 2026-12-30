@@ -15,11 +15,12 @@ import {
   UIManager,
   KeyboardTypeOptions,
   ScrollView,
-  Modal,
+  FlatList,
   Alert,
   Animated,
   Switch,
 } from 'react-native';
+import Modal from './common/Modal';
 import {
   LucideIcon,
   Camera,
@@ -37,6 +38,7 @@ import { pick, types } from '@react-native-documents/picker';
 import { colors, FONT } from '../theme/colors';
 import { cropFile } from '../utils/cropImage';
 import StatTile from './common/StatTile';
+import Skeleton from './Skeleton';
 
 export function ScreenContainer({ children }: { children: React.ReactNode }) {
   return <View style={styles.screen}>{children}</View>;
@@ -132,7 +134,14 @@ export function Badge({
 }) {
   return (
     <View style={[styles.badge, { backgroundColor: color }]}>
-      <Text style={styles.badgeText}>{label}</Text>
+      <Text
+        style={[
+          styles.badgeText,
+          color === colors.yellow && { color: colors.black },
+        ]}
+      >
+        {label.replace(/_/g, ' ')}
+      </Text>
     </View>
   );
 }
@@ -185,7 +194,7 @@ export function EmptyState({
 export function LoadingView() {
   return (
     <SafeAreaView edges={['top']} style={styles.loading}>
-      <ActivityIndicator size="large" color={colors.blue} />
+      <Skeleton />
     </SafeAreaView>
   );
 }
@@ -429,54 +438,84 @@ export function PickerField({
                 <X size={18} color={colors.black} />
               </TouchableOpacity>
             </View>
-            <TextInput
-              style={[styles.fieldInput, { marginBottom: 10 }]}
-              placeholder="Search..."
-              placeholderTextColor={colors.muted}
-              value={query}
-              onChangeText={setQuery}
-              autoFocus
-            />
-            <ScrollView
+            {/* Short lists need no search; long ones open without the keyboard. */}
+            {options.length > 8 ? (
+              <TextInput
+                style={[styles.fieldInput, { marginBottom: 10 }]}
+                placeholder="Search..."
+                placeholderTextColor={colors.muted}
+                value={query}
+                onChangeText={setQuery}
+              />
+            ) : null}
+            <FlatList
+              data={filtered}
+              keyExtractor={(opt, i) => `${opt}-${i}`}
               style={{ maxHeight: 360 }}
               keyboardShouldPersistTaps="handled"
-            >
-              {filtered.length === 0 ? (
+              ListEmptyComponent={
                 <Text style={{ color: colors.muted, paddingVertical: 12 }}>
-                  No matches
+                  {query ? 'No matches' : 'Nothing to choose from yet'}
                 </Text>
-              ) : (
-                filtered.map(opt => (
-                  <TouchableOpacity
-                    key={opt}
-                    style={styles.sheetRow}
-                    onPress={() => {
-                      onChange(opt);
-                      close();
-                    }}
+              }
+              renderItem={({ item: opt }) => (
+                <TouchableOpacity
+                  style={styles.sheetRow}
+                  onPress={() => {
+                    onChange(opt);
+                    close();
+                  }}
+                >
+                  <Text
+                    style={[
+                      styles.sheetRowText,
+                      opt === value && { color: colors.blue },
+                    ]}
                   >
-                    <Text
-                      style={[
-                        styles.sheetRowText,
-                        opt === value && {
-                          color: colors.blue,
-                          fontFamily: FONT.bold,
-                        },
-                      ]}
-                    >
-                      {opt}
-                    </Text>
-                    {opt === value ? (
-                      <Check size={16} color={colors.blue} strokeWidth={2.5} />
-                    ) : null}
-                  </TouchableOpacity>
-                ))
+                    {opt}
+                  </Text>
+                  {opt === value ? (
+                    <Check size={16} color={colors.blue} strokeWidth={2.5} />
+                  ) : null}
+                </TouchableOpacity>
               )}
-            </ScrollView>
+            />
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
     </View>
+  );
+}
+
+// PickerField for a list of students or staff; the value is the record's _id.
+// The ID is part of the label, so two people with the same name stay apart.
+export function PersonPicker({
+  people,
+  value,
+  onChange,
+  allowNone,
+  ...rest
+}: {
+  label: string;
+  people: any[];
+  value: string;
+  onChange: (id: string) => void;
+  allowNone?: boolean;
+  required?: boolean;
+  icon?: LucideIcon;
+}) {
+  const nameOf = (p: any) => {
+    const id = p.studentId || p.employeeId;
+    return `${p.firstName || ''} ${p.lastName || ''}`.trim() + (id ? ` (${id})` : '');
+  };
+  const current = people.find(p => p._id === value);
+  return (
+    <PickerField
+      {...rest}
+      value={current ? nameOf(current) : ''}
+      options={[...(allowNone ? ['None'] : []), ...people.map(nameOf)]}
+      onChange={n => onChange(people.find(p => nameOf(p) === n)?._id || '')}
+    />
   );
 }
 
@@ -520,7 +559,7 @@ export function ChipSelect<T extends string>({
               <Text
                 style={[styles.chipText, selected && { color: colors.white }]}
               >
-                {labels?.[opt] || opt}
+                {labels?.[opt] || opt.replace(/_/g, ' ')}
               </Text>
             </TouchableOpacity>
           );
@@ -781,7 +820,7 @@ export function LoadMoreFooter({
   if (!hasMore) return null;
   return (
     <View style={{ paddingVertical: 16, alignItems: 'center' }}>
-      {loading ? <ActivityIndicator color={colors.blue} /> : null}
+      {loading ? <Skeleton rows={3} flat /> : null}
     </View>
   );
 }
@@ -842,49 +881,7 @@ export function CollapsibleSection({
   );
 }
 
-// Deliberate scope decision: a plain TextInput with placeholder + light regex
-// validation instead of adding @react-native-community/datetimepicker as a
-// new native dependency mid-implementation (would require native re-linking).
-export function DateTimeField({
-  label,
-  value,
-  onChangeText,
-  mode = 'date',
-  required,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  onChangeText: (v: string) => void;
-  mode?: 'date' | 'time';
-  required?: boolean;
-  icon?: LucideIcon;
-}) {
-  const placeholder = mode === 'date' ? 'YYYY-MM-DD' : 'HH:mm';
-  const re = mode === 'date' ? /^\d{4}-\d{2}-\d{2}$/ : /^\d{2}:\d{2}$/;
-  const invalid = value.length > 0 && !re.test(value);
-  return (
-    <View style={{ marginBottom: 14 }}>
-      <View style={styles.fieldLabelRow}>
-        {Icon ? <Icon size={13} color={colors.blue} strokeWidth={2.5} /> : null}
-        <Text style={[styles.fieldLabel, Icon && { marginBottom: 0 }]}>
-          {label}
-          {required ? ' *' : ''}
-        </Text>
-      </View>
-      <TextInput
-        style={[styles.fieldInput, invalid && { borderColor: colors.red }]}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        placeholderTextColor={colors.muted}
-      />
-      {invalid ? (
-        <Text style={styles.fieldError}>Use format {placeholder}</Text>
-      ) : null}
-    </View>
-  );
-}
+export { DateTimeField } from './common/DateTimeField';
 
 // The RN equivalent of a browser File for a picked photo — structurally
 // compatible with api/client.ts's RNFile so it can be passed straight into
@@ -1522,12 +1519,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#0000001A',
     paddingTop: 14,
-  },
-  fieldError: {
-    fontFamily: FONT.medium,
-    fontSize: 11,
-    color: colors.red,
-    marginTop: 4,
   },
   imagePickerBox: {
     height: 110,

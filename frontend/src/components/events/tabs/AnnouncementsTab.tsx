@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Megaphone, Loader2 } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import { eventAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Announcement {
   _id: string;
@@ -85,9 +86,7 @@ export function AnnouncementsTab({ eventId }: Props) {
       </h3>
       <div className="space-y-2 mb-4">
         {loading ? (
-          <div className="flex justify-center py-6">
-            <Loader2 className="w-5 h-5 animate-spin" />
-          </div>
+          <ContentSkeleton rows={3} />
         ) : items.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-6">
             No announcements posted yet.

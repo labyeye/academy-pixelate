@@ -5,7 +5,8 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { coachingAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { notifyError } from "@/hooks/use-toast";
-import { CalendarDays, Plus, Trash2, Loader2 } from "lucide-react";
+import { CalendarDays, Plus, Trash2 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const input =
@@ -127,7 +128,7 @@ export default function TimetablePage() {
       )}
 
       {loading ? (
-        <Loader2 className="w-5 h-5 animate-spin" />
+        <ContentSkeleton rows={3} />
       ) : slots.length === 0 ? (
         <p className="text-sm text-muted-foreground">No timetable yet.</p>
       ) : (

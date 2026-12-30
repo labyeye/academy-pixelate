@@ -15,9 +15,9 @@ import {
   Trash2,
   Edit2,
   Printer,
-  Loader2,
   X,
 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Letter {
   _id: string;
@@ -141,9 +141,7 @@ export default function LettersPage() {
         </div>
 
         {loading ? (
-          <div className="py-16 flex justify-center">
-            <Loader2 className="w-6 h-6 animate-spin" />
-          </div>
+          <ContentSkeleton />
         ) : (
           <div className="space-y-3">
             {letters.map((l) => (

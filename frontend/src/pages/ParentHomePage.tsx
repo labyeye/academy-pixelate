@@ -1,7 +1,6 @@
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   studentAPI,
@@ -28,6 +27,7 @@ import {
   TrendingUp,
   FileText,
 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 export default function ParentHomePage() {
   const { toast } = useToast();
@@ -131,9 +131,7 @@ export default function ParentHomePage() {
   if (loading) {
     return (
       <AppLayout title="Home">
-        <div className="flex justify-center py-16">
-          <img src={nesthrlogo} alt="loading" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton variant="dashboard" rows={3} />
       </AppLayout>
     );
   }

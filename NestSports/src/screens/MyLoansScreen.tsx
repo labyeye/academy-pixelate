@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
-  Modal,
   ScrollView,
   View,
   Text,
@@ -9,6 +8,7 @@ import {
   RefreshControl,
   StyleSheet,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -131,9 +131,8 @@ export default function MyLoansScreen() {
             <EmptyState title="No loans or advances found" />
           ) : (
             loans.map((l: any, index: number) => (
-              <SlideInCard index={index}>
+              <SlideInCard key={l._id} index={index}>
                 <Row
-                  key={l._id}
                   title={`${
                     (l.type || 'loan') === 'advance' ? 'Advance' : 'Loan'
                   } · ${formatCurrency(l.amount)}`}

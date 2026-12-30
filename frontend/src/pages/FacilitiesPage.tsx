@@ -2,7 +2,6 @@
 // Bookings are handled in BookingsPage. Backend: facilityAPI.
 
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { facilityAPI } from "@/services/api";
 import { useToast, notifyError } from "@/hooks/use-toast";
@@ -26,6 +25,7 @@ import {
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { FacilitiesInsights } from "@/components/insights/MoreInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Facility {
   _id: string;
@@ -411,9 +411,7 @@ export default function FacilitiesPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <MapPin className="w-12 h-12 text-muted-foreground/30 mb-3" />

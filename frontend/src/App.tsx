@@ -87,6 +87,7 @@ import PageTransition from "@/components/layout/PageTransition";
 import RefundNotice from "@/components/RefundNotice";
 import DocOtpHost from "@/components/DocOtpHost";
 import ConfirmHost from "@/components/ConfirmHost";
+import { AppShellSkeleton } from "@/components/ui/content-skeleton";
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
@@ -194,7 +195,9 @@ function AppRoutes() {
 
   return (
     <PageTransition>
-      <Suspense fallback={<LoadingScreen />}>
+      <Suspense
+        fallback={isAuthenticated ? <AppShellSkeleton /> : <LoadingScreen />}
+      >
         <Routes>
           <Route
             path="/login"

@@ -67,7 +67,7 @@ interface Props {
 
 // Round the axis max up so grid lines land on clean values.
 function niceMax(max: number) {
-  if (max <= 0) return 1;
+  if (max <= 2) return 2; // the mid grid line needs its own whole number
   const pow = Math.pow(10, Math.floor(Math.log10(max)));
   const n = max / pow;
   const step = [1, 2, 3, 4, 6, 8, 10].find(x => n <= x) ?? 10;
@@ -246,7 +246,7 @@ export default function AnimatedLineChart({
   const padR = 14;
   const padT = 16;
   const padB = 24;
-  const max = morph ? disp.max || 1 : targetMax;
+  const max = morph ? disp.max || 2 : targetMax;
   const shownVals = (k: string) =>
     morph ? resample(disp.vals[k] || [], data.length) : targetVals[k];
   const plotW = w - padL - padR;

@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { departmentAPI } from "@/services/api";
 import { Department } from "@/types/hrms";
@@ -19,6 +18,7 @@ import {
 import { ActionModal } from "@/components/ui/ActionModal";
 import { notifyError } from "@/hooks/use-toast";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const DEPT_BG_COLORS = [
   "bg-[#024BAB]",
@@ -237,9 +237,7 @@ export default function DepartmentsPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center h-48">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : total === 0 && !search ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <Building2 className="w-12 h-12 text-muted-foreground/30 mb-3" />

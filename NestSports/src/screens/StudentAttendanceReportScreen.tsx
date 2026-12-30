@@ -180,7 +180,7 @@ export default function StudentAttendanceReportScreen() {
         studentId: r.student?.studentId || '',
         batch: r.batch || r.student?.batch || '',
         sport: r.student?.sport || '',
-        date: r.date ? new Date(r.date).toISOString().slice(0, 10) : '',
+        date: r.date ? String(r.date).slice(0, 10) : '',
         status: r.status,
         checkIn: fmtTime(r.checkIn),
         checkOut: fmtTime(r.checkOut),

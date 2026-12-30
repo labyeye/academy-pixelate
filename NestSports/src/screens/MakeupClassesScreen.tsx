@@ -5,7 +5,6 @@ import {
   Alert,
   FlatList,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   RefreshControl,
   ScrollView,
@@ -15,6 +14,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CalendarClock, Plus, Trash2, X } from 'lucide-react-native';
 import { makeupAPI, studentAPI } from '../api/client';
@@ -306,14 +306,15 @@ export default function MakeupClassesScreen() {
               />
               <DateTimeField
                 label="Make-up date"
+                required
                 value={form.scheduledDate}
                 onChangeText={v => setForm({ ...form, scheduledDate: v })}
               />
-              <TextField
-                label="Start time (HH:MM)"
+              <DateTimeField
+                label="Start time"
+                mode="time"
                 value={form.startTime}
                 onChangeText={v => setForm({ ...form, startTime: v })}
-                placeholder="16:00"
               />
               <TextField
                 label="Batch to attend"

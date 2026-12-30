@@ -15,6 +15,7 @@ import { ChildSelect } from '../components/parent/ChildSelect';
 import { EmptyState, LoadingView } from '../components/ui';
 import { StudentProfileView } from '../components/StudentProfileView';
 import { exportRowsToExcel } from '../utils/excelImportExport';
+import { formatDateOrDash } from '../utils/format';
 import { colors, FONT } from '../theme/colors';
 import { BackTitle, headerBtn } from '../components/ScreenHeader';
 import { getErrorMessage } from '../utils/format';
@@ -99,7 +100,7 @@ export default function ParentReportScreen() {
           field: 'Coach',
           value: st?.coach ? `${st.coach.firstName} ${st.coach.lastName}` : '',
         },
-        { field: 'Enrollment Date', value: st?.enrollmentDate?.slice(0, 10) },
+        { field: 'Enrollment Date', value: formatDateOrDash(st?.enrollmentDate) },
         { field: 'Attendance Present', value: att.present },
         { field: 'Attendance Late', value: att.late },
         { field: 'Attendance Absent', value: att.absent },

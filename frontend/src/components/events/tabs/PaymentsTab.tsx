@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { CreditCard, Loader2 } from "lucide-react";
+import { CreditCard } from "lucide-react";
 import { eventAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Payment {
   _id: string;
@@ -53,9 +54,7 @@ export function PaymentsTab({ eventId }: Props) {
         <CreditCard className="w-4 h-4" /> Payments ({items.length})
       </h3>
       {loading ? (
-        <div className="flex justify-center py-6">
-          <Loader2 className="w-5 h-5 animate-spin" />
-        </div>
+        <ContentSkeleton rows={3} />
       ) : items.length === 0 ? (
         <p className="text-xs text-muted-foreground text-center py-6">
           No payment records yet. Enable Online Payments in Settings to start

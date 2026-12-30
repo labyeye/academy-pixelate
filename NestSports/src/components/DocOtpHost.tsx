@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   StyleSheet,
   Text,
@@ -10,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from './common/Modal';
 import { documentAPI } from '../api/client';
 import { registerDocOtpPrompt, setDocAccessToken } from '../api/docAccess';
 import { colors, FONT } from '../theme/colors';
@@ -68,7 +68,12 @@ export default function DocOtpHost() {
   };
 
   return (
-    <Modal visible={open} transparent animationType="fade">
+    <Modal
+      visible={open}
+      transparent
+      animationType="fade"
+      onRequestClose={() => close(null)}
+    >
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.backdrop}

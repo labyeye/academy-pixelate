@@ -14,6 +14,7 @@ import { colors, FONT } from '../../../theme/colors';
 import { eventAPI, studentAPI } from '../../../api/client';
 import { useAuth } from '../../../contexts/AuthContext';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 // Parent-facing: register/unregister their own children. Only requires the
 // child's `sport` match the event's activity when the event is a sports
@@ -61,7 +62,7 @@ function RegistrationPanel({
     }
   };
 
-  if (loading) return null;
+  if (loading) return <Skeleton />;
 
   return (
     <Card>

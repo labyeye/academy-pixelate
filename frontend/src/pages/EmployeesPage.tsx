@@ -1,6 +1,5 @@
 import { cropImage } from "@/components/ui/ImageCropper";
 import { useState, useEffect, useCallback, useRef } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { useNavigate } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { SportPicker } from "@/components/SportPicker";
@@ -80,6 +79,7 @@ import { ActionModal } from "@/components/ui/ActionModal";
 import { notifyError } from "@/hooks/use-toast";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { lookupPincode } from "@/lib/pincode";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const STATUS_COLORS: Record<string, string> = {
   active:
@@ -1029,9 +1029,7 @@ export default function EmployeesPage() {
 
       {}
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : employees.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <Users className="w-12 h-12 text-muted-foreground/30 mb-3" />

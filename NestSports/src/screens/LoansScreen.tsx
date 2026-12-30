@@ -10,9 +10,10 @@ import {
   StyleSheet,
   Alert,
   TouchableOpacity,
-  Modal,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -28,6 +29,8 @@ import {
 } from 'lucide-react-native';
 import { loanAPI, employeeAPI } from '../api/client';
 import {
+  PersonPicker,
+  DateTimeField,
   Card,
   EmptyState,
   LoadingView,
@@ -35,7 +38,6 @@ import {
   Button,
   TextField,
   ChipSelect,
-  SectionTitle,
   } from '../components/ui';
 import {
   ImportExportModal,
@@ -97,7 +99,7 @@ const EMPTY_FORM = {
   amount: '',
   monthlyEmi: '',
   reason: '',
-  disbursedOn: new Date().toISOString().slice(0, 10),
+  disbursedOn: '',
   remarks: '',
 };
 
@@ -152,7 +154,7 @@ export default function LoansScreen() {
 
   const openAdd = () => {
     setEditingLoan(null);
-    setForm(EMPTY_FORM);
+    setForm({ ...EMPTY_FORM, disbursedOn: todayYmd() });
     setFormVisible(true);
   };
 
@@ -298,8 +300,8 @@ export default function LoansScreen() {
           </Card>
         ) : (
           loans.map((l, index) => (
-            <SlideInCard index={index}>
-              <Card key={l._id}>
+            <SlideInCard key={l._id} index={index}>
+              <Card>
                 <View style={styles.headerRowInner}>
                   <Text style={styles.name}>
                     {l.employee
@@ -396,28 +398,13 @@ export default function LoansScreen() {
           <ScrollView
             contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
           >
-            <SectionTitle title="Employee" />
-            <ScrollView style={styles.pickList} nestedScrollEnabled>
-              {employees.map((e: any) => {
-                const selected = form.employee === e._id;
-                return (
-                  <TouchableOpacity
-                    key={e._id}
-                    onPress={() => setForm(p => ({ ...p, employee: e._id }))}
-                    style={[styles.pickRow, selected && styles.pickRowSelected]}
-                  >
-                    <Text
-                      style={[
-                        styles.pickRowText,
-                        selected && { color: colors.white },
-                      ]}
-                    >
-                      {e.firstName} {e.lastName}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
+            <PersonPicker
+              label="Employee"
+              people={employees}
+              value={form.employee}
+              onChange={employee => setForm(p => ({ ...p, employee }))}
+              required
+            />
 
             <ChipSelect
               label="Type"
@@ -448,12 +435,11 @@ export default function LoansScreen() {
               onChangeText={v => setForm(p => ({ ...p, reason: v }))}
               multiline
             />
-            <TextField
+            <DateTimeField
               label="Disbursed On"
               icon={Calendar}
               value={form.disbursedOn}
               onChangeText={v => setForm(p => ({ ...p, disbursedOn: v }))}
-              placeholder="YYYY-MM-DD"
             />
             <TextField
               label="Remarks"
@@ -570,23 +556,4 @@ const styles = StyleSheet.create({
     color: colors.black,
     fontFamily: FONT.bold,
   },
-  pickList: {
-    borderWidth: 2,
-    borderRightWidth: 5,
-    borderBottomWidth: 5,
-    borderRightColor: '#0A0A0A',
-    borderBottomColor: '#0A0A0A',
-    borderRadius: 8,
-    borderColor: colors.black,
-    marginBottom: 14,
-    maxHeight: 180,
-  },
-  pickRow: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-  },
-  pickRowSelected: { backgroundColor: colors.blue },
-  pickRowText: { fontFamily: FONT.medium, fontSize: 14, color: colors.black },
 });

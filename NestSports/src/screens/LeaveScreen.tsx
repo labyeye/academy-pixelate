@@ -7,9 +7,10 @@ import {
   StyleSheet,
   Alert,
   TouchableOpacity,
-  Modal,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { inclusiveDays } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,
@@ -23,6 +24,8 @@ import {
 } from 'lucide-react-native';
 import { leaveAPI, employeeAPI } from '../api/client';
 import {
+  PersonPicker,
+  DateTimeField,
   Card,
   Row,
   Badge,
@@ -31,7 +34,6 @@ import {
   LoadingView,
   TextField,
   ChipSelect,
-  SectionTitle,
   ToggleRow,
 } from '../components/ui';
 import { colors, FONT } from '../theme/colors';
@@ -68,6 +70,14 @@ const EMPTY_FORM = {
   days: '1',
   reason: '',
   isHalfDay: false,
+};
+
+// "Days" follows the dates; it stays editable so weekly offs can be left out.
+const withDays = (f: typeof EMPTY_FORM): typeof EMPTY_FORM => {
+  if (f.isHalfDay)
+    return { ...f, endDate: f.startDate || f.endDate, days: '0.5' };
+  const n = inclusiveDays(f.startDate, f.endDate);
+  return n ? { ...f, days: String(n) } : f;
 };
 
 export default function LeaveScreen() {
@@ -233,6 +243,14 @@ export default function LeaveScreen() {
       Alert.alert('Missing field', 'Start and end date are required');
       return;
     }
+    if (form.endDate < form.startDate) {
+      Alert.alert('Check the dates', 'End date cannot be before start date');
+      return;
+    }
+    if (!form.reason.trim()) {
+      Alert.alert('Missing field', 'Please enter a reason');
+      return;
+    }
     setSaving(true);
     try {
       const body = { ...form, days: Number(form.days) };
@@ -289,8 +307,8 @@ export default function LeaveScreen() {
             <EmptyState title="No leave requests found" />
           ) : (
             leaves.map((l: any, index: number) => (
-              <SlideInCard index={index}>
-                <View key={l._id} style={styles.item}>
+              <SlideInCard key={l._id} index={index}>
+                <View style={styles.item}>
                   <Row
                     title={
                       l.employee
@@ -460,50 +478,42 @@ export default function LeaveScreen() {
           <ScrollView
             contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
           >
-            <SectionTitle title="Employee" />
-            <ScrollView style={styles.pickList} nestedScrollEnabled>
-              {employees.map((e: any) => {
-                const selected = form.employee === e._id;
-                return (
-                  <TouchableOpacity
-                    key={e._id}
-                    onPress={() => setForm(p => ({ ...p, employee: e._id }))}
-                    style={[styles.pickRow, selected && styles.pickRowSelected]}
-                  >
-                    <Text
-                      style={[
-                        styles.pickRowText,
-                        selected && { color: colors.white },
-                      ]}
-                    >
-                      {e.firstName} {e.lastName}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
+            <PersonPicker
+              label="Employee"
+              people={employees}
+              value={form.employee}
+              onChange={employee => setForm(p => ({ ...p, employee }))}
+              required
+            />
 
             <ChipSelect
               label="Leave Type"
               icon={CalendarDays}
               options={LEAVE_TYPES}
+              labels={{ wfh: 'WFH' }}
               value={form.leaveType}
               onChange={v => setForm(p => ({ ...p, leaveType: v }))}
             />
-            <TextField
+            <DateTimeField
               label="Start Date"
               icon={Calendar}
               value={form.startDate}
-              onChangeText={v => setForm(p => ({ ...p, startDate: v }))}
-              placeholder="YYYY-MM-DD"
+              onChangeText={v => 
+                setForm(p =>
+                  withDays({
+                    ...p,
+                    startDate: v,
+                    endDate: !p.endDate || p.endDate < v ? v : p.endDate,
+                  }),
+                )
+              }
               required
             />
-            <TextField
+            <DateTimeField
               label="End Date"
               icon={Calendar}
               value={form.endDate}
-              onChangeText={v => setForm(p => ({ ...p, endDate: v }))}
-              placeholder="YYYY-MM-DD"
+              onChangeText={v => setForm(p => withDays({ ...p, endDate: v }))}
               required
             />
             <TextField
@@ -516,7 +526,7 @@ export default function LeaveScreen() {
             <ToggleRow
               label="Half day"
               value={form.isHalfDay}
-              onChange={v => setForm(p => ({ ...p, isHalfDay: v }))}
+              onChange={v => setForm(p => withDays({ ...p, isHalfDay: v }))}
             />
             <TextField
               label="Reason"
@@ -524,6 +534,7 @@ export default function LeaveScreen() {
               value={form.reason}
               onChangeText={v => setForm(p => ({ ...p, reason: v }))}
               multiline
+              required
             />
             <Button
               title={
@@ -654,23 +665,4 @@ const styles = StyleSheet.create({
     fontFamily: FONT.bold,
     marginBottom: 10,
   },
-  pickList: {
-    borderWidth: 2,
-    borderRightWidth: 5,
-    borderBottomWidth: 5,
-    borderRightColor: '#0A0A0A',
-    borderBottomColor: '#0A0A0A',
-    borderRadius: 8,
-    borderColor: colors.black,
-    marginBottom: 14,
-    maxHeight: 180,
-  },
-  pickRow: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-  },
-  pickRowSelected: { backgroundColor: colors.blue },
-  pickRowText: { fontFamily: FONT.medium, fontSize: 14, color: colors.black },
 });

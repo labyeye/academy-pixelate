@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { exitAPI, employeeAPI, studentAPI } from "@/services/api";
 import { fetchAllPages } from "@/lib/fetchAllPages";
@@ -22,6 +21,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type PersonType = "employee" | "student";
 
@@ -215,9 +215,7 @@ export default function ExitManagementPage() {
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : exits.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <UserMinus className="w-12 h-12 text-muted-foreground/30 mb-3" />
@@ -504,9 +502,7 @@ function InitiateModal({
           />
           <div className="border-2 border-black max-h-44 overflow-y-auto">
             {loadingPeople ? (
-              <div className="p-4 flex justify-center">
-                <Loader2 className="w-5 h-5 animate-spin" />
-              </div>
+              <ContentSkeleton rows={3} />
             ) : filtered.length === 0 ? (
               <p className="p-3 text-sm text-muted-foreground">
                 No active {personType === "employee" ? "staff" : "students"}{" "}
@@ -678,9 +674,7 @@ function ExitDetailModal({
   if (!rec) {
     return (
       <ModalShell title="Exit" onClose={onClose}>
-        <div className="p-12 flex justify-center">
-          <Loader2 className="w-6 h-6 animate-spin" />
-        </div>
+        <ContentSkeleton />
       </ModalShell>
     );
   }

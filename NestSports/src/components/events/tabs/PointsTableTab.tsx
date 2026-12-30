@@ -5,17 +5,20 @@ import { colors, FONT } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { ListOrdered } from 'lucide-react-native';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 // Sports + round_robin only — derived client-side from fixtures, no new
 // endpoint needed. Knockout has no points table.
 export default function PointsTableTab({ event }: { event: any }) {
   const [fixtures, setFixtures] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     eventAPI
       .getFixtures(event._id)
       .then((r: any) => setFixtures(r.data || []))
-      .catch(notifyError);
+      .catch(notifyError)
+      .finally(() => setLoading(false));
   }, [event._id]);
 
   const table = useMemo(() => {
@@ -72,7 +75,9 @@ export default function PointsTableTab({ event }: { event: any }) {
   return (
     <Card>
       <SectionTitle title="Points Table" />
-      {table.length === 0 ? (
+      {loading ? (
+        <Skeleton rows={3} flat />
+      ) : table.length === 0 ? (
         <Text style={styles.emptyHint}>No results recorded yet.</Text>
       ) : (
         <>

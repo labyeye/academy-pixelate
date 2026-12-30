@@ -13,6 +13,7 @@ import { Card, SectionTitle, EmptyState, useToast } from '../../ui';
 import { colors, FONT } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 // Shell tab: list + simple create, no edit/delete/scheduling yet.
 export default function AnnouncementsTab({ eventId }: { eventId: string }) {
@@ -63,7 +64,7 @@ export default function AnnouncementsTab({ eventId }: { eventId: string }) {
     <Card>
       <SectionTitle title={`Announcements (${items.length})`} />
       {loading ? (
-        <ActivityIndicator color={colors.blue} />
+        <Skeleton rows={3} flat />
       ) : items.length === 0 ? (
         <EmptyState title="No announcements yet" icon={Megaphone} />
       ) : (

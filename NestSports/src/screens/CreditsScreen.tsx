@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   RefreshControl,
   Linking,
-  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
@@ -15,6 +14,7 @@ import { ChevronLeft, Coins, Gift, ExternalLink } from 'lucide-react-native';
 import { creditsAPI } from '../api/client';
 import { fmtCredits, useCreditBalance } from '../hooks/useCreditBalance';
 import { colors } from '../theme/colors';
+import Skeleton from '../components/Skeleton';
 
 // Same palette names NestHR's screens were written with, on NestSports' tokens.
 const C = {
@@ -204,7 +204,7 @@ export default function CreditsScreen({ navigation }: any) {
             </ScrollView>
 
             {loading ? (
-              <ActivityIndicator color={C.primary} />
+              <Skeleton rows={3} flat />
             ) : rows.length === 0 ? (
               <Text style={[s.muted, { textAlign: 'center' }]}>
                 Nothing here yet

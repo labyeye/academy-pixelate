@@ -52,7 +52,7 @@ const getPayrolls = asyncHandler(async (req, res) => {
       select: "firstName lastName employeeId designation phone avatar",
       populate: { path: "department", select: "name" },
     })
-    .sort({ year: -1, month: -1 })
+    .sort({ year: -1, month: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

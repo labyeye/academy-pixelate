@@ -6,12 +6,12 @@ import {
   RefreshControl,
   StyleSheet,
   TouchableOpacity,
-  Modal,
   ScrollView,
   Alert,
   ActivityIndicator,
   Share,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowUpDown, KeyRound, X } from 'lucide-react-native';
 import { employeeAPI, parentAPI } from '../api/client';

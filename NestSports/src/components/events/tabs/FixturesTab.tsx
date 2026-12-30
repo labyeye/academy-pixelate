@@ -14,6 +14,7 @@ import { Card, useToast } from '../../ui';
 import { colors, FONT } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 function knockoutRoundLabel(roundIndex: number, totalRounds: number): string {
   const fromEnd = totalRounds - roundIndex;
@@ -331,6 +332,7 @@ export default function FixturesTab({
         )}
       </Card>
 
+      {loading && <Skeleton rows={3} />}
       {!loading &&
         roundsGrouped.map(({ round, label, list }) => (
           <View key={round} style={{ marginTop: 12 }}>

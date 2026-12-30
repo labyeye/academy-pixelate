@@ -7,10 +7,10 @@ import {
   View,
   Text,
   Alert,
-  Modal,
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Plus,

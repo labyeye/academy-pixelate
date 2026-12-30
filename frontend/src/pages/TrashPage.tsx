@@ -5,6 +5,7 @@ import { trashAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { getErrorMessage } from "@/lib/utils";
 import { confirmDialog } from "@/lib/confirmDialog";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const LABEL: Record<string, string> = {
   Leave: "Leave request",
@@ -79,7 +80,7 @@ export default function TrashPage() {
           Deleted items are kept for 30 days, then removed for good.
         </p>
         {loading ? (
-          <p className="text-sm text-gray-500">Loading…</p>
+          <ContentSkeleton rows={3} />
         ) : items.length === 0 ? (
           <div className="border-2 border-black bg-white p-10 text-center font-bold">
             Trash is empty

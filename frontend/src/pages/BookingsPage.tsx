@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   bookingAPI,
@@ -29,6 +28,7 @@ import {
 } from "lucide-react";
 import { confirmDialog } from "@/lib/confirmDialog";
 import { BookingsInsights } from "@/components/insights/PageInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface Booking {
   _id: string;
@@ -654,9 +654,7 @@ export default function BookingsPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-64">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : displayed.length === 0 ? (
         <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
           <CalendarClock className="w-12 h-12 text-muted-foreground/30 mb-3" />

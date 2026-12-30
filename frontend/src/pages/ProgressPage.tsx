@@ -6,7 +6,8 @@ import { coachingAPI, studentAPI } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { notifyError } from "@/hooks/use-toast";
 import { formatDate } from "@/lib/utils";
-import { TrendingUp, Plus, Trash2, Loader2 } from "lucide-react";
+import { TrendingUp, Plus, Trash2 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const input =
   "border-2 border-black px-3 py-2 text-sm font-medium bg-white outline-none";
@@ -142,7 +143,7 @@ export default function ProgressPage() {
       )}
 
       {loading ? (
-        <Loader2 className="w-5 h-5 animate-spin" />
+        <ContentSkeleton rows={3} />
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">No assessments yet.</p>
       ) : (

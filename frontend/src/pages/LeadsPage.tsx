@@ -13,7 +13,6 @@ import {
   UserPlus,
   Plus,
   Trash2,
-  Loader2,
   X,
   Phone,
   MessageCircle,
@@ -21,6 +20,7 @@ import {
   CalendarClock,
   Search,
 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 type Status =
   | "new"
@@ -381,9 +381,7 @@ export default function LeadsPage() {
         </div>
 
         {loading ? (
-          <div className="py-16 flex justify-center">
-            <Loader2 className="w-6 h-6 animate-spin" />
-          </div>
+          <ContentSkeleton />
         ) : leads.length === 0 ? (
           <div className="border-2 border-black bg-white p-10 text-center">
             <UserPlus className="w-10 h-10 mx-auto text-gray-300 mb-2" />

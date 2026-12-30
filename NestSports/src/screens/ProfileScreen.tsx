@@ -7,10 +7,10 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
-  Modal,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import {
   Pencil,
   KeyRound,

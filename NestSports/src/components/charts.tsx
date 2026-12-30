@@ -31,7 +31,7 @@ function useWidth(initial = 280) {
 
 // Round the axis max up to a "nice" number so grid lines land on clean values.
 function niceMax(max: number) {
-  if (max <= 0) return 1;
+  if (max <= 2) return 2; // the mid grid line needs its own whole number
   const pow = Math.pow(10, Math.floor(Math.log10(max)));
   const n = max / pow;
   const step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;

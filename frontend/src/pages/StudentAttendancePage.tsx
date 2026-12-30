@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, Fragment } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   studentAPI,
@@ -54,6 +53,7 @@ import {
 import FaceKioskModal from "@/components/attendance/FaceKioskModal";
 import { StudentAttendanceInsights } from "@/components/insights/PageInsightBlocks";
 import { attendanceSource } from "@/lib/attendanceSource";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface ActivePlan {
   _id: string;
@@ -701,9 +701,7 @@ export default function StudentAttendancePage() {
           />
 
           {loading ? (
-            <div className="flex items-center justify-center h-48">
-              <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-            </div>
+            <ContentSkeleton />
           ) : displayedStudents.length === 0 ? (
             <div className="border-2 border-black bg-white p-12 flex flex-col items-center justify-center">
               <Clock className="w-12 h-12 text-muted-foreground/30 mb-3" />

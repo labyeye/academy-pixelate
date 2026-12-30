@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   FlatList,
-  Modal,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -10,6 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Modal from '../components/common/Modal';
+import { todayYmd } from '../utils/date';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   AlertTriangle,
@@ -60,7 +61,6 @@ const STUDENT_EXIT_TYPES = [
 
 const labelOf = (v: string) =>
   v.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-const today = () => new Date().toISOString().slice(0, 10);
 const toInput = (d?: string) =>
   d ? new Date(d).toISOString().slice(0, 10) : '';
 
@@ -257,8 +257,8 @@ function InitiateModal({
   const [personLabel, setPersonLabel] = useState('');
   const [exitType, setExitType] = useState<string>('resignation');
   const [reason, setReason] = useState('');
-  const [noticeDate, setNoticeDate] = useState(today());
-  const [exitDate, setExitDate] = useState(today());
+  const [noticeDate, setNoticeDate] = useState(todayYmd());
+  const [exitDate, setExitDate] = useState(todayYmd());
   const [saving, setSaving] = useState(false);
 
   const labelFor = (p: any) =>

@@ -38,7 +38,7 @@ const getLedger = asyncHandler(async (req, res) => {
     filter.type = req.query.type;
   const [rows, total] = await Promise.all([
     CreditLedger.find(filter)
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .lean(),

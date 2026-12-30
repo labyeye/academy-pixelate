@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { lateApprovalAPI } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import { cn, formatDate, getErrorMessage } from "@/lib/utils";
 import { AlarmClock, CheckCircle, Clock3, XCircle, Timer } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 interface LateApproval {
   _id: string;
@@ -117,9 +117,7 @@ export default function LateApprovalsPage() {
 
 
       {loading ? (
-        <div className="flex justify-center py-20">
-          <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-        </div>
+        <ContentSkeleton />
       ) : items.length === 0 ? (
         <div className="border-2 bg-white p-12 flex flex-col items-center justify-center">
           <AlarmClock className="w-12 h-12 text-muted-foreground/30 mb-3" />

@@ -12,7 +12,6 @@ import { escapeHtml } from "@/lib/escapeHtml";
 // screens; keep report names and columns aligned.
 
 import { useState, useEffect, useMemo } from "react";
-import nesthrlogo from "../../assets/nesthr.png";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { buildReportHTML, ReportCompany } from "@/lib/reportPrintHTML";
 import { fetchAllPages } from "@/lib/fetchAllPages";
@@ -66,6 +65,7 @@ import {
   X,
 } from "lucide-react";
 import { notifyError } from "@/hooks/use-toast";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 const MONTHS = [
   "Jan",
@@ -555,9 +555,7 @@ function EmptyState({ msg }: { msg: string }) {
 
 function LoadingState() {
   return (
-    <div className="flex justify-center py-16">
-      <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-    </div>
+    <ContentSkeleton variant="dashboard" rows={3} />
   );
 }
 
@@ -5296,9 +5294,7 @@ function AnalyticsTab({
 
   if (loading)
     return (
-      <div className="flex justify-center py-20">
-        <img src={nesthrlogo} alt="NestAcademy" className="h-16 w-auto" />
-      </div>
+      <ContentSkeleton variant="dashboard" rows={3} />
     );
 
   return (

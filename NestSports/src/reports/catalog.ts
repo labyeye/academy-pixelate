@@ -35,6 +35,7 @@ export type ReportFilter =
       placeholder?: string;
       numeric?: boolean;
     }
+  | { kind: 'date'; key: string; label: string }
   | { kind: 'ref'; key: string; label: string; load: () => Promise<any[]> };
 
 export type ReportCategory = 'payroll' | 'attendance' | 'employee' | 'student';
@@ -708,7 +709,7 @@ export const REPORTS: ReportDef[] = [
       const io = (t: any) => (t ? `${time(t.checkIn)} / ${time(t.checkOut)}` : dash);
       return {
         headers: ['Changed At', 'Employee', 'Action', 'Old Status', 'Old In/Out', 'New Status', 'New In/Out', 'Changed By'],
-        rows: (((await auditAPI.getLogs({ entity: 'Attendance', limit: '5000' })) as any).data || []).map((log: any) => {
+        rows: (((await fetchAllPages(auditAPI.getLogs, { entity: 'Attendance' })) as any).data || []).map((log: any) => {
           const d = log.details || {};
           return [`${date(log.createdAt)} ${time(log.createdAt)}`, d.employeeName || dash, log.action === 'attendance.create' ? 'Created' : 'Updated', sentence(d.before?.status), io(d.before), sentence(d.after?.status), io(d.after), log.user?.name || log.userName || dash];
         }),
@@ -942,16 +943,14 @@ export const REPORTS: ReportDef[] = [
         options: opts(['active', 'inactive', 'cancelled', 'pending_renewal']),
       },
       {
-        kind: 'text',
+        kind: 'date',
         key: 'from',
-        label: 'From (YYYY-MM-DD)',
-        placeholder: '2026-01-01',
+        label: 'From',
       },
       {
-        kind: 'text',
+        kind: 'date',
         key: 'to',
-        label: 'To (YYYY-MM-DD)',
-        placeholder: '2026-12-31',
+        label: 'To',
       },
     ],
     run: async f => {

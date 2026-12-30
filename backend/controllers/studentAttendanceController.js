@@ -157,11 +157,14 @@ const getStudentAttendance = asyncHandler(async (req, res) => {
     }
   }
 
+  if (req.query.date && !isNaN(new Date(req.query.date)))
+    filter.date = toDateOnly(String(req.query.date));
+
   const total = await StudentAttendance.countDocuments(filter);
   const records = await StudentAttendance.find(filter)
     .populate("student", "firstName lastName studentId sport batch avatar")
     .populate("markedBy", "name")
-    .sort({ date: -1 })
+    .sort({ date: -1, _id: -1 })
     .skip(skip)
     .limit(limit);
 

@@ -1,12 +1,12 @@
 import React from 'react';
 import {
-  Modal,
   View,
   Text,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import Modal from './common/Modal';
 import { AlertTriangle } from 'lucide-react-native';
 import { colors, FONT } from '../theme/colors';
 

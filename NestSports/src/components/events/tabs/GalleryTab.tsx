@@ -18,6 +18,7 @@ import {
 import { colors } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 // Shell tab: basic grid + upload wired to a real endpoint, no albums/reorder.
 export default function GalleryTab({ eventId }: { eventId: string }) {
@@ -63,7 +64,7 @@ export default function GalleryTab({ eventId }: { eventId: string }) {
       <SectionTitle title={`Gallery (${items.length})`} />
       <ImagePicker label="Add photo" onChange={upload} />
       {loading ? (
-        <ActivityIndicator color={colors.blue} style={{ marginTop: 10 }} />
+        <Skeleton rows={3} flat />
       ) : items.length === 0 ? (
         <EmptyState
           title="No photos yet"

@@ -13,6 +13,7 @@ import { formatCurrency, getErrorMessage } from "@/lib/utils";
 import type { Sport } from "@/types/hrms";
 import { Layers, Plus, Loader2, Users, UserCheck, Power } from "lucide-react";
 import { GroupsInsights } from "@/components/insights/MoreInsightBlocks";
+import { ContentSkeleton } from "@/components/ui/content-skeleton";
 
 export default function GroupsPage() {
   const { toast } = useToast();
@@ -129,9 +130,7 @@ export default function GroupsPage() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="w-6 h-6 animate-spin" />
-        </div>
+        <ContentSkeleton />
       ) : active.length === 0 ? (
         <div className="border-2 border-dashed p-10 text-center text-muted-foreground">
           <Layers className="w-8 h-8 mx-auto mb-2" />

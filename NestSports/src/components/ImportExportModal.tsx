@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Modal,
   View,
   Text,
   TouchableOpacity,
@@ -9,6 +8,7 @@ import {
   Alert,
   StyleSheet,
 } from 'react-native';
+import Modal from './common/Modal';
 import { FileSpreadsheet, Download, Upload, X } from 'lucide-react-native';
 import { colors, FONT } from '../theme/colors';
 import {

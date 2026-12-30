@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { ClipboardCheck } from 'lucide-react-native';
 import { Card, SectionTitle, EmptyState } from '../../ui';
 import { colors, FONT } from '../../../theme/colors';
 import { eventAPI } from '../../../api/client';
 import { notifyError } from '../../../utils/notifyError';
+import Skeleton from '../../Skeleton';
 
 // Read-only shell — no QR check-in / attendance-marking subsystem yet.
 export default function AttendanceTab({ eventId }: { eventId: string }) {
@@ -23,7 +24,7 @@ export default function AttendanceTab({ eventId }: { eventId: string }) {
     <Card>
       <SectionTitle title={`Attendance (${items.length})`} />
       {loading ? (
-        <ActivityIndicator color={colors.blue} />
+        <Skeleton rows={3} flat />
       ) : items.length === 0 ? (
         <EmptyState
           title="No attendance recorded yet"

@@ -6,16 +6,15 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  ActivityIndicator,
   RefreshControl,
   Alert,
-  Modal,
   ScrollView,
   TextInput,
   Linking,
   Platform,
   LayoutAnimation,
 } from 'react-native';
+import Modal from '../components/common/Modal';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Receipt,
@@ -38,7 +37,8 @@ import {
 } from '@react-native-documents/picker';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { expenseClaimAPI } from '../api/client';
-import { DatePickerField } from '../components/common/DatePickerField';
+import { DateTimeField } from '../components/common/DateTimeField';
+import { todayYmd } from '../utils/date';
 import { useAuth } from '../contexts/AuthContext';
 import SlideInCard from '../components/motion/SlideInCard';
 import HeaderIconBtn from '../components/common/HeaderIconBtn';
@@ -46,6 +46,7 @@ import SearchModal from '../components/common/SearchModal';
 import { C, useResponsive } from '../theme';
 import { CENTER } from '../components/common/centerModal';
 import ExportAction from '../components/common/ExportAction';
+import Skeleton from '../components/Skeleton';
 
 const CATEGORIES: [string, string][] = [
   ['travel', 'Travel'],
@@ -76,18 +77,13 @@ const ROLE_LABEL: Record<string, string> = {
 };
 
 const fmt = (n: number) => `₹${Math.round(n || 0).toLocaleString('en-IN')}`;
-const toYmd = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
-    d.getDate(),
-  ).padStart(2, '0')}`;
-const today = () => toYmd(new Date());
 const day = (v?: string) => (v ? v.slice(0, 10) : '');
 
 const EMPTY = {
   title: '',
   category: 'other',
   amount: '',
-  date: today(),
+  date: todayYmd(),
   notes: '',
   vendor: '',
   from: '',
@@ -109,7 +105,9 @@ function DateField({
   max?: Date;
   min?: string;
 }) {
-  return <DatePickerField label={label} value={value} onChange={onChange} />;
+  return (
+    <DateTimeField label={label} value={value} onChangeText={onChange} />
+  );
 }
 
 type Picked = { uri: string; type: string; name: string };
@@ -166,7 +164,7 @@ export default function ExpenseClaimsScreen() {
   const [pay, setPay] = useState({
     mode: 'bank_transfer',
     reference: '',
-    paidOn: today(),
+    paidOn: todayYmd(),
   });
   const [polForm, setPolForm] = useState<any>(null);
 
@@ -588,7 +586,7 @@ export default function ExpenseClaimsScreen() {
                       setPay({
                         mode: 'bank_transfer',
                         reference: '',
-                        paidOn: today(),
+                        paidOn: todayYmd(),
                       });
                     }}
                   >
@@ -717,7 +715,7 @@ export default function ExpenseClaimsScreen() {
       />
 
       {loading ? (
-        <ActivityIndicator style={{ marginTop: 40 }} color={C.primary} />
+        <Skeleton />
       ) : (
         <FlatList
           key={isTablet ? 'tablet-grid-2' : 'mobile-list'}
