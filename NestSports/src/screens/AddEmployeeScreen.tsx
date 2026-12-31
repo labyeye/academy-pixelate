@@ -422,6 +422,7 @@ export default function AddEmployeeScreen({ navigation, route }: any) {
           <ChipSelect
             label="Role"
             options={ROLES}
+            labels={{ coach: 'Instructor', staff: 'Staff' }}
             value={form.role}
             onChange={v => set('role', v)}
           />

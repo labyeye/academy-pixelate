@@ -38,7 +38,7 @@ const SAMPLE_CTX: VarCtx = {
   "issue.date": "30/09/2026",
   "emp.name": "Rohan Sharma",
   "emp.id": "EMP-0042",
-  "emp.designation": "Head Coach",
+  "emp.designation": "Head Instructor",
   "amount.net": "45,000",
   "amount.words": "Rupees Forty Five Thousand Only",
   "period.from": "01/09/2026",

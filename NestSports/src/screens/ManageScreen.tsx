@@ -147,7 +147,7 @@ const designations: CrudConfig = {
       key: 'name',
       label: 'Designation Name',
       required: true,
-      placeholder: 'e.g. Head Coach, Teacher',
+      placeholder: 'e.g. Head Instructor, Teacher',
     },
     {
       key: 'department',
@@ -236,7 +236,7 @@ export default function ManageScreen({ navigation }: any) {
           },
           {
             title: 'Employees',
-            sub: 'Manage staff and coaches',
+            sub: 'Manage staff and instructors',
             screen: 'Employees',
             icon: Users,
             color: colors.green,

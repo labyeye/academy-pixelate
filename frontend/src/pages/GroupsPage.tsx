@@ -1,5 +1,5 @@
 // Groups (web): the classes/programs an academy runs under one roof — e.g.
-// Dance, Art, Cricket. Each group is a Sport record (students, coaches and
+// Dance, Art, Cricket. Each group is a Sport record (students, instructors and
 // coaching plans already key off its name); this page adds the owner-facing
 // view: headcount plus fees collected / remaining for the current month.
 // Backend: sportAPI.
@@ -82,7 +82,7 @@ export default function GroupsPage() {
           <h1 className="font-display font-bold text-2xl text-black">Groups</h1>
           <p className="text-sm text-muted-foreground">
             Run Dance, Art, Cricket… side by side. Each group has its own
-            students, coaches, plans and fee collection.
+            students, instructors, plans and fee collection.
           </p>
         </div>
         <form onSubmit={handleAdd} className="flex gap-2">
@@ -200,7 +200,7 @@ function GroupCard({
           <Users className="w-4 h-4" /> {group.studentCount} students
         </Link>
         <span className="flex items-center gap-1">
-          <UserCheck className="w-4 h-4" /> {group.coachCount} coaches
+          <UserCheck className="w-4 h-4" /> {group.coachCount} instructors
         </span>
       </div>
       <div className="flex justify-between text-sm">

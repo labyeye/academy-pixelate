@@ -74,7 +74,7 @@ export default function ProgressPage() {
         Skill Progress
       </h1>
       <p className="text-sm text-muted-foreground mb-4">
-        Coach assessments and levels over time.
+        Instructor assessments and levels over time.
       </p>
 
       <select

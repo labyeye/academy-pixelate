@@ -408,7 +408,7 @@ const REPORTS: ReportDef[] = [
   {
     id: "student-performance",
     name: "Student Performance Report",
-    desc: "Progress and assessment reports for students (coach/assessment inputs).",
+    desc: "Progress and assessment reports for students (instructor/assessment inputs).",
     category: "student",
     icon: BookOpen,
     available: false,
@@ -4056,7 +4056,7 @@ function StudentDirectoryGen({
     "Group",
     "Batch",
     "Status",
-    "Coach",
+    "Instructor",
     "Guardian",
     "Phone",
   ];
@@ -4093,7 +4093,7 @@ function StudentDirectoryGen({
       ["Name", `${s.firstName || ""} ${s.lastName || ""}`.trim()],
       ["Group", s.sport || "—"],
       ["Batch", s.batch || "—"],
-      ["Coach", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
+      ["Instructor", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
       ["Status", (s.status || "").toUpperCase()],
       [
         "Enrollment Date",

@@ -597,7 +597,9 @@ const bulkImportEmployees = asyncHandler(async (req, res) => {
         joinDate,
         phone: row.phone || undefined,
         department: deptMatch?._id || undefined,
-        role: row.role === "coach" ? "coach" : "staff",
+        role: /^(coach|instructor|teacher)$/i.test(String(row.role || "").trim())
+          ? "coach"
+          : "staff",
         employmentType: row.employmentType || "full_time",
         salary: Number(row.salary) || 0,
         gender: row.gender || undefined,

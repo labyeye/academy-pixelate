@@ -3,7 +3,8 @@ import { compressImageFile } from "@/lib/imageCompress";
 import { announceRefund, isRefundMessage } from "@/lib/refundNotice";
 import { withDocAccess } from "./docAccess";
 
-const BASE_URL = "https://sports-backend.pixelatenest.com/api";
+// VITE_DEMO_API_URL is only set by nesto/demo/run.ts, so a demo never talks to the live server.
+const BASE_URL = import.meta.env.VITE_DEMO_API_URL || "https://sports-backend.pixelatenest.com/api";
 
 export const getToken = () => localStorage.getItem("hrms_token");
 export const setToken = (t: string) => localStorage.setItem("hrms_token", t);
@@ -1867,5 +1868,14 @@ export const expenseClaimAPI = {
     request("/expense-claims/workflow", {
       method: "PUT",
       body: JSON.stringify({ steps }),
+    }),
+};
+
+// Permission for the Nesto assistant (backend /api/nesto). Used by pages/ConnectNestoPage.
+export const nestoAPI = {
+  authorize: (challenge: string, state: string) =>
+    request<{ data: { redirect: string } }>("/nesto/authorize", {
+      method: "POST",
+      body: JSON.stringify({ challenge, state }),
     }),
 };

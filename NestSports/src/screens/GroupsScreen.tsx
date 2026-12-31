@@ -102,7 +102,7 @@ export default function GroupsScreen() {
             cols={[
               { header: 'Name', value: (r: any) => r.name },
               { header: 'Students', value: (r: any) => r.studentCount },
-              { header: 'Coaches', value: (r: any) => r.coachCount },
+              { header: 'Instructors', value: (r: any) => r.coachCount },
               { header: 'Collected', value: (r: any) => r.collectedThisMonth },
               { header: 'Pending', value: (r: any) => r.remainingThisMonth },
               { header: 'Active', value: (r: any) => (r.active ? 'Yes' : 'No') },
@@ -154,7 +154,7 @@ export default function GroupsScreen() {
                 <Users size={14} color={colors.black} />
                 <Text style={styles.count}>{g.studentCount} students</Text>
                 <UserCheck size={14} color={colors.black} />
-                <Text style={styles.count}>{g.coachCount} coaches</Text>
+                <Text style={styles.count}>{g.coachCount} instructors</Text>
               </View>
               <View style={styles.head}>
                 <Text style={{ color: colors.green, fontFamily: FONT.bold }}>

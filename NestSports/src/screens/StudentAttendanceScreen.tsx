@@ -298,7 +298,7 @@ export default function StudentAttendanceScreen() {
     );
   };
 
-  // Coach-scanned face check-in: verifies the live photo against the
+  // Instructor-scanned face check-in: verifies the live photo against the
   // student's enrolled face embedding server-side and marks them present.
   const markByFace = async (student: any) => {
     const ok = await requestSelfMarkPermissions();

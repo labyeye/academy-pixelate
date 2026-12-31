@@ -921,7 +921,7 @@ export default function InventoryPage() {
                 className="w-full border-2 border-black px-3 py-2 text-sm font-medium bg-white outline-none"
               >
                 <option value="Student">Student</option>
-                <option value="Employee">Employee / Coach</option>
+                <option value="Employee">Employee / Instructor</option>
               </select>
             </div>
             <div className="md:col-span-2">

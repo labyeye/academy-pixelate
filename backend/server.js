@@ -269,6 +269,7 @@ app.use("/api/exits", require("./routes/exitRoutes"));
 // Reports (student & billing reports)
 app.use("/api/reports", require("./routes/reportsRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
+app.use("/api/nesto", require("./routes/nestoRoutes")); // read-only data for the Nesto assistant; off until NESTO_URL is set
 
 app.get("/api/health", (req, res) =>
   res.json({ status: "ok", service: "NestAcademy API" }),

@@ -160,7 +160,7 @@ export default function TimetablePage() {
                     {s.startTime}–{s.endTime}
                     {s.venue ? ` · ${s.venue}` : ""}
                     {s.coach
-                      ? ` · Coach ${s.coach.firstName} ${s.coach.lastName}`
+                      ? ` · Instructor ${s.coach.firstName} ${s.coach.lastName}`
                       : ""}
                   </p>
                 </div>

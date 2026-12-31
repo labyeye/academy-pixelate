@@ -20,6 +20,7 @@ const REVIEWED = [
   ["notificationController.js", "findOneAndUpdate("], // recipient = signed-in user
   ["securityController.js", "findOneAndDelete("], // userId = signed-in user
   ["supportController.js", "findByIdAndUpdate(req.params.id"], // CRM webhook, secret-protected
+  ["supportController.js", "findById(req.params.id))"], // supportWebhook, same secret
 ];
 const squash = (t) => t.replace(/\s+/g, "");
 

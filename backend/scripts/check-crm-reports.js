@@ -1,4 +1,4 @@
-// node scripts/test-crm-reports.js   Checks the CRM reports (adoption, features, overview, insights, credit bills) on
+// node scripts/check-crm-reports.js   Checks the CRM reports (adoption, features, overview, insights, credit bills) on
 // an in-memory database (or, with TEST_MONGO_URI, a scratch database on a local test server). One identical file per product backend; everything product-specific comes from the config.
 const assert = require("assert");
 const express = require("express");

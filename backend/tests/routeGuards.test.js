@@ -63,6 +63,9 @@ const ANY_LOGGED_IN_WRITES = new Set([
   "auth POST /contact/email/send-otp",
   "auth POST /contact/email/verify-otp",
   // other auth schemes
+  "nesto POST /authorize", // signed-in staff allowing Nesto to read as themselves; parents are refused in nestoRoutes
+  "nesto POST /token", // one-time code + verifier
+  "nesto POST /disconnect", // Nesto connection token
   "admin POST /offer-codes",
   "admin PATCH /offer-codes/:id", // platform-admin JWT
   "crm POST /companies",
@@ -93,6 +96,7 @@ const ANY_LOGGED_IN_WRITES = new Set([
   "support POST /:id/reply",
   "support POST /:id/close",
   "support PATCH /:id/status",
+  "support POST /webhook/:id",
   "booking POST /",
   "booking POST /verify-payment",
   "booking POST /:id/cancel",
@@ -124,6 +128,8 @@ const ANY_LOGGED_IN_WRITES = new Set([
   "expenseClaim PUT /:id",
   "expenseClaim POST /:id/resubmit",
   "expenseClaim DELETE /:id",
+  // Agency dashboard answering a ticket: handler checks the CRM secret (x-api-key).
+  "support POST /webhook/:id",
 ]);
 
 test("no new unguarded write endpoints", () => {

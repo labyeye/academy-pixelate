@@ -56,7 +56,7 @@ export default function PlanPicker({
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 shrink-0" />
-                Unlimited staff &amp; coaches
+                Unlimited staff &amp; instructors
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 shrink-0" />

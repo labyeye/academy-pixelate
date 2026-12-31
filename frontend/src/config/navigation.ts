@@ -50,7 +50,7 @@ export interface NavGroup {
 }
 
 // Internal role strings are inherited from the HRMS fork (super_admin/hr_manager
-// = "Owner", employee = "Staff/Coach", parent = "Parent" — see types/hrms.ts).
+// = "Owner", employee = "Staff/Instructor", parent = "Parent" — see types/hrms.ts).
 const OWNER: UserRole[] = ["super_admin", "hr_manager"];
 const OWNER_STAFF: UserRole[] = ["super_admin", "hr_manager", "employee"];
 const ALL: UserRole[] = ["super_admin", "hr_manager", "employee", "parent"];

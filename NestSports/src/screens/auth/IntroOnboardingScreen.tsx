@@ -22,7 +22,7 @@ const slides = [
   {
     number: '01',
     title: 'Run your academy with ease',
-    body: 'Bring students, coaches, attendance, schedules and daily operations together in one place.',
+    body: 'Bring students, instructors, attendance, schedules and daily operations together in one place.',
     color: '#EAF2FF',
     illustration: illustration1,
   },

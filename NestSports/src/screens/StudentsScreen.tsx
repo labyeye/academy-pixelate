@@ -92,7 +92,8 @@ const STUDENT_IMPORT_HEADERS: ImportHeader[] = [
   },
   {
     key: 'coach',
-    label: 'Coach Name',
+    label: 'Instructor Name',
+    aliases: ['Coach Name'],
     required: false,
     example: 'Rahul Sharma',
   },
@@ -415,7 +416,7 @@ export default function StudentsScreen({ navigation }: any) {
               cells={{ sport: s.sport || '—', batch: s.batch || '—' }}
               details={[
                 {
-                  label: 'Coach',
+                  label: 'Instructor',
                   value: s.coach
                     ? `${s.coach.firstName} ${s.coach.lastName}`
                     : '',
@@ -544,7 +545,7 @@ export default function StudentsScreen({ navigation }: any) {
         templateFilename="students_import_template.xlsx"
         notes={[
           'Date of Birth and Enrollment Date must be in YYYY-MM-DD format.',
-          "Coach Name must exactly match an existing employee's full name.",
+          "Instructor Name must exactly match an existing employee's full name.",
           'Guardian Relation must be one of: father, mother, guardian, other.',
           'Maximum 200 students per import.',
         ]}

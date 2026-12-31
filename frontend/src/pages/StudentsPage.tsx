@@ -99,7 +99,8 @@ const STUDENT_IMPORT_HEADERS: ImportHeader[] = [
   },
   {
     key: "coach",
-    label: "Coach Name",
+    label: "Instructor Name",
+    aliases: ["Coach Name"],
     required: false,
     example: "Rahul Sharma",
   },
@@ -1095,7 +1096,7 @@ export default function StudentsPage() {
                         <div>
                           <label className="flex items-center gap-1.5 text-xs font-bold uppercase mb-1">
                             <UserCog className="w-3.5 h-3.5 text-[#024BAB]" />
-                            Coach
+                            Instructor
                           </label>
                           <select
                             value={form.coach}
@@ -1880,7 +1881,7 @@ export default function StudentsPage() {
                       </span>
                     </div>
                     <div className="col-span-2">
-                      <span className="text-muted-foreground">Coach: </span>
+                      <span className="text-muted-foreground">Instructor: </span>
                       <span className="font-bold text-black">
                         {s.coach
                           ? `${s.coach.firstName} ${s.coach.lastName}`
@@ -1970,7 +1971,7 @@ export default function StudentsPage() {
                     "Group",
                     "Batch",
                     "Blood",
-                    "Coach",
+                    "Instructor",
                     "Guardians",
                     "Parents",
                     "Status",
@@ -2279,7 +2280,7 @@ export default function StudentsPage() {
                           <span className="font-medium">
                             {v.coach
                               ? `${v.coach.firstName} ${v.coach.lastName}`
-                              : "No coach"}
+                              : "No instructor"}
                           </span>
                         </div>
                         {v.bloodGroup && (
@@ -2388,7 +2389,7 @@ export default function StudentsPage() {
               <strong>YYYY-MM-DD</strong> format.
             </p>
             <p>
-              • <strong>Coach Name</strong> must exactly match an existing
+              • <strong>Instructor Name</strong> must exactly match an existing
               employee's full name.
             </p>
             <p>
@@ -2409,7 +2410,7 @@ export default function StudentsPage() {
           },
           { key: "sport", label: "Group" },
           { key: "batch", label: "Batch" },
-          { key: "coach", label: "Coach" },
+          { key: "coach", label: "Instructor" },
         ]}
         onImport={(rows) => {
           if (

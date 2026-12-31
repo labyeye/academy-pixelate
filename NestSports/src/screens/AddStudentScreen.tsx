@@ -511,7 +511,7 @@ export default function AddStudentScreen({ navigation, route }: any) {
           />
           {coachOptions.length > 0 && (
             <View style={{ marginTop: 4 }}>
-              <Text style={styles.coachLabel}>Coach</Text>
+              <Text style={styles.coachLabel}>Instructor</Text>
               <View style={styles.coachChipRow}>
                 {coachOptions.map(c => (
                   <TouchableOpacity

@@ -340,6 +340,7 @@ export default function EventFormScreen({ route, navigation }: any) {
 
         {sections.includes('sportFields') && (
           <SportFieldsSection
+            eventType={eventType}
             format={format}
             onChangeFormat={setFormat}
             value={sportFields}

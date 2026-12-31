@@ -100,7 +100,7 @@ export default function LoginPage() {
       setNeeds2FA(true);
       setPending2FAUserId(result.userId || "");
     } else if (result.error?.includes("Phone OTP")) {
-      // Coaches, staff and parents don't have password login — bounce them
+      // Instructors, staff and parents don't have password login — bounce them
       // straight to the OTP flow instead of just showing an error.
       setLoginMode("phone");
       setError(result.error);

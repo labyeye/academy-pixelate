@@ -53,7 +53,7 @@ export function StudentProfileView({
     { icon: Layers, label: 'Batch', value: st.batch || '—' },
     {
       icon: UserRound,
-      label: 'Coach',
+      label: 'Instructor',
       value: st.coach ? `${st.coach.firstName} ${st.coach.lastName}` : '—',
     },
     {

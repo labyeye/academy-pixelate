@@ -65,7 +65,7 @@ const btnCls =
 const SIGNATURE_PRESETS = [
   "Parent / Guardian",
   "Student",
-  "Coach",
+  "Instructor",
   "Authorised signatory",
   "Date & place",
 ];

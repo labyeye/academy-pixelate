@@ -890,7 +890,7 @@ export default function InventoryScreen() {
                   setAssignModel(v);
                   setAssignPersonId('');
                 }}
-                labels={{ Student: 'Student', Employee: 'Employee / Coach' }}
+                labels={{ Student: 'Student', Employee: 'Employee / Instructor' }}
               />
               <Text style={styles.fieldLabelStandalone}>
                 {assignModel} {assignPeopleLoading ? '(loading…)' : ''}

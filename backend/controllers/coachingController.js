@@ -109,7 +109,7 @@ const createAssessment = asyncHandler(async (req, res) => {
   await notifyParentsOfStudent(stu._id, req.user.company, {
     type: "general",
     title: "New progress report",
-    message: `${stu.firstName}'s coach added a new skill assessment${level ? ` (${level})` : ""}.`,
+    message: `${stu.firstName}'s instructor added a new skill assessment${level ? ` (${level})` : ""}.`,
     student: stu._id,
   });
   res.status(201).json({ success: true, data });

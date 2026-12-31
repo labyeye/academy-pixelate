@@ -1822,7 +1822,7 @@ export default function EmployeesPage() {
                           className="border-2 border-black w-full px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#024BAB]/30 bg-white"
                         >
                           <option value="staff">Staff</option>
-                          <option value="coach">Coach</option>
+                          <option value="coach">Instructor</option>
                         </select>
                       </div>
                       {form.role === "coach" && (

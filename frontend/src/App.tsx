@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useUsageTracker } from "@/hooks/useUsageTracker";
+import { useNestoReturn } from "@/hooks/useNestoReturn";
 import TermsGate from "@/components/TermsGate";
 import {
   BrowserRouter,
@@ -18,6 +19,7 @@ import { useDisabledFeatures } from "@/hooks/useDisabledFeatures";
 import { isPathDisabled } from "@/config/features";
 import { ToastProvider } from "@/hooks/use-toast";
 import { usePushNotification } from "@/hooks/usePushNotification";
+const ConnectNestoPage = lazy(() => import("@/pages/ConnectNestoPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const EmployeesPage = lazy(() => import("./pages/EmployeesPage"));
 const EmployeeCredentialsPage = lazy(
@@ -190,6 +192,7 @@ function RootRedirect() {
 function AppRoutes() {
   const { isAuthenticated, isLoading } = useAuth();
   useUsageTracker();
+  useNestoReturn(isAuthenticated);
   usePushNotification(isAuthenticated);
   if (isLoading) return <LoadingScreen />;
 
@@ -636,6 +639,7 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route path="/connect-nesto" element={<ConnectNestoPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

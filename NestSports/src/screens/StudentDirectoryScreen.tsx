@@ -141,7 +141,7 @@ export default function StudentDirectoryScreen() {
         { field: 'Batch', value: st?.batch },
         { field: 'Status', value: st?.status },
         {
-          field: 'Coach',
+          field: 'Instructor',
           value: st?.coach ? `${st.coach.firstName} ${st.coach.lastName}` : '',
         },
         { field: 'Enrollment Date', value: formatDateOrDash(st?.enrollmentDate) },

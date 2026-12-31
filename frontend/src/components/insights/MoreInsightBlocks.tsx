@@ -154,8 +154,8 @@ export function GroupsInsights({ groups }: { groups: any[] }) {
   const insights: Insight[] = [
     { icon: Users, color: BLUE, msg: `${students} students across ${active.length} active groups` },
     ...(biggest ? [{ icon: TrendingUp, color: GREEN, msg: `${biggest.name} is the largest group (${biggest.studentCount} students)` }] : []),
-    ...(noCoach.length ? [{ icon: AlertTriangle, color: RED, msg: `${noCoach.length} group${noCoach.length > 1 ? "s have" : " has"} students but no coach: ${noCoach.slice(0, 3).map((g) => g.name).join(", ")}` }] : []),
-    ...(heavy.length ? [{ icon: AlertTriangle, color: ORANGE, msg: `${heavy[0].name} has over 20 students per coach` }] : []),
+    ...(noCoach.length ? [{ icon: AlertTriangle, color: RED, msg: `${noCoach.length} group${noCoach.length > 1 ? "s have" : " has"} students but no instructor: ${noCoach.slice(0, 3).map((g) => g.name).join(", ")}` }] : []),
+    ...(heavy.length ? [{ icon: AlertTriangle, color: ORANGE, msg: `${heavy[0].name} has over 20 students per instructor` }] : []),
   ];
   return (
     <PageInsights insights={insights}>

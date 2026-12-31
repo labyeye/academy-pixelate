@@ -10,6 +10,8 @@ export interface ImportHeader {
   label: string;
   required: boolean;
   example: string;
+  // Older column names that must still import.
+  aliases?: string[];
 }
 
 const XLSX_MIME =
@@ -36,7 +38,9 @@ export async function pickAndParseExcelFile(
   const labelToKey: Record<string, string> = {};
   // The field key works too, so sheets made with an older label still import.
   headers.forEach(h => {
-    labelToKey[h.key.toLowerCase()] = h.key;
+    [h.key, ...(h.aliases || [])].forEach(a => {
+      labelToKey[a.toLowerCase()] = h.key;
+    });
   });
   headers.forEach(h => {
     labelToKey[h.label.toLowerCase()] = h.key;

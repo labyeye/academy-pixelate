@@ -7,7 +7,7 @@ import img3 from "@/assets/onboarding/3.png";
 const SLIDES = [
   {
     title: "Run your academy with ease",
-    body: "Bring students, coaches, attendance, schedules and daily operations together in one place.",
+    body: "Bring students, instructors, attendance, schedules and daily operations together in one place.",
     color: "#EAF2FF",
     image: img1,
   },

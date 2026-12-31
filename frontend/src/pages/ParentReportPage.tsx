@@ -154,7 +154,7 @@ export default function ParentReportPage() {
       ["Name", `${s.firstName || ""} ${s.lastName || ""}`.trim()],
       ["Group", s.sport || "—"],
       ["Batch", s.batch || "—"],
-      ["Coach", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
+      ["Instructor", s.coach ? `${s.coach.firstName} ${s.coach.lastName}` : "—"],
       ["Status", (s.status || "").toUpperCase()],
       [
         "Enrollment Date",

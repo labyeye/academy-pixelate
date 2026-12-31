@@ -515,6 +515,7 @@ export function EventForm({
           <div className="space-y-4">
             {sections.includes("sportFields") && (
               <SportFieldsSection
+                eventType={eventType}
                 value={sportFields}
                 onChange={(p) => setSportFields((v) => ({ ...v, ...p }))}
                 format={format}

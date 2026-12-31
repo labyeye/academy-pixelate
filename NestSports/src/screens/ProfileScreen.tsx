@@ -535,7 +535,7 @@ const ROLE_LABEL: Record<string, string> = {
   hr_manager: 'Manager',
   hr_executive: 'Executive',
   department_head: 'Department Head',
-  employee: 'Staff / Coach',
+  employee: 'Staff / Instructor',
   parent: 'Parent',
 };
 
